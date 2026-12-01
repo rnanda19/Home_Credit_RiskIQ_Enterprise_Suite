@@ -78,7 +78,7 @@ pyjwt==2.15.1
 
 # --- Test/CI-time only (not installed into any deployed service image) ---
 pytest==9.1.1
-httpx==0.28.1
+httpx==0.29.0
 requests==2.34.2
 
 # --- Build tooling (2026-10-14: setuptools<83 carries PYSEC-2026-3447) ---
