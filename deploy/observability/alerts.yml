@@ -1,0 +1,76 @@
+# Alert rules for the 15 Home Credit RiskIQ scoring services (evaluated every 15 s).
+# Objectives: p95 latency under 50 ms per service, no server errors, every service ready with a verified model,
+# and a live credit-default score distribution that stays near the validated holdout default rate.
+groups:
+  - name: home-credit-scoring
+    rules:
+      - alert: ScoringServiceDown
+        expr: up{job="home-credit-scoring"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.instance }} is not answering"
+          description: "Prometheus could not scrape this scoring service for 1 minute. Its decisions are not being served."
+      - alert: ModelNotLoaded
+        # the service is up but refused or could not open its model (fingerprint mismatch, missing bundle)
+        expr: max by (service) (hc_model_loaded) == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.service }} is running without a model"
+          description: "Scoring answers 503 and /ready is 503. Check the startup log for 'MODEL NOT LOADED' (docs/RUNBOOK.md)."
+      - alert: ModelIntegrityFailure
+        expr: sum by (service) (increase(hc_model_integrity_failures_total[10m])) > 0
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.service }}: a model file failed its SHA-256 fingerprint check"
+          description: "Treat as a security incident: the mounted bundle is not the fingerprinted one (docs/RUNBOOK.md)."
+      - alert: ScoringLatencyAboveSLO
+        expr: |
+          histogram_quantile(0.95, sum by (service, le) (rate(hc_request_seconds_bucket{route=~"/score.*"}[5m]))) > 0.05
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.service }} p95 scoring latency above 50 ms"
+          description: "p95 latency is {{ $value | humanizeDuration }} over the last 5 minutes (objective 50 ms)."
+      - alert: ScoringServerErrors
+        expr: |
+          sum by (service) (rate(hc_requests_total{status=~"5.."}[5m]))
+            / clamp_min(sum by (service) (rate(hc_requests_total[5m])), 1e-9) > 0.01
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.service }} returns server errors"
+          description: "More than 1% of requests failed with 5xx in the last 5 minutes."
+      - alert: UnauthorisedRequestSpike
+        expr: sum by (service) (rate(hc_unauthorised_total[5m])) > 1
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.service }}: more than 1 rejected request per second"
+          description: "Requests without valid credentials - a misconfigured client or a probing attempt."
+      - alert: ClientRateLimited
+        expr: sum by (service, client) (rate(hc_rate_limited_total[5m])) > 0.5
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Client {{ $labels.client }} is being rate limited by {{ $labels.service }}"
+          description: "A client keeps exceeding its per-client limit - a runaway job, a retry storm or abuse."
+      - alert: DefaultScoreDrift
+        # validated: Mega Project 1 notebook 01 holdout (46,127 applicants) has an actual default rate of 8.07%
+        # (calibration-by-decile table, mean predicted 8.06%). Alert when the live mean probability of default
+        # returned by the credit-default service leaves 0.5x-2x of that (4.04%-16.15%) for an hour.
+        expr: |
+          (
+            sum(rate(hc_score_value_sum{service="mp1-credit-default"}[1h]))
+              / clamp_min(sum(rate(hc_score_value_count{service="mp1-credit-default"}[1h])), 1e-9) > 0.1615
+            or
+            sum(rate(hc_score_value_sum{service="mp1-credit-default"}[1h]))
+              / clamp_min(sum(rate(hc_score_value_count{service="mp1-credit-default"}[1h])), 1e-9) < 0.0404
+          )
+          and sum(rate(hc_score_value_count{service="mp1-credit-default"}[1h])) > 0.1
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: "Mean predicted default probability {{ $value | humanizePercentage }} - outside 0.5x-2x of the validated 8.07%"
+          description: "The applicant mix or the inputs have shifted. Run the monitoring job (src/monitoring) before trusting further scores."

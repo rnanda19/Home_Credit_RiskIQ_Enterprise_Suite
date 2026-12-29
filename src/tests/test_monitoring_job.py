@@ -64,9 +64,7 @@ def _write_baseline_and_config(
 
 
 def test_exits_zero_when_default_rate_within_threshold(tmp_path):
-    baseline_path, config_path = _write_baseline_and_config(
-        tmp_path, default_rate=0.08, swing_threshold_pp=3.0
-    )
+    baseline_path, config_path = _write_baseline_and_config(tmp_path, default_rate=0.08, swing_threshold_pp=3.0)
     data_path = tmp_path / "new_batch.csv"
     with open(data_path, "w", newline="") as f:
         writer = csv.writer(f)
@@ -85,9 +83,7 @@ def test_exits_zero_when_default_rate_within_threshold(tmp_path):
 
 
 def test_exits_one_when_default_rate_swings_past_threshold(tmp_path):
-    baseline_path, config_path = _write_baseline_and_config(
-        tmp_path, default_rate=0.08, swing_threshold_pp=3.0
-    )
+    baseline_path, config_path = _write_baseline_and_config(tmp_path, default_rate=0.08, swing_threshold_pp=3.0)
     data_path = tmp_path / "new_batch.csv"
     with open(data_path, "w", newline="") as f:
         writer = csv.writer(f)

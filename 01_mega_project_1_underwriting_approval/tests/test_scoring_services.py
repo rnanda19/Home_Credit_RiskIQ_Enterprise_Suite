@@ -18,6 +18,9 @@ THIS_DIR = Path(__file__).resolve().parent
 MP1_DIR = THIS_DIR.parent
 SUITE_ROOT = MP1_DIR.parent
 ARTIFACTS_DIR = MP1_DIR / "decision_engine" / "artifacts"
+# Synthetic CI fixture bundles (scripts/generate_ci_fixture_bundles.py) are not the notebooks' real bundles:
+# the bit-identical comparisons below need the real ones, so a fixture folder counts as "not run yet".
+REAL_BUNDLES = not (ARTIFACTS_DIR / "CI_FIXTURE_BUNDLES.txt").exists()
 
 sys.path.insert(0, str(SUITE_ROOT / "src"))
 sys.path.insert(0, str(MP1_DIR / "services"))
@@ -61,8 +64,12 @@ def _sample_row(bundle) -> dict:
 
 NB01_BUNDLE_PATH = ARTIFACTS_DIR / "notebook_01_champion_model.joblib"
 NB02_BUNDLE_PATH = ARTIFACTS_DIR / "notebook_02_champion_model.joblib"
-skip_no_nb01 = pytest.mark.skipif(not NB01_BUNDLE_PATH.exists(), reason="Notebook 01 has not been run yet")
-skip_no_nb02 = pytest.mark.skipif(not NB02_BUNDLE_PATH.exists(), reason="Notebook 02 has not been run yet")
+skip_no_nb01 = pytest.mark.skipif(
+    not REAL_BUNDLES or not NB01_BUNDLE_PATH.exists(), reason="Notebook 01 has not been run yet"
+)
+skip_no_nb02 = pytest.mark.skipif(
+    not REAL_BUNDLES or not NB02_BUNDLE_PATH.exists(), reason="Notebook 02 has not been run yet"
+)
 
 
 @skip_no_nb01

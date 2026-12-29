@@ -19,6 +19,9 @@ THIS_DIR = Path(__file__).resolve().parent
 MP3_DIR = THIS_DIR.parent
 SUITE_ROOT = MP3_DIR.parent
 ARTIFACTS_DIR = MP3_DIR / "decision_engine" / "artifacts"
+# Synthetic CI fixture bundles (scripts/generate_ci_fixture_bundles.py) are not the notebooks' real bundles:
+# the bit-identical comparisons below need the real ones, so a fixture folder counts as "not run yet".
+REAL_BUNDLES = not (ARTIFACTS_DIR / "CI_FIXTURE_BUNDLES.txt").exists()
 FIXTURE_DIR = SUITE_ROOT / "fixture"
 
 sys.path.insert(0, str(SUITE_ROOT / "src"))
@@ -35,7 +38,9 @@ NB03_CSV = ARTIFACTS_DIR / "notebook_03_repayment_segments.csv"
 NB04_BUNDLE_PATH = ARTIFACTS_DIR / "notebook_04_segment_model.joblib"
 NB04_CSV = ARTIFACTS_DIR / "notebook_04_utilization_segments.csv"
 
-skip_no_nb01 = pytest.mark.skipif(not NB01_SUMMARY_PATH.exists(), reason="Notebook 01 has not been run yet")
+skip_no_nb01 = pytest.mark.skipif(
+    not REAL_BUNDLES or not NB01_SUMMARY_PATH.exists(), reason="Notebook 01 has not been run yet"
+)
 # 2026-09-02 fix: these 3 cross-check tests also read raw fixture CSVs
 # (FIXTURE_DIR below) to independently re-derive features -- a real gap
 # existed where the skip guard only checked the .joblib bundle + notebook
@@ -45,7 +50,8 @@ skip_no_nb01 = pytest.mark.skipif(not NB01_SUMMARY_PATH.exists(), reason="Notebo
 # Now the guard also requires the specific raw fixture file(s) each test
 # reads, so a missing fixture/ directory is a clean skip, not a crash.
 skip_no_nb02 = pytest.mark.skipif(
-    not (
+    not REAL_BUNDLES
+    or not (
         NB02_BUNDLE_PATH.exists()
         and NB02_CSV.exists()
         and (FIXTURE_DIR / "bureau.csv").exists()
@@ -54,7 +60,8 @@ skip_no_nb02 = pytest.mark.skipif(
     reason="Notebook 02 has not been run yet, or raw fixture CSVs are not present locally",
 )
 skip_no_nb03 = pytest.mark.skipif(
-    not (
+    not REAL_BUNDLES
+    or not (
         NB03_BUNDLE_PATH.exists()
         and NB03_CSV.exists()
         and (FIXTURE_DIR / "installments_payments.csv").exists()
@@ -63,9 +70,8 @@ skip_no_nb03 = pytest.mark.skipif(
     reason="Notebook 03 has not been run yet, or raw fixture CSVs are not present locally",
 )
 skip_no_nb04 = pytest.mark.skipif(
-    not (
-        NB04_BUNDLE_PATH.exists() and NB04_CSV.exists() and (FIXTURE_DIR / "credit_card_balance.csv").exists()
-    ),
+    not REAL_BUNDLES
+    or not (NB04_BUNDLE_PATH.exists() and NB04_CSV.exists() and (FIXTURE_DIR / "credit_card_balance.csv").exists()),
     reason="Notebook 04 has not been run yet, or raw fixture CSVs are not present locally",
 )
 

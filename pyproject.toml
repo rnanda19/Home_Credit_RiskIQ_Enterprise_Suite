@@ -1,13 +1,13 @@
 [build-system]
-requires = ["setuptools>=83"]  # 2026-10-14: setuptools<83 carries PYSEC-2026-3447
+requires = ["setuptools>=84.1"]  # 2026-10-14: setuptools<83 carries PYSEC-2026-3447
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "home-credit-riskiq"
-version = "1.0.0"
+version = "2.4.0"
 description = "Home Credit Default Risk — real, end-to-end credit-risk enterprise suite (shared feature/reporting/serving library + Mega Project notebooks)"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "All-Rights-Reserved" }
 authors = [{ name = "Nandagopal R" }]
 dependencies = [
@@ -34,6 +34,7 @@ serving = [
     "pyjwt>=2.15.1",  # 2026-10-14: real OAuth2/JWT (see src/serving/auth_common.py); replaces python-jose (CVE-2026-85394)
     "python-multipart>=0.0.32",
     "slowapi>=0.1.10",
+    "prometheus-client>=0.23",
 ]
 explainability = ["shap>=0.51", "lime>=0.2"]
 dev = ["pytest>=8.0", "httpx>=0.27", "pyflakes>=3.2", "black>=24.0", "bandit>=1.7", "nbformat>=5.9"]
@@ -45,4 +46,30 @@ package-dir = { "" = "src" }
 where = ["src"]
 
 [tool.black]
-line-length = 110
+line-length = 120
+target-version = ["py311", "py312"]
+extend-exclude = "(scripts/build_ipynb_mp4_06\\.py|scripts/pipeline_mp4_nb06\\.py)"
+
+[tool.isort]
+profile = "black"
+line_length = 120
+src_paths = ["src", "scripts", "tests"]
+skip = ["scripts/build_ipynb_mp4_06.py", "scripts/pipeline_mp4_nb06.py"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+no_implicit_optional = true
+follow_imports = "silent"
+files = ["src/serving", "scripts/service_registry.py", "scripts/generate_platform.py", "scripts/results_feed.py",
+         "scripts/build_site.py", "scripts/smoke_test.py", "scripts/fingerprint_bundles.py", "agents", "mlops",
+         "orchestration"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+
+[[tool.mypy.overrides]]
+# request models are built at run time from each bundle's feature list (pydantic.create_model)
+module = ["serving.scoring_service_common", "serving.segment_assignment_common", "src.serving.scoring_service_common",
+          "src.serving.segment_assignment_common"]
+disable_error_code = ["call-overload", "attr-defined", "valid-type"]

@@ -3,6 +3,40 @@
 All notable changes to this repository are documented here. Format loosely
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.4.0] - 2026-12-29
+
+### FraudShield v1.2.0 standard: hardened services, generated platform, signed releases, Emerald site
+
+- **Every scoring service (15/15)** now verifies each model bundle's SHA-256 sidecar before opening it, refuses a
+  missing or mismatching fingerprint and reports degraded (`/ready` 503) instead of crashing; named, rotatable API
+  keys (`HC_API_KEYS`) with constant-time comparison; per-client rate limits with `Retry-After`; `X-Request-ID`;
+  security headers incl. Cross-Origin-Resource-Policy; JSON logs without feature values or client identity;
+  Prometheus `/metrics`; `/score/batch` with a limit; non-finite inputs rejected; public load-failure reasons only.
+- **WARP:** the request and every reason-code variant are scored in one vectorised call (bit-identical, tested).
+- **Containers:** images carry code only - bundles are mounted read-only at run time; `python:3.11-slim` pinned by
+  digest, uid/gid 10001, read-only root filesystem, one worker per container.
+- **Platform:** root `docker-compose.yml` (15 services + Prometheus + Alertmanager + Grafana); Kustomize base +
+  staging + production (restricted Pod Security, default-deny NetworkPolicy, HPA, PDB, TLS ingress, read-only model
+  volume); Kyverno signed-image policy; all generated from `scripts/service_registry.py`.
+- **Observability:** 8 alert rules with promtool unit tests (incl. a default-score drift alert anchored to the
+  validated 8.07% holdout default rate), Alertmanager, Grafana dashboard, `docs/RUNBOOK.md`.
+- **MLOps / agents:** MLflow registration (alias follows the verdict, fixtures never registered), Prefect flow over
+  all 31 notebooks plus a monitoring schedule, MCP server with read-only tools.
+- **CI/CD:** `ci.yml` (lint, mypy, tests on 3.11 and 3.12, notebook syntax, site/config current, compose, Kubernetes,
+  Kyverno, promtool, amtool, validation gate, per-service container smoke + k6, TLS), `security.yml` (pip-audit on
+  every requirements file, bandit, Trivy, SBOM, ZAP per service, dependency review), `release.yml` (signed + verified
+  images, SBOM, provenance, digest-pinned bundles), `deploy.yml` (staged with rollback), `scorecard.yml`; grouped
+  monthly Dependabot. `code-quality.yml` and `docker-build-verify.yml` were folded into these.
+- **Site and README** regenerated from the saved workbooks (`scripts/results_feed.py`, `scripts/build_site.py`) in the
+  Emerald identity; zoomable architecture diagram; reports index; 404 redirect for case-mismatched paths; static
+  notebook exports moved to `docs/reports/notebooks/` so Pages serves them.
+- **Accuracy:** README headline figures replaced by generated ones; Mega Project 4's executive workbook is flagged as
+  carrying an earlier run's fourth-decimal figures (notebook workbooks and the suite rollup agree and are used).
+- **Hygiene:** machine-specific paths removed from notebooks (MP5 notebooks 04 and 06 now use `HC_SUITE_ROOT` or an
+  upward search), HTML exports, docs and scripts; tool-attribution wording replaced with neutral, dated notes.
+- **Dependencies:** setuptools 84.2.1 (GHSA-xmj3-9gf7-h52w), fastapi 0.162.5, pydantic 2.14.4, httpx 0.29.0,
+  pytest 9.2.0, prometheus-client 0.27.0 pinned in `constraints.txt`.
+
 ## [2.3.0] - 2026-10-14
 
 ### Monitoring onboarding, full 15/15 load-test coverage, acceptance thresholds, resilience fix
@@ -592,7 +626,7 @@ to full parity with Mega Projects 1-3 and closing the real gap that this
 suite's own root `README.md`/`ROADMAP.md` still read "3 of 5 Mega
 Projects built" and listed Mega Project 4 as "scoped, not yet built" —
 stale since Mega Project 4's 6 notebooks were actually completed earlier
-in this session.
+the same day.
 
 - **4 new deployable FastAPI services**, hardened from day one (never
   needed a retrofit, unlike Mega Projects 1-3):

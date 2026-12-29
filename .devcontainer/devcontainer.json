@@ -1,0 +1,23 @@
+{
+  "name": "Home Credit RiskIQ",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {"minikube": "none", "helm": "none"}
+  },
+  "hostRequirements": {"cpus": 4, "memory": "16gb"},
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y libgomp1 && pip install -c constraints.txt -r requirements-dev.txt && pre-commit install",
+  "forwardPorts": [8001, 8005, 8007, 8011, 8015, 9090, 3000, 5000],
+  "portsAttributes": {
+    "8001": {"label": "MP1 credit default"},
+    "9090": {"label": "Prometheus"},
+    "3000": {"label": "Grafana"},
+    "5000": {"label": "MLflow UI"}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-python.black-formatter", "ms-python.isort", "ms-python.flake8",
+                     "ms-toolsai.jupyter", "ms-azuretools.vscode-docker", "redhat.vscode-yaml", "github.vscode-github-actions"]
+    }
+  }
+}

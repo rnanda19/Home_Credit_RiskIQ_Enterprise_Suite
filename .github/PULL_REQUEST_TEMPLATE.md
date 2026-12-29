@@ -4,7 +4,7 @@
 
 ## Checklist
 
-- [ ] `make test-all` passes locally (`notebook-check` + `test` + `lint` + `security`)
+- [ ] `make check` passes locally (lint, type-check, all tests, notebook syntax, site and generated config current)
 - [ ] If a notebook changed: it was actually executed end-to-end
       (`jupyter nbconvert --execute`) against a real or synthetic dataset —
       not just edited — and produced 0 errors before this PR was opened

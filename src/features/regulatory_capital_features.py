@@ -214,10 +214,7 @@ def compute_capital_frame(df: pl.DataFrame, pd_col: str = "PD") -> pl.DataFrame:
     pds = df[pd_col].to_list()
     lgds = df["LGD_ASSUMED"].to_list()
     eads = df["EAD_PROXY"].to_list()
-    rows = [
-        compute_capital_row(pd_value=p, lgd=l, segment=s, ead=e)
-        for p, l, s, e in zip(pds, lgds, segments, eads)
-    ]
+    rows = [compute_capital_row(pd_value=p, lgd=l, segment=s, ead=e) for p, l, s, e in zip(pds, lgds, segments, eads)]
     out = pl.DataFrame(rows)
     return pl.concat([df, out], how="horizontal")
 

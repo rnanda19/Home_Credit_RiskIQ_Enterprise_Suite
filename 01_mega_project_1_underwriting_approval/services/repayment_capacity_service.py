@@ -38,6 +38,7 @@ from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from serving.auth_common import add_token_route, require_auth
+from serving.platform_common import ModelState, install_platform  # noqa: E402
 from serving.rate_limit_common import DEFAULT_RATE_LIMIT, install_rate_limiting
 
 
@@ -53,9 +54,12 @@ class RepaymentCapacityRequest(BaseModel):
 app = FastAPI(
     title="Home Credit — Repayment Capacity Analysis (Problem 4)",
     description="Real, deterministic repayment-capacity ratio formulas from Notebook 04 (no trained model).",
-    version="1.0.0",
+    version="1.1.0",
 )
-limiter = install_rate_limiting(app)  # real rate limiting (2026-09-08 hardening)
+_state = ModelState(service="mp1-repayment-capacity")
+_state.mark_formula_service()  # published formula, no model file
+install_platform(app, _state)
+limiter = install_rate_limiting(app)  # per-client rate limiting with Retry-After
 add_token_route(app, limiter=limiter)  # real POST /token -- OAuth2/JWT (2026-09-08 hardening)
 
 

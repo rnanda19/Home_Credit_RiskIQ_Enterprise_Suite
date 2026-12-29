@@ -1,0 +1,43 @@
+# Staging overlay: same images and controls as production in its own namespace, one replica, its own hostname.
+# Every release is deployed here first and smoke-tested before production (.github/workflows/deploy.yml).
+#   kubectl create namespace home-credit-risk-staging
+#   kubectl create secret generic hc-api-keys -n home-credit-risk-staging --from-literal=HC_API_KEYS=<client>:<key>
+#   kubectl apply -k deploy/k8s/overlays/staging
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: home-credit-risk-staging
+resources:
+  - ../../base
+patches:
+  - target: {kind: Deployment}
+    patch: |-
+      - {op: replace, path: /spec/replicas, value: 1}
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: HC_RATE_LIMIT, value: "30/minute"}
+  - target: {kind: HorizontalPodAutoscaler}
+    patch: |-
+      - {op: replace, path: /spec/minReplicas, value: 1}
+      - {op: replace, path: /spec/maxReplicas, value: 2}
+  - target: {kind: PodDisruptionBudget}
+    patch: |-
+      - {op: replace, path: /spec/minAvailable, value: 0}
+  - target: {kind: Namespace, name: home-credit-risk}
+    patch: |-
+      - {op: replace, path: /metadata/name, value: home-credit-risk-staging}
+  - target: {kind: Ingress, name: home-credit-riskiq}
+    patch: |-
+      - {op: replace, path: /spec/tls/0/hosts/0, value: home-credit-staging.example.com}
+      - {op: replace, path: /spec/tls/0/secretName, value: home-credit-staging-tls}
+      - {op: replace, path: /spec/rules/0/host, value: home-credit-staging.example.com}
+images:
+  - name: ghcr.io/rnanda19/hc-mp1-underwriting
+    newTag: 2.4.0
+  - name: ghcr.io/rnanda19/hc-mp2-capital
+    newTag: 2.4.0
+  - name: ghcr.io/rnanda19/hc-mp3-segmentation
+    newTag: 2.4.0
+  - name: ghcr.io/rnanda19/hc-mp4-delinquency
+    newTag: 2.4.0
+  - name: ghcr.io/rnanda19/hc-mp5-liquidity
+    newTag: 2.4.0

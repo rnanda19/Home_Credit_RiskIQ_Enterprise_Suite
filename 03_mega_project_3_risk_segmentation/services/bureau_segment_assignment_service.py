@@ -40,6 +40,7 @@ BUNDLE_PATH = Path(
 app = build_segment_app(
     bundle_path=BUNDLE_PATH,
     title="Home Credit — Credit Bureau Behavioral Segmentation (Problem 2)",
+    service_name="mp3-bureau-segment",
     description="Real bureau behavioral segment assignment using Notebook 02's fitted K-Means model.",
     segment_field_name="bureau_segment",
     history_flag_note="Applicants with zero real bureau history get 'No Bureau History' in the notebook's "

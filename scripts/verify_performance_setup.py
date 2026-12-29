@@ -4,12 +4,11 @@ against real (small) computation, not just import checks. Run this once after se
 confirm the module works correctly on YOUR machine before relying on it in a notebook.
 Prints your machine's real detected hardware and real ceilings — nothing here is invented.
 """
+
+import os  # noqa: E402,F811
 import sys
 import time
 from pathlib import Path
-
-
-import os  # noqa: E402
 
 
 def _find_suite_root(start: Path = None) -> Path:
@@ -35,9 +34,7 @@ def _find_suite_root(start: Path = None) -> Path:
         candidate = Path(env_override)
         if (candidate / marker).exists():
             return candidate
-        raise FileNotFoundError(
-            f"HC_SUITE_ROOT is set to {candidate}, but no {marker} was found there."
-        )
+        raise FileNotFoundError(f"HC_SUITE_ROOT is set to {candidate}, but no {marker} was found there.")
 
     for candidate in [start, *start.parents]:
         if (candidate / marker).exists():
@@ -59,7 +56,7 @@ def _find_suite_root(start: Path = None) -> Path:
         f"{len(well_known)} well-known locations under your home directory). Fix: either (a) "
         "run this from inside the home-credit-enterprise-suite folder, or (b) set an "
         "environment variable before launching Jupyter/Python, e.g. on Windows PowerShell: "
-        '$env:HC_SUITE_ROOT="C:\\Users\\rnand\\Downloads\\home-credit-enterprise-suite" '
+        '$env:HC_SUITE_ROOT="C:\\path\\to\\home-credit-enterprise-suite" '
         "-- see PERFORMANCE_SETUP_README.md."
     )
 
@@ -69,9 +66,15 @@ sys.path.insert(0, str(SUITE_ROOT / "src"))
 print(f"[VERIFY] Resolved suite root: {SUITE_ROOT.name}/ (found by walking up from {Path.cwd().name}/)")
 
 from utils.performance_setup import (  # noqa: E402
-    configure_performance, sklearn_n_jobs, gbm_thread_kwargs,
-    threadpool_guard, free_memory, check_ram_headroom, scan_large_csv,
-    progress, timer,
+    check_ram_headroom,
+    configure_performance,
+    free_memory,
+    gbm_thread_kwargs,
+    progress,
+    scan_large_csv,
+    sklearn_n_jobs,
+    threadpool_guard,
+    timer,
 )
 
 print("=" * 70)
@@ -87,19 +90,20 @@ print("[TEST] idempotency: PASS")
 
 print("=" * 70)
 print("STEP 2 — heavy imports AFTER configure_performance()")
-import numpy as np  # noqa: E402
-import polars as pl  # noqa: E402
-from sklearn.ensemble import RandomForestClassifier  # noqa: E402
-import xgboost as xgb  # noqa: E402
-import lightgbm as lgb  # noqa: E402
 import catboost as cb  # noqa: E402
+import lightgbm as lgb  # noqa: E402
+import numpy as np  # noqa: E402
+import polars as pl  # noqa: E402,F401 - import check only
+import xgboost as xgb  # noqa: E402
+from sklearn.ensemble import RandomForestClassifier  # noqa: E402
+
 print("[TEST] all heavy libraries imported cleanly: PASS")
 
 print("=" * 70)
 print("STEP 3 — env vars actually applied")
-import os  # noqa: E402
-for var in ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
-            "NUMEXPR_NUM_THREADS", "POLARS_MAX_THREADS"]:
+import os  # noqa: E402,F811
+
+for var in ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "POLARS_MAX_THREADS"]:
     val = os.environ.get(var)
     assert val == str(PERF["n_threads"]), f"{var} = {val}, expected {PERF['n_threads']}"
 print(f"[TEST] all thread env vars set to {PERF['n_threads']}: PASS")
@@ -172,6 +176,8 @@ print("[TEST] free_memory() ran without error: PASS")
 
 print("=" * 70)
 print("ALL 10 STEPS PASSED — performance_setup.py is verified end-to-end on this machine.")
-print(f"Real detected hardware this run: {PERF['logical_cores']} logical / "
-      f"{PERF['physical_cores']} physical cores, {PERF['total_ram_gb']:.1f} GB RAM, "
-      f"thread ceiling {PERF['n_threads']}, RAM ceiling {PERF['ram_ceiling_gb']:.1f} GB.")
+print(
+    f"Real detected hardware this run: {PERF['logical_cores']} logical / "
+    f"{PERF['physical_cores']} physical cores, {PERF['total_ram_gb']:.1f} GB RAM, "
+    f"thread ceiling {PERF['n_threads']}, RAM ceiling {PERF['ram_ceiling_gb']:.1f} GB."
+)

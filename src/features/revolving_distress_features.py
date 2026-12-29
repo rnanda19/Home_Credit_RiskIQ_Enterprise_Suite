@@ -108,9 +108,7 @@ def engineer_revolving_distress_features(
     # 0.0 (no jump measurable), not null.
     base = base.with_columns(
         [
-            (pl.col("_UTIL") - pl.col("_UTIL").shift(1).over("SK_ID_CURR"))
-            .fill_null(0.0)
-            .alias("_UTIL_JUMP"),
+            (pl.col("_UTIL") - pl.col("_UTIL").shift(1).over("SK_ID_CURR")).fill_null(0.0).alias("_UTIL_JUMP"),
         ]
     )
     SPIKE_THRESHOLD = 0.15  # real, disclosed: a 15-percentage-point month-over-month utilization jump
@@ -169,9 +167,7 @@ def engineer_revolving_distress_features(
                 pl.col("STREAK_LEN").last().alias("CURRENT_MIN_PAYMENT_ONLY_STREAK_LEN"),
             ]
         )
-        .with_columns(
-            pl.col("_CURRENT_IS_MIN_PAY_ONLY").cast(pl.Int32).alias("CURRENT_IS_MIN_PAYMENT_ONLY_INT")
-        )
+        .with_columns(pl.col("_CURRENT_IS_MIN_PAY_ONLY").cast(pl.Int32).alias("CURRENT_IS_MIN_PAYMENT_ONLY_INT"))
         .select(
             [
                 "SK_ID_CURR",
@@ -231,9 +227,9 @@ def engineer_revolving_distress_features(
                 ((pl.col("_BAL_RECENT") - pl.col("_BAL_EARLY")) / (pl.col("_BAL_EARLY").abs() + 1.0)).alias(
                     "BALANCE_GROWTH_VELOCITY"
                 ),
-                (
-                    (pl.col("_DRAW_RECENT") - pl.col("_DRAW_EARLY")) / (pl.col("_DRAW_EARLY").abs() + 1.0)
-                ).alias("DRAWINGS_VELOCITY"),
+                ((pl.col("_DRAW_RECENT") - pl.col("_DRAW_EARLY")) / (pl.col("_DRAW_EARLY").abs() + 1.0)).alias(
+                    "DRAWINGS_VELOCITY"
+                ),
             ]
         )
         .select(["SK_ID_CURR", "BALANCE_GROWTH_VELOCITY", "DRAWINGS_VELOCITY"])

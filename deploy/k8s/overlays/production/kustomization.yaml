@@ -1,0 +1,28 @@
+# Production overlay: released images, three replicas of each service, keys from the Secret "hc-api-keys".
+# The release workflow also publishes this overlay pinned to the signed image digests (home-credit-k8s.yaml).
+#   kubectl create namespace home-credit-risk
+#   kubectl create secret generic hc-api-keys -n home-credit-risk \
+#     --from-literal=HC_API_KEYS=<client>:<key>,... --from-literal=JWT_SECRET_KEY=<secret>
+#   kubectl apply -k deploy/k8s/overlays/production
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+patches:
+  - target: {kind: Deployment}
+    patch: |-
+      - {op: replace, path: /spec/replicas, value: 3}
+  - target: {kind: HorizontalPodAutoscaler}
+    patch: |-
+      - {op: replace, path: /spec/minReplicas, value: 3}
+images:
+  - name: ghcr.io/rnanda19/hc-mp1-underwriting
+    newTag: 2.4.0
+  - name: ghcr.io/rnanda19/hc-mp2-capital
+    newTag: 2.4.0
+  - name: ghcr.io/rnanda19/hc-mp3-segmentation
+    newTag: 2.4.0
+  - name: ghcr.io/rnanda19/hc-mp4-delinquency
+    newTag: 2.4.0
+  - name: ghcr.io/rnanda19/hc-mp5-liquidity
+    newTag: 2.4.0

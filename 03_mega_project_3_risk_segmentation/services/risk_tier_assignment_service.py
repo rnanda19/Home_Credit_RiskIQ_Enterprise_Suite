@@ -35,6 +35,7 @@ MP3_DIR = THIS_DIR.parent
 SUITE_ROOT = MP3_DIR.parent
 sys.path.insert(0, str(SUITE_ROOT / "src"))
 from serving.auth_common import add_token_route, require_auth
+from serving.platform_common import ModelState, install_platform  # noqa: E402
 from serving.rate_limit_common import DEFAULT_RATE_LIMIT, install_rate_limiting
 
 SUMMARY_PATH = Path(
@@ -43,27 +44,21 @@ SUMMARY_PATH = Path(
         str(MP3_DIR / "decision_engine" / "artifacts" / "notebook_01_summary.json"),
     )
 )
-if not SUMMARY_PATH.exists():
-    raise FileNotFoundError(
-        f"Notebook 01's real summary not found at {SUMMARY_PATH}. Run "
-        "03_mega_project_3_risk_segmentation/notebooks/01_data_driven_risk_tier_construction.ipynb "
-        "end-to-end at least once before starting this service."
-    )
-with open(SUMMARY_PATH) as f:
-    _summary = json.load(f)
 
-_raw_edges = _summary["tiering_config"]["tier_bin_edges"]
-# Real edges as saved: None marks the two non-finite boundaries pd.cut() used
-# (Notebook 01 substitutes None for +/-inf before JSON serialization -- inf
-# is not valid JSON). Reconstructed here exactly as pd.cut() needs them.
-TIER_BIN_EDGES = [
-    (
-        float("-inf")
-        if i == 0 and e is None
-        else (float("inf") if i == len(_raw_edges) - 1 and e is None else e)
-    )
-    for i, e in enumerate(_raw_edges)
-]
+
+def _load_tier_edges() -> list:
+    """Notebook 01's saved CART tier boundaries (a JSON reference file, not executable code)."""
+    with open(SUMMARY_PATH) as f:
+        summary = json.load(f)
+    raw = summary["tiering_config"]["tier_bin_edges"]
+    return [
+        (float("-inf") if i == 0 and e is None else (float("inf") if i == len(raw) - 1 and e is None else e))
+        for i, e in enumerate(raw)
+    ]
+
+
+_state = ModelState(service="mp3-risk-tier")
+TIER_BIN_EDGES = _state.load(_load_tier_edges) or [float("-inf"), float("inf")]
 N_TIERS = len(TIER_BIN_EDGES) - 1
 TIER_LABELS = [f"Tier {i + 1}" for i in range(N_TIERS)]
 
@@ -94,20 +89,28 @@ class RiskTierRequest(BaseModel):
 app = FastAPI(
     title="Home Credit — Data-Driven Risk Tier Assignment (Problem 1)",
     description="Real tier assignment using Notebook 01's real, CART-derived tier boundaries.",
-    version="1.0.0",
+    version="1.1.0",
 )
-limiter = install_rate_limiting(app)  # real rate limiting (2026-09-08 hardening)
+install_platform(app, _state)
+limiter = install_rate_limiting(app)  # per-client rate limiting with Retry-After
 add_token_route(app, limiter=limiter)  # real POST /token -- OAuth2/JWT (2026-09-08 hardening)
 
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "n_real_tiers": N_TIERS}
+    return {
+        "status": "ok" if _state.loaded else "degraded",
+        "model_loaded": _state.loaded,
+        "model_load_error": _state.error,
+        "n_real_tiers": N_TIERS if _state.loaded else 0,
+    }
 
 
 @app.get("/schema", dependencies=[Depends(require_auth)])
 @limiter.limit(DEFAULT_RATE_LIMIT)
 def schema(request: Request):
+    if not _state.loaded:
+        raise HTTPException(status_code=503, detail=f"Model not loaded: {_state.error}")
     return {
         "tier_labels": TIER_LABELS,
         "tier_bin_edges": [None if not (-1e300 < e < 1e300) else e for e in TIER_BIN_EDGES],
@@ -117,8 +120,10 @@ def schema(request: Request):
 @app.post("/score", dependencies=[Depends(require_auth)])
 @limiter.limit(DEFAULT_RATE_LIMIT)
 def score(request: Request, body: RiskTierRequest):
+    if not _state.loaded:
+        raise HTTPException(status_code=503, detail=f"Model not loaded: {_state.error}")
     try:
         tier, idx = _assign_tier(body.PD)
-    except Exception as e:
-        raise HTTPException(status_code=422, detail=f"Tier assignment failed: {type(e).__name__}: {e}")
+    except Exception:
+        raise HTTPException(status_code=422, detail="Tier assignment failed: the record could not be assigned.")
     return {"risk_tier": tier, "tier_index": idx, "n_real_tiers": N_TIERS}

@@ -20,7 +20,6 @@ works end to end, independent of which bundle is loaded.
 import sys
 from pathlib import Path
 
-import joblib
 import pytest
 import requests
 
@@ -30,10 +29,13 @@ SUITE_ROOT = MP5_DIR.parent
 SERVICE_DIR = MP5_DIR / "services"
 
 sys.path.insert(0, str(SUITE_ROOT / "src"))
+
+from serving.platform_common import dump_fingerprinted  # noqa: E402
+
 sys.path.insert(0, str(SUITE_ROOT / "scripts"))
 
-from testing.e2e_process_harness import run_service_subprocess  # noqa: E402
 from generate_ci_fixture_bundles import segment_bundle  # noqa: E402
+from testing.e2e_process_harness import run_service_subprocess  # noqa: E402
 
 PORT = 8903
 TEST_API_KEY = "e2e-pytest-only-test-key"
@@ -43,7 +45,7 @@ TEST_JWT_SECRET = "e2e-pytest-only-test-jwt-secret"
 @pytest.fixture()
 def live_service(tmp_path):
     bundle_path = tmp_path / "notebook_04_segment_model.joblib"
-    joblib.dump(segment_bundle(), bundle_path)
+    dump_fingerprinted(segment_bundle(), bundle_path)
     env = {
         "NB04_SEGMENT_MODEL_PATH": str(bundle_path),
         "API_KEY": TEST_API_KEY,

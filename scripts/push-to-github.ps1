@@ -39,7 +39,7 @@
   Open PowerShell (Run as Administrator is fine but not required -- this
   script doesn't install anything or touch system settings) and run:
 
-      cd "C:\Users\rnand\OneDrive\Portfolio projects\home-credit-enterprise-suite"
+      cd "C:\path\to\home-credit-enterprise-suite"
       powershell -ExecutionPolicy Bypass -File .\scripts\push-to-github.ps1
 
   To make the GitHub repo public (needed for recruiters to see it, and for
@@ -58,7 +58,7 @@
 
 [CmdletBinding()]
 param(
-    [string]$ProjectPath = "C:\Users\rnand\OneDrive\Portfolio projects\home-credit-enterprise-suite",
+    [string]$ProjectPath = (Split-Path -Parent $PSScriptRoot),
     [string]$RepoName    = "Home_Credit_RiskIQ_Enterprise_Suite",
     [switch]$Public
 )

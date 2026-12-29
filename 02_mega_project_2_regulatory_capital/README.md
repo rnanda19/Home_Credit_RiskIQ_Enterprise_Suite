@@ -214,10 +214,12 @@ folder — see the comment at the top of `docker/docker-compose.yml`):
 docker compose -f 02_mega_project_2_regulatory_capital/docker/docker-compose.yml up --build
 ```
 
+**Update, 2026-12-29:** both services compute published Basel/Vasicek formulas and load no model file, so they are ready as soon as they start; the image is built from the generated Dockerfile (python:3.11-slim pinned by digest, uid 10001, read-only). The full stack with monitoring is the root `docker-compose.yml`.
+
 **Update, 2026-09-08**: same as Mega Project 1 — a real `docker build`/
 `docker run` of this exact image (including the real fix for a missing
 `COPY src/serving` that a real CI run caught, see the root `CHANGELOG.md`)
-now runs on every push in `.github/workflows/docker-build-verify.yml`.
+now runs on every push in `.github/workflows/ci.yml` (container and tls jobs, formerly docker-build-verify.yml).
 This build sandbox still has no local Docker daemon, so local
 verification here remains structural only, but the image is no longer
 untested — it builds, runs, and passes a real `/health` check in CI.

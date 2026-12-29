@@ -72,9 +72,9 @@ def engineer_bureau_history_features(
             ]
         )
         .with_columns(
-            (
-                pl.col("BUREAU_AMT_CREDIT_SUM_DEBT_TOTAL") / (pl.col("BUREAU_AMT_CREDIT_SUM_TOTAL") + 1.0)
-            ).alias("BUREAU_DEBT_TO_CREDIT_RATIO")
+            (pl.col("BUREAU_AMT_CREDIT_SUM_DEBT_TOTAL") / (pl.col("BUREAU_AMT_CREDIT_SUM_TOTAL") + 1.0)).alias(
+                "BUREAU_DEBT_TO_CREDIT_RATIO"
+            )
         )
     )
     feature_names = [c for c in bureau_agg.columns if c != "SK_ID_CURR"]
@@ -148,9 +148,7 @@ def engineer_prev_loan_servicing_features_loo(
     )
 
     cc_prev = (
-        credit_card.with_columns(
-            (pl.col("AMT_BALANCE") / (pl.col("AMT_CREDIT_LIMIT_ACTUAL") + 1.0)).alias("_ut")
-        )
+        credit_card.with_columns((pl.col("AMT_BALANCE") / (pl.col("AMT_CREDIT_LIMIT_ACTUAL") + 1.0)).alias("_ut"))
         .group_by("SK_ID_PREV")
         .agg(
             [
@@ -162,9 +160,7 @@ def engineer_prev_loan_servicing_features_loo(
         )
     )
     cc_curr = (
-        credit_card.with_columns(
-            (pl.col("AMT_BALANCE") / (pl.col("AMT_CREDIT_LIMIT_ACTUAL") + 1.0)).alias("_ut")
-        )
+        credit_card.with_columns((pl.col("AMT_BALANCE") / (pl.col("AMT_CREDIT_LIMIT_ACTUAL") + 1.0)).alias("_ut"))
         .group_by("SK_ID_CURR")
         .agg(
             [
@@ -255,12 +251,8 @@ def engineer_previous_application_features(
         )
         .with_columns(
             [
-                (pl.col("PREVAPP_CNT_APPROVED") / (pl.col("PREVAPP_CNT_TOTAL") + 1.0)).alias(
-                    "PREVAPP_APPROVAL_RATE"
-                ),
-                (pl.col("PREVAPP_CNT_REFUSED") / (pl.col("PREVAPP_CNT_TOTAL") + 1.0)).alias(
-                    "PREVAPP_REFUSAL_RATE"
-                ),
+                (pl.col("PREVAPP_CNT_APPROVED") / (pl.col("PREVAPP_CNT_TOTAL") + 1.0)).alias("PREVAPP_APPROVAL_RATE"),
+                (pl.col("PREVAPP_CNT_REFUSED") / (pl.col("PREVAPP_CNT_TOTAL") + 1.0)).alias("PREVAPP_REFUSAL_RATE"),
             ]
         )
     )

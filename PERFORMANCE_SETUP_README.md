@@ -76,7 +76,7 @@ directory actually is:
 1. An `HC_SUITE_ROOT` environment variable, if you set one — the most reliable option if
    your setup is unusual. On Windows, before launching Jupyter:
    ```powershell
-   $env:HC_SUITE_ROOT="C:\Users\rnand\OneDrive\Portfolio projects\home-credit-enterprise-suite"
+   $env:HC_SUITE_ROOT="C:\path\to\home-credit-enterprise-suite"
    jupyter lab
    ```
 2. Walking **upward** from the working directory — covers running from inside the project
@@ -85,11 +85,11 @@ directory actually is:
 
 (Two earlier versions of this file assumed the working directory always *was* the project
 root, then assumed it was always somewhere *inside* the project — both real bugs, now fixed;
-see the Evidence Ledger discussion in this session for the failures that led here.)
+see LESSONS_LEARNED.md for the failures that led here.)
 
 ## Two things this module deliberately does NOT do
 
-- **It does not claim a speedup percentage.** Claude never runs this suite on your real
+- **It does not claim a speedup percentage.** The build process never runs this suite on the real
   hardware or your real data, so any specific "N% faster" figure would be invented. Time
   your own real runs (the `@timer` decorator and `verify_performance_setup.py`'s own printed
   timings give you real numbers) if you want to compare before/after.

@@ -43,6 +43,7 @@ BUNDLE_PATH = Path(
 app = build_scoring_app(
     bundle_path=BUNDLE_PATH,
     title="Home Credit — Revolving/Credit-Card Distress Early Warning (Problem 3)",
+    service_name="mp4-revolving-distress",
     description="Real revolving-distress-risk scoring using Notebook 03's trained champion model on real "
     "credit-card utilization and payment behavioral features.",
     score_label="probability",

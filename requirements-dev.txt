@@ -1,0 +1,29 @@
+# Developer tools and everything the test suite imports (install with -c constraints.txt for the pinned versions)
+#   pip install -c constraints.txt -r requirements-dev.txt
+fastapi
+uvicorn[standard]
+pydantic
+pyjwt
+python-multipart
+slowapi
+prometheus-client
+joblib
+numpy
+pandas
+scipy
+scikit-learn
+polars
+httpx
+requests
+pytest
+openpyxl
+pyyaml
+nbformat
+mcp>=2.4,<3
+black==26.12.0
+isort==9.0.2
+flake8==7.5.0
+mypy==2.5.0
+types-requests
+types-PyYAML
+pre-commit>=3.7

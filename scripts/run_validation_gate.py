@@ -139,7 +139,9 @@ def check_project_tests(project: str) -> dict:
     cmd = [sys.executable, "-m", "pytest", "tests/", "-v"]
     import os
 
-    env = {"PYTHONPATH": f"{project_dir / 'services'}:{REPO_ROOT / 'src'}:{REPO_ROOT}:{os.environ.get('PYTHONPATH', '')}"}
+    env = {
+        "PYTHONPATH": f"{project_dir / 'services'}:{REPO_ROOT / 'src'}:{REPO_ROOT}:{os.environ.get('PYTHONPATH', '')}"
+    }
     t0 = time.time()
     code, out = _run(cmd, cwd=project_dir, env=env)
     n_skipped = out.count(" SKIPPED")
@@ -204,7 +206,7 @@ def check_bundle_sklearn_version() -> dict:
     return {
         "name": "bundle_sklearn_version_consistency",
         "description": "Loads every real .joblib bundle under the installed scikit-learn and checks for InconsistentVersionWarning.",
-        "command": "python -c \"<loads every */decision_engine/artifacts/*.joblib and checks for InconsistentVersionWarning>\"",
+        "command": 'python -c "<loads every */decision_engine/artifacts/*.joblib and checks for InconsistentVersionWarning>"',
         "status": "PASS" if code == 0 else "FAIL",
         "duration_s": round(time.time() - t0, 2),
         "evidence": _tail(out),
@@ -258,7 +260,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default=str(REPO_ROOT / "validation-results.json"))
     parser.add_argument("--skip-pip-audit", action="store_true")
-    parser.add_argument("--skip-project-tests", action="store_true", help="Run only src/tests/ and the bundle check (fast loop).")
+    parser.add_argument(
+        "--skip-project-tests", action="store_true", help="Run only src/tests/ and the bundle check (fast loop)."
+    )
     args = parser.parse_args()
 
     checks = [check_shared_tests()]

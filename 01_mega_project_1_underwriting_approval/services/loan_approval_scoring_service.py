@@ -40,6 +40,7 @@ BUNDLE_PATH = Path(
 app = build_scoring_app(
     bundle_path=BUNDLE_PATH,
     title="Home Credit — Loan Application Approval (Problem 2)",
+    service_name="mp1-loan-approval",
     description="Real loan-approval-probability scoring using Notebook 02's trained champion model.",
     score_label="approval_probability",
 )

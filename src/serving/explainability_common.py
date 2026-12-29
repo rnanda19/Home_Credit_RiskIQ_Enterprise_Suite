@@ -25,6 +25,7 @@ def top_reason_codes(
     raw_payload: dict,
     baseline_payload: dict,
     n: int = 3,
+    predict_many=None,
 ) -> list[dict]:
     """predict_fn(payload) -> the caller's own real scoring function (e.g. this
     suite's `score_one()`), returning a real probability for that payload.
@@ -40,15 +41,19 @@ def top_reason_codes(
     baseline in raw_payload contributes nothing and is never listed -- this
     never fabricates a reason that isn't real (a request that matches its own
     baseline everywhere returns an empty list, not a padded one)."""
-    base_pred = predict_fn(raw_payload)
-    impacts = []
-    for feature, raw_value in raw_payload.items():
-        baseline_value = baseline_payload.get(feature)
-        if raw_value == baseline_value:
-            continue
+    changed = [f for f, v in raw_payload.items() if v != baseline_payload.get(f)]
+    occluded_rows = []
+    for feature in changed:
         occluded = dict(raw_payload)
-        occluded[feature] = baseline_value
-        occluded_pred = predict_fn(occluded)
-        impacts.append({"factor": feature, "contribution": base_pred - occluded_pred})
+        occluded[feature] = baseline_payload.get(feature)
+        occluded_rows.append(occluded)
+    if predict_many is not None:
+        # WARP: the request and every occluded variant scored in one vectorised call
+        preds = list(predict_many([raw_payload, *occluded_rows]))
+        base_pred, occluded_preds = float(preds[0]), [float(v) for v in preds[1:]]
+    else:
+        base_pred = predict_fn(raw_payload)
+        occluded_preds = [predict_fn(o) for o in occluded_rows]
+    impacts = [{"factor": feature, "contribution": base_pred - occ} for feature, occ in zip(changed, occluded_preds)]
     impacts.sort(key=lambda r: abs(r["contribution"]), reverse=True)
     return impacts[:n]

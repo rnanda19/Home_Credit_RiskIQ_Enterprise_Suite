@@ -33,6 +33,9 @@ THIS_DIR = Path(__file__).resolve().parent
 MP5_DIR = THIS_DIR.parent
 SUITE_ROOT = MP5_DIR.parent
 ARTIFACTS_DIR = MP5_DIR / "decision_engine" / "artifacts"
+# Synthetic CI fixture bundles (scripts/generate_ci_fixture_bundles.py) are not the notebooks' real bundles:
+# the bit-identical comparisons below need the real ones, so a fixture folder counts as "not run yet".
+REAL_BUNDLES = not (ARTIFACTS_DIR / "CI_FIXTURE_BUNDLES.txt").exists()
 REPORTS_DIR = MP5_DIR / "decision_engine" / "reports"
 
 sys.path.insert(0, str(SUITE_ROOT / "src"))
@@ -55,7 +58,7 @@ def _find_nb04_csv():
 
 
 skip_no_nb04 = pytest.mark.skipif(
-    not (NB04_BUNDLE_PATH.exists() and _find_nb04_csv() is not None),
+    not REAL_BUNDLES or not (NB04_BUNDLE_PATH.exists() and _find_nb04_csv() is not None),
     reason="Notebook 04 has not been (re-)run yet with the segment-model persistence code",
 )
 
@@ -84,9 +87,7 @@ def test_prepayment_segment_service_matches_notebook_assignment(monkeypatch):
     seg_df = pd.read_csv(_find_nb04_csv())
     real_with_segment = seg_df[seg_df["PREPAYMENT_SEGMENT"] != "No Payment History"]
     if real_with_segment.empty:
-        pytest.skip(
-            "No real applicant with an assigned prepayment segment found in the notebook's own output"
-        )
+        pytest.skip("No real applicant with an assigned prepayment segment found in the notebook's own output")
     real_row = real_with_segment.iloc[0]
     expected_segment = real_row["PREPAYMENT_SEGMENT"]
     payload = {f: float(real_row[f]) for f in feature_names}

@@ -284,9 +284,7 @@ def bootstrap_cash_flow_at_risk(
         )
 
     n_anchor = min(n_anchor_periods, periods.height)
-    anchor_scheduled_per_period = float(
-        periods.sort("_PERIOD_ID").tail(n_anchor)["SCHEDULED_CASH_AMT"].mean()
-    )
+    anchor_scheduled_per_period = float(periods.sort("_PERIOD_ID").tail(n_anchor)["SCHEDULED_CASH_AMT"].mean())
 
     rng = np.random.default_rng(seed)
     RECONCILIATION_TOLERANCE_PCT = 0.02  # 2% relative -- real, disclosed tolerance

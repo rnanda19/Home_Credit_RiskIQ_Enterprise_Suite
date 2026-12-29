@@ -42,6 +42,7 @@ BUNDLE_PATH = Path(
 app = build_scoring_app(
     bundle_path=BUNDLE_PATH,
     title="Home Credit — POS/Cash Loan Delinquency Trajectory (Problem 4)",
+    service_name="mp4-pos-cash-trajectory",
     description="Real POS/cash-trajectory-risk scoring using Notebook 04's trained champion model on real "
     "POS/cash-loan delinquency behavioral features.",
     score_label="probability",

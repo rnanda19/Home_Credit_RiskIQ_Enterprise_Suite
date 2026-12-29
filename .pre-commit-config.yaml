@@ -1,0 +1,51 @@
+# pre-commit install  ->  these checks run on every commit (the same tools and versions as CI)
+default_language_version:
+  python: python3
+exclude: ^(data|docs/reports|docs/dashboards)/
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+      - id: check-json
+      - id: check-toml
+      - id: end-of-file-fixer
+        exclude: \.(html|svg|csv|ipynb)$
+      - id: trailing-whitespace
+        exclude: \.(html|svg|csv|md|ipynb)$
+      - id: check-added-large-files
+        args: [--maxkb=25000]
+      - id: check-merge-conflict
+      - id: detect-private-key
+  - repo: https://github.com/psf/black-pre-commit-mirror
+    rev: 26.12.0
+    hooks:
+      - id: black
+  - repo: https://github.com/PyCQA/isort
+    rev: 9.0.2
+    hooks:
+      - id: isort
+  - repo: https://github.com/PyCQA/flake8
+    rev: 7.5.0
+    hooks:
+      - id: flake8
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: notebook-syntax
+        name: notebook syntax (31 notebooks)
+        entry: python scripts/check_notebook_syntax.py
+        language: python
+        additional_dependencies: [nbformat]
+        files: \.ipynb$
+        pass_filenames: false
+      - id: generated-platform
+        name: generated deployment files are current
+        entry: python scripts/generate_platform.py --check
+        language: system
+        pass_filenames: false
+        files: ^(scripts/(service_registry|generate_platform)\.py|.*docker.*|deploy/.*)$

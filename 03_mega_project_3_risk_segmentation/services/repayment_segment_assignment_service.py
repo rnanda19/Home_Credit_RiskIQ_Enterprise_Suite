@@ -40,6 +40,7 @@ BUNDLE_PATH = Path(
 app = build_segment_app(
     bundle_path=BUNDLE_PATH,
     title="Home Credit — Repayment Behavior Segmentation (Problem 3)",
+    service_name="mp3-repayment-segment",
     description="Real repayment-behavior segment assignment using Notebook 03's fitted, winsorized K-Means model.",
     segment_field_name="repayment_segment",
     history_flag_note="Applicants with zero real previous-loan repayment history get 'No Repayment History' "

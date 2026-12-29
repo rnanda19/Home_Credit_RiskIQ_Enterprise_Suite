@@ -1,0 +1,98 @@
+# promtool test rules deploy/observability/alerts_test.yml  - unit tests for the alert rules
+rule_files: [alerts.yml]
+evaluation_interval: 15s
+tests:
+  - interval: 15s
+    input_series:
+      - series: 'up{job="home-credit-scoring",instance="mp1-credit-default:8001"}'
+        values: "0x8"
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: ScoringServiceDown
+        exp_alerts:
+          - exp_labels: {severity: critical, job: home-credit-scoring, instance: "mp1-credit-default:8001"}
+            exp_annotations: {summary: "mp1-credit-default:8001 is not answering", description: "Prometheus could not scrape this scoring service for 1 minute. Its decisions are not being served."}
+  - interval: 15s
+    input_series:
+      - series: 'hc_model_loaded{service="mp3-bureau-segment",instance="mp3-bureau-segment:8008"}'
+        values: "0x8"
+      - series: 'hc_model_integrity_failures_total{service="mp3-bureau-segment",instance="mp3-bureau-segment:8008"}'
+        values: "0 1 1 1 1 1 1 1 1"
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: ModelNotLoaded
+        exp_alerts:
+          - exp_labels: {severity: critical, service: mp3-bureau-segment}
+            exp_annotations: {summary: "mp3-bureau-segment is running without a model", description: "Scoring answers 503 and /ready is 503. Check the startup log for 'MODEL NOT LOADED' (docs/RUNBOOK.md)."}
+      - eval_time: 2m
+        alertname: ModelIntegrityFailure
+        exp_alerts:
+          - exp_labels: {severity: critical, service: mp3-bureau-segment}
+            exp_annotations: {summary: "mp3-bureau-segment: a model file failed its SHA-256 fingerprint check", description: "Treat as a security incident: the mounted bundle is not the fingerprinted one (docs/RUNBOOK.md)."}
+  - interval: 1m
+    input_series:
+      # 5% of requests are 5xx for 15 minutes
+      - series: 'hc_requests_total{service="mp2-capital-requirement",route="/score",status="500"}'
+        values: "0+5x15"
+      - series: 'hc_requests_total{service="mp2-capital-requirement",route="/score",status="200"}'
+        values: "0+95x15"
+    alert_rule_test:
+      - eval_time: 14m
+        alertname: ScoringServerErrors
+        exp_alerts:
+          - exp_labels: {severity: critical, service: mp2-capital-requirement}
+            exp_annotations: {summary: "mp2-capital-requirement returns server errors", description: "More than 1% of requests failed with 5xx in the last 5 minutes."}
+  - interval: 1m
+    input_series:
+      - series: 'hc_unauthorised_total{service="mp1-loan-approval"}'
+        values: "0+120x15"
+      - series: 'hc_rate_limited_total{service="mp1-loan-approval",client="batch-job"}'
+        values: "0+60x20"
+    alert_rule_test:
+      - eval_time: 14m
+        alertname: UnauthorisedRequestSpike
+        exp_alerts:
+          - exp_labels: {severity: warning, service: mp1-loan-approval}
+            exp_annotations: {summary: "mp1-loan-approval: more than 1 rejected request per second", description: "Requests without valid credentials - a misconfigured client or a probing attempt."}
+      - eval_time: 18m
+        alertname: ClientRateLimited
+        exp_alerts:
+          - exp_labels: {severity: warning, service: mp1-loan-approval, client: batch-job}
+            exp_annotations: {summary: "Client batch-job is being rate limited by mp1-loan-approval", description: "A client keeps exceeding its per-client limit - a runaway job, a retry storm or abuse."}
+  - interval: 1m
+    input_series:
+      # healthy: mean predicted PD 8% (validated 8.07%) at 1 request/s - no drift alert
+      - series: 'hc_score_value_sum{service="mp1-credit-default"}'
+        values: "0+4.8x120"
+      - series: 'hc_score_value_count{service="mp1-credit-default"}'
+        values: "0+60x120"
+    alert_rule_test:
+      - {eval_time: 110m, alertname: DefaultScoreDrift, exp_alerts: []}
+  - interval: 1m
+    input_series:
+      # drifted: mean predicted PD 25% for two hours at 1 request/s
+      - series: 'hc_score_value_sum{service="mp1-credit-default"}'
+        values: "0+15x130"
+      - series: 'hc_score_value_count{service="mp1-credit-default"}'
+        values: "0+60x130"
+    alert_rule_test:
+      - eval_time: 125m
+        alertname: DefaultScoreDrift
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {summary: "Mean predicted default probability 25% - outside 0.5x-2x of the validated 8.07%", description: "The applicant mix or the inputs have shifted. Run the monitoring job (src/monitoring) before trusting further scores."}
+  - interval: 1m
+    input_series:
+      # p95 latency ~80 ms on /score for 20 minutes
+      - series: 'hc_request_seconds_bucket{service="mp4-early-delinquency",route="/score",le="0.05"}'
+        values: "0+10x20"
+      - series: 'hc_request_seconds_bucket{service="mp4-early-delinquency",route="/score",le="0.1"}'
+        values: "0+100x20"
+      - series: 'hc_request_seconds_bucket{service="mp4-early-delinquency",route="/score",le="+Inf"}'
+        values: "0+100x20"
+    alert_rule_test:
+      - eval_time: 18m
+        alertname: ScoringLatencyAboveSLO
+        exp_alerts:
+          - exp_labels: {severity: warning, service: mp4-early-delinquency}
+            exp_annotations: {summary: "mp4-early-delinquency p95 scoring latency above 50 ms", description: "p95 latency is 97.22ms over the last 5 minutes (objective 50 ms)."}

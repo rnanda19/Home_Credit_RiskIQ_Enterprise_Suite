@@ -78,9 +78,7 @@ def run_service_subprocess(
         full_env.update(env_overrides)
 
     base_url = f"http://127.0.0.1:{port}"
-    log_file = tempfile.NamedTemporaryFile(
-        mode="w+", prefix=f"e2e_{module_name}_", suffix=".log", delete=False
-    )
+    log_file = tempfile.NamedTemporaryFile(mode="w+", prefix=f"e2e_{module_name}_", suffix=".log", delete=False)
     process = subprocess.Popen(
         [
             sys.executable,

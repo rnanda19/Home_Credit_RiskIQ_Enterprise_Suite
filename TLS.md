@@ -16,7 +16,7 @@ of them terminates TLS.
 
 **Verified end-to-end for all 15 deployable services across all 5 Mega
 Projects** (extended 2026-09-10 from one representative service -- MP1
-Problem 1 only) in `.github/workflows/docker-build-verify.yml`'s
+Problem 1 only) in `.github/workflows/ci.yml` (container and tls jobs, formerly docker-build-verify.yml)'s
 `tls-termination-verify` job, on every push to `main`. One matrix entry
 per Mega Project; each entry:
 
@@ -108,7 +108,7 @@ does not replace authentication.
    Add the matching backend block (no `ports:`) to that Mega Project's
    `docker-compose.tls.yml`, add a `server` block to its
    `docker/tls/nginx.conf` on `9000 + <its plain-HTTP port>`, and add it
-   to `docker-build-verify.yml`'s `tls-termination-verify` matrix entry's
+   to `ci.yml` (formerly docker-build-verify.yml)'s `tls-termination-verify` matrix entry's
    `services_json` for that Mega Project.
 2. All three files (`docker-compose.tls.yml`, `docker/tls/nginx.conf`,
    the CI matrix entry) are generated from the same service list per

@@ -9,7 +9,6 @@ Limiter -- no mocked rate-limit state.
 import sys
 from pathlib import Path
 
-import joblib
 import numpy as np
 from fastapi import FastAPI, Request
 from fastapi.testclient import TestClient
@@ -18,6 +17,7 @@ SUITE_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(SUITE_ROOT / "src"))
 
 from serving.auth_common import add_token_route  # noqa: E402
+from serving.platform_common import dump_fingerprinted  # noqa: E402
 from serving.rate_limit_common import (  # noqa: E402
     DEFAULT_RATE_LIMIT,
     TOKEN_RATE_LIMIT,
@@ -44,7 +44,7 @@ def _fit_tiny_classifier_bundle(tmp_path):
         "champion_name": "LogisticRegression",
     }
     bundle_path = tmp_path / "bundle.joblib"
-    joblib.dump(bundle, bundle_path)
+    dump_fingerprinted(bundle, bundle_path)
     return bundle_path
 
 

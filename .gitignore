@@ -82,3 +82,14 @@ all ipynb and py files/
 # as a build artifact instead; see .github/workflows/ci.yml's
 # validation-gate job).
 validation-results.json
+
+# operations layer outputs and local secrets (2026-12-29)
+deploy/observability/alertmanager/secrets/
+mlops/mlruns/
+mlops/mlflow.db
+orchestration/runs/
+loadtest-summary.json
+pytest-*.xml
+rendered.yaml
+.kubeconform-cache/
+zap/

@@ -1,27 +1,48 @@
-# Dependabot configuration -- automated dependency vulnerability alerts and
-# update pull requests. Free, native GitHub feature; no external service.
+# Grouped, monthly updates: one pull request per ecosystem instead of one per package.
+# Security updates still arrive immediately (they ignore the schedule) once Dependabot security updates are on.
+# Major versions are excluded: a new major (polars 2, a new scikit-learn) can change model results or unpickle the
+# saved bundles differently, so it is planned as a model change with re-validation, not merged as a routine update.
 version: 2
 updates:
-  # Python dependencies (pyproject.toml + requirements*.txt at repo root)
-  - package-ecosystem: "pip"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-    labels:
-      - "dependencies"
-      - "security"
-    commit-message:
-      prefix: "deps"
-
-  # GitHub Actions workflow dependencies (action versions pinned in .github/workflows)
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-    labels:
-      - "dependencies"
-      - "ci"
-    commit-message:
-      prefix: "ci"
+  - package-ecosystem: pip
+    directories:
+      - "/"
+      - "/01_mega_project_1_underwriting_approval/services"
+      - "/02_mega_project_2_regulatory_capital/services"
+      - "/03_mega_project_3_risk_segmentation/services"
+      - "/04_mega_project_4_delinquency_prevention/services"
+      - "/05_mega_project_5_liquidity_cashflow/services"
+      - "/demo"
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 1
+    commit-message: {prefix: deps}
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      python-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 1
+    commit-message: {prefix: ci}
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directories:
+      - "/01_mega_project_1_underwriting_approval/docker"
+      - "/02_mega_project_2_regulatory_capital/docker"
+      - "/03_mega_project_3_risk_segmentation/docker"
+      - "/04_mega_project_4_delinquency_prevention/docker"
+      - "/05_mega_project_5_liquidity_cashflow/docker"
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 1
+    ignore:
+      # python:3.11-slim -> 3.12+ changes the interpreter; the pinned ML wheels and saved bundles are verified for 3.11
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    groups:
+      base-images:
+        patterns: ["*"]

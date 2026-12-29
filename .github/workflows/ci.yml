@@ -1,153 +1,291 @@
 name: CI
-
 on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CODE: src tests scripts agents mlops orchestration docs/architecture demo
 
 jobs:
-  notebook-syntax:
+  quality:
+    name: Lint and type-check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
-      - name: Install nbformat
-        run: pip install nbformat
-      - name: Validate every notebook is well-formed (nbformat schema)
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -c constraints.txt -r requirements-dev.txt
+      - name: black, isort, flake8 (max line 120) and mypy
         run: |
-          python - <<'EOF'
-          import glob, sys
-          import nbformat
-          failed = []
-          for path in glob.glob("**/*.ipynb", recursive=True):
-              try:
-                  nb = nbformat.read(path, as_version=4)
-                  nbformat.validate(nb)
-                  print(f"OK   {path}")
-              except Exception as e:
-                  failed.append((path, e))
-                  print(f"FAIL {path}: {e}")
-          if failed:
-              sys.exit(1)
-          EOF
+          CODE="$CODE $(ls -d 0*_mega_project_*/services 0*_mega_project_*/tests)"
+          black --check $CODE
+          isort --check-only $CODE
+          flake8 $CODE
+          mypy
 
-  shared-tests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.11"
-      - name: Install shared serving dependencies
-        # 2026-09-02 fix: this job was failing CI -- test_serving_common.py
-        # builds real fitted scikit-learn bundles in-fixture (joblib, numpy,
-        # scikit-learn) and scoring_service_common.py's /score handler does
-        # a lazy `import pandas` to build the prediction row -- none of
-        # which were declared here, so a fresh CI runner ModuleNotFoundError'd
-        # in ~11s. Verified fixed in a clean venv with exactly this install
-        # list: 18/18 tests pass. (It passed locally before this fix only
-        # because the sandbox's ambient Python already had these installed
-        # -- an undeclared-dependency gap, not a code or test bug.)
-        # 2026-09-02 second fix: same class of gap -- src/tests/test_liquidity_
-        # cashflow_features.py (added with Mega Project 5's HYPER shared feature
-        # module) does `import polars as pl` at module level, which was not
-        # declared here either, so a fresh CI runner ModuleNotFoundError'd during
-        # collection and interrupted the whole job (1 error, 0 tests run). Added.
-        run: pip install -c constraints.txt fastapi "uvicorn[standard]" pydantic pytest httpx joblib numpy scikit-learn pandas polars pyjwt python-multipart slowapi  # 2026-10-14: python-jose replaced with pyjwt (CVE-2026-85394); -c constraints.txt pins the tested, reproducible versions
-      - name: Run src/tests/ (HYPER shared-component tests -- auth_common.py,
-          explainability_common.py; no business data, no notebook artifacts needed)
-        run: python -m pytest src/tests/ -v
-
-  unit-tests:
+  tests:
+    name: Tests (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        project:
-          - 01_mega_project_1_underwriting_approval
-          - 02_mega_project_2_regulatory_capital
-          - 03_mega_project_3_risk_segmentation
-          - 04_mega_project_4_delinquency_prevention
-          - 05_mega_project_5_liquidity_cashflow
+        python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
-      - name: Install serving + test dependencies
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -c constraints.txt -r requirements-dev.txt
+      # Real model bundles are git-ignored notebook outputs, so the bit-identical service tests skip here; the
+      # security, platform and live-process tests use synthetic fixture bundles written in temporary folders.
+      - name: Repository and shared-library tests
+        run: pytest tests src/tests --junitxml=pytest-shared.xml
+      - name: Mega Project tests (each in its own folder - same file names per project)
         run: |
-          if [ -f "${{ matrix.project }}/services/requirements-services.txt" ]; then
-            pip install -c constraints.txt -r ${{ matrix.project }}/services/requirements-services.txt
-          fi
-          pip install -c constraints.txt pytest httpx requests
-        if: hashFiles(format('{0}/tests/**', matrix.project)) != ''
-      - name: Run scoring-service tests
-        run: |
-          cd ${{ matrix.project }}
-          pytest tests/ -v
-        if: hashFiles(format('{0}/tests/**', matrix.project)) != ''
-        # Tests that need a real trained model bundle or fitted segment
-        # model (each project's own .joblib bundles -- gitignored, produced
-        # only by running those notebooks on real data) are marked
-        # skip-if-missing rather than failing CI on a fresh clone with no
-        # bundle present yet -- see each project's tests/test_scoring_services.py.
-        # Every /schema and /score call in these tests now sends a real
-        # X-API-Key header matching a monkeypatched API_KEY env var
-        # (2026-09-02 hardening -- see src/serving/auth_common.py); /health
-        # stays unauthenticated on every service. The matrix includes Mega
-        # Project 4 with a hashFiles guard so this job does not fail before
-        # MP4's own tests/ directory exists yet.
-        # 2026-09-08: this same `pytest tests/ -v` step also picks up MP1's
-        # and MP3's new tests/test_e2e_live_service.py -- a REAL end-to-end
-        # integration test that launches the real service as a real `uvicorn`
-        # subprocess (not in-process TestClient) and talks to it over real
-        # HTTP via `requests`, added to this job's install line above. See
-        # src/testing/e2e_process_harness.py and E2E_TESTING.md.
+          for p in 0*_mega_project_*; do
+            echo "::group::$p"
+            (cd "$p" && pytest tests --junitxml="../pytest-$p.xml") || exit 1
+            echo "::endgroup::"
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pytest-report-${{ matrix.python-version }}
+          path: pytest-*.xml
 
-  validation-gate:
-    # 2026-10-14: automates the Phase 1/2 audit itself -- runs the suite's
-    # real test evidence + the bundle/sklearn-version consistency check
-    # and uploads validation-results.json (commit SHA + per-check
-    # PASS/FAIL/BLOCKED/NOT RUN) as a build artifact, so "did this pass"
-    # is answered by a downloadable file, not a claim in a PR description.
-    # pip-audit runs as its own job (code-quality.yml's dependency-audit);
-    # skipped here to avoid running it twice per push.
-    needs: [unit-tests]
+  notebooks:
+    name: Notebook syntax
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
-      - name: Install test dependencies (pinned)
-        run: pip install -c constraints.txt pytest httpx requests joblib numpy scikit-learn pandas polars fastapi "uvicorn[standard]" pydantic pyjwt python-multipart slowapi
-      - name: Run validation gate (skips pip-audit -- see dependency-audit job; skips per-project live-service tests -- those need real .joblib bundles this CI runner does not have)
-        # 2026-10-14 fix: run_validation_gate.py now exits 0 (PASS), 1
-        # (FAIL -- a check actually ran and found a real problem), or 2
-        # (BLOCKED, no FAIL -- every check either passed or could not run
-        # for a reason outside this suite's own code). Before this fix the
-        # script exited 1 for BOTH FAIL and BLOCKED, and on a fresh CI
-        # checkout check_bundle_sklearn_version() is ALWAYS BLOCKED (the
-        # real .joblib bundles it loads are gitignored and never present
-        # here) -- so this job failed on every single run regardless of
-        # whether anything was actually broken. Exit code 2 is now a
-        # warning annotation, not a build failure; validation-results.json
-        # (uploaded below) still records BLOCKED truthfully either way.
+      - run: pip install nbformat
+      - run: python scripts/check_notebook_syntax.py
+
+  site:
+    name: Website, README and generated config are current
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -c constraints.txt openpyxl
+      - run: python scripts/build_site.py --check
+      - run: python scripts/generate_platform.py --check
+
+  infrastructure:
+    name: Compose, Kubernetes, alert rules and Alertmanager validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: docker compose config (full stack and every Mega Project file)
+        run: |
+          API_KEY=ci docker compose config -q
+          for f in 0*_mega_project_*/docker/docker-compose*.yml; do API_KEY=ci docker compose -f "$f" config -q; echo "ok $f"; done
+      - name: Install kustomize and kubeconform
+        run: |
+          curl -fsSL https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.6.0/kustomize_v5.6.0_linux_amd64.tar.gz | tar -xz
+          curl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz | tar -xz
+      - name: Validate Kubernetes manifests (base, staging and production)
+        # schemas come from raw.githubusercontent.com, which throttles shared runners: cache them and retry
+        run: |
+          mkdir -p .kubeconform-cache
+          for k in deploy/k8s/base deploy/k8s/overlays/staging deploy/k8s/overlays/production; do
+            ./kustomize build "$k" > rendered.yaml
+            for attempt in 1 2 3 4; do
+              if ./kubeconform -strict -summary -kubernetes-version 1.31.0 -cache .kubeconform-cache rendered.yaml; then
+                break
+              fi
+              if [ "$attempt" = 4 ]; then exit 1; fi
+              echo "schema download failed - retry $attempt in $((attempt * 15)) s"; sleep $((attempt * 15))
+            done
+          done
+      - name: Validate the Kyverno image-signature policy (CRD schema)
+        run: |
+          for attempt in 1 2 3 4; do
+            if ./kubeconform -strict -summary -schema-location default \
+              -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
+              deploy/k8s/policies/; then exit 0; fi
+            echo "retry $attempt"; sleep $((attempt * 15))
+          done
+          exit 1
+      - name: Grafana dashboard, Prometheus config, alert rules (with unit tests) and Alertmanager config are valid
+        run: |
+          python3 -c "import json; d=json.load(open('deploy/observability/grafana/dashboards/home_credit_services.json')); assert d['panels']"
+          P=prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+          docker run --rm -v "$PWD/deploy/observability:/etc/prometheus:ro" --entrypoint promtool $P \
+            check config /etc/prometheus/prometheus.yml
+          docker run --rm -v "$PWD/deploy/observability:/etc/prometheus:ro" -w /etc/prometheus --entrypoint promtool $P \
+            test rules alerts_test.yml
+          docker run --rm -v "$PWD/deploy/observability/alertmanager:/cfg:ro" --entrypoint amtool \
+            prom/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba \
+            check-config /cfg/alertmanager.yml
+
+  validation-gate:
+    name: Validation gate (validation-results.json)
+    # runs the suite's own audit checks and uploads validation-results.json (commit SHA + per-check
+    # PASS/FAIL/BLOCKED). BLOCKED is expected here: the real .joblib bundles are not on a CI runner.
+    needs: [tests]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: pip install -c constraints.txt -r requirements-dev.txt
+      - name: Run the validation gate (pip-audit runs in security.yml)
         run: |
           set +e
           python scripts/run_validation_gate.py --skip-pip-audit --skip-project-tests
           code=$?
           set -e
-          if [ "$code" -eq 1 ]; then
-            echo "::error::Validation gate FAILED -- see validation-results.json"
-            exit 1
-          elif [ "$code" -eq 2 ]; then
-            echo "::warning::Validation gate BLOCKED (not FAILED) -- expected on a CI runner with no real .joblib bundles present. See validation-results.json for the exact check(s) blocked."
-          fi
-      - uses: actions/upload-artifact@v4
+          if [ "$code" -eq 1 ]; then echo "::error::Validation gate FAILED - see validation-results.json"; exit 1; fi
+          if [ "$code" -eq 2 ]; then echo "::warning::Validation gate BLOCKED (no real bundles on a CI runner)"; fi
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: validation-results
           path: validation-results.json
+
+  container:
+    name: Container ${{ matrix.svc }} (smoke and load test)
+    # build each service's image exactly as deployed, mount the synthetic fixture bundles read-only, wait for
+    # /ready, smoke-test it, then load-test it against the 50 ms p95 objective
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {svc: mp1-credit-default, image: hc-mp1-underwriting, mp: 01_mega_project_1_underwriting_approval, module: credit_default_scoring_service, port: 8001}
+          - {svc: mp1-loan-approval, image: hc-mp1-underwriting, mp: 01_mega_project_1_underwriting_approval, module: loan_approval_scoring_service, port: 8002}
+          - {svc: mp1-credit-score, image: hc-mp1-underwriting, mp: 01_mega_project_1_underwriting_approval, module: credit_score_service, port: 8003}
+          - {svc: mp1-repayment-capacity, image: hc-mp1-underwriting, mp: 01_mega_project_1_underwriting_approval, module: repayment_capacity_service, port: 8004}
+          - {svc: mp2-capital-requirement, image: hc-mp2-capital, mp: 02_mega_project_2_regulatory_capital, module: capital_requirement_service, port: 8005}
+          - {svc: mp2-stress-testing, image: hc-mp2-capital, mp: 02_mega_project_2_regulatory_capital, module: stress_testing_service, port: 8006}
+          - {svc: mp3-risk-tier, image: hc-mp3-segmentation, mp: 03_mega_project_3_risk_segmentation, module: risk_tier_assignment_service, port: 8007}
+          - {svc: mp3-bureau-segment, image: hc-mp3-segmentation, mp: 03_mega_project_3_risk_segmentation, module: bureau_segment_assignment_service, port: 8008}
+          - {svc: mp3-repayment-segment, image: hc-mp3-segmentation, mp: 03_mega_project_3_risk_segmentation, module: repayment_segment_assignment_service, port: 8009}
+          - {svc: mp3-utilization-segment, image: hc-mp3-segmentation, mp: 03_mega_project_3_risk_segmentation, module: utilization_segment_assignment_service, port: 8010}
+          - {svc: mp4-early-delinquency, image: hc-mp4-delinquency, mp: 04_mega_project_4_delinquency_prevention, module: early_delinquency_scoring_service, port: 8011}
+          - {svc: mp4-payment-pattern, image: hc-mp4-delinquency, mp: 04_mega_project_4_delinquency_prevention, module: payment_pattern_assignment_service, port: 8012}
+          - {svc: mp4-revolving-distress, image: hc-mp4-delinquency, mp: 04_mega_project_4_delinquency_prevention, module: revolving_distress_scoring_service, port: 8013}
+          - {svc: mp4-pos-cash-trajectory, image: hc-mp4-delinquency, mp: 04_mega_project_4_delinquency_prevention, module: pos_cash_trajectory_scoring_service, port: 8014}
+          - {svc: mp5-prepayment-segment, image: hc-mp5-liquidity, mp: 05_mega_project_5_liquidity_cashflow, module: prepayment_segment_assignment_service, port: 8015}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Synthetic fixture bundles (not real models - see the script docstring)
+        run: |
+          pip install -c constraints.txt joblib numpy scikit-learn
+          python scripts/generate_ci_fixture_bundles.py
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ${{ matrix.mp }}/docker/Dockerfile
+          tags: ${{ matrix.image }}:ci
+          load: true
+          cache-from: type=gha,scope=${{ matrix.image }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image }}
+      - name: Start the container (read-only, API key on, rate limit off for the load test)
+        env:
+          MP: ${{ matrix.mp }}
+          PORT: ${{ matrix.port }}
+          MODULE: ${{ matrix.module }}
+          IMAGE: ${{ matrix.image }}
+        run: |
+          MOUNT=""
+          if [ -d "$MP/decision_engine/artifacts" ]; then
+            MOUNT="-v $PWD/$MP/decision_engine/artifacts:/app/$MP/decision_engine/artifacts:ro"
+          fi
+          docker run -d --name svc --read-only --tmpfs /tmp --security-opt no-new-privileges:true $MOUNT \
+            -p "$PORT:$PORT" -e API_KEY=ci-key -e HC_RATE_LIMIT_ENABLED=0 -e HEALTHCHECK_PORT="$PORT" \
+            "$IMAGE:ci" uvicorn "$MODULE:app" --host 0.0.0.0 --port "$PORT" --workers 1
+          for i in $(seq 1 45); do
+            if curl -fs "http://127.0.0.1:$PORT/ready"; then echo; exit 0; fi
+            sleep 2
+          done
+          docker logs svc
+          exit 1
+      - name: Smoke test (health, readiness, auth, scoring, validation, headers, metrics)
+        run: python3 scripts/smoke_test.py --service ${{ matrix.svc }} --url http://127.0.0.1:${{ matrix.port }} --key ci-key
+      - name: Load test - 20 requests/s for 60 s, p95 must stay under 50 ms with under 1% errors (k6)
+        env:
+          SVC: ${{ matrix.svc }}
+          PORT: ${{ matrix.port }}
+        run: |
+          set -o pipefail
+          read -r SCORE_PATH PAYLOAD < <(python3 -c "import json,sys; sys.path.insert(0,'scripts'); from service_registry import by_id; s=by_id('$SVC'); print(s['score_path'], json.dumps(s['probe'], separators=(',',':')))")
+          docker run --rm -i --network host -e BASE_URL="http://127.0.0.1:$PORT" -e API_KEY=ci-key -e SERVICE="$SVC" \
+            -e SCORE_PATH="$SCORE_PATH" -e PAYLOAD="$PAYLOAD" \
+            grafana/k6:1.8.3@sha256:2cd9cd09e4119340a122aaf06f30cf3009c19db23b87954909fba0d3eda58e08 \
+            run --quiet - < loadtest/score_load.js | tee loadtest-summary.json
+      - name: Load-test results in the job summary
+        if: always()
+        run: |
+          {
+            echo "### Load test - ${{ matrix.svc }} - 20 requests/s for 60 s, one container, one worker (fixture model)"
+            echo '```json'; cat loadtest-summary.json 2>/dev/null || echo "{}"; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: loadtest-${{ matrix.svc }}
+          path: loadtest-summary.json
+      - name: Container log (JSON lines)
+        if: always()
+        run: docker logs svc 2>&1 | tail -n 20
+
+  tls:
+    name: TLS termination ${{ matrix.mp }}
+    # each Mega Project's own docker-compose.tls.yml: nginx with a fresh self-signed certificate in front of its
+    # services on a real Compose network; every TLS port must answer /ready over HTTPS
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {mp: 01_mega_project_1_underwriting_approval, ports: "9001 9002 9003 9004"}
+          - {mp: 02_mega_project_2_regulatory_capital, ports: "9005 9006"}
+          - {mp: 03_mega_project_3_risk_segmentation, ports: "9007 9008 9009 9010"}
+          - {mp: 04_mega_project_4_delinquency_prevention, ports: "9011 9012 9013 9014"}
+          - {mp: 05_mega_project_5_liquidity_cashflow, ports: "9015"}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -c constraints.txt joblib numpy scikit-learn
+          python scripts/generate_ci_fixture_bundles.py
+      - run: bash scripts/generate_local_tls_cert.sh ${{ matrix.mp }}/docker/tls
+      - run: API_KEY=ci-key docker compose -f ${{ matrix.mp }}/docker/docker-compose.tls.yml up --build -d
+      - name: Every TLS port answers /ready over HTTPS
+        run: |
+          for port in ${{ matrix.ports }}; do
+            ok=""
+            for i in $(seq 1 45); do
+              if curl -sfk "https://127.0.0.1:$port/ready" > /dev/null; then echo "port $port ready"; ok=1; break; fi
+              sleep 2
+            done
+            if [ -z "$ok" ]; then docker compose -f ${{ matrix.mp }}/docker/docker-compose.tls.yml logs; exit 1; fi
+          done
+      - if: always()
+        run: docker compose -f ${{ matrix.mp }}/docker/docker-compose.tls.yml down -v || true

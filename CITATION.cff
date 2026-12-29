@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you refer to this suite or its methods, please cite it as below."
+title: "Home Credit RiskIQ Enterprise Suite: credit-risk engineering from underwriting to capital, with secured scoring services"
+type: software
+authors:
+  - given-names: Nandagopal
+    alias: rnanda19
+version: 2.4.0
+date-released: "2026-12-29"
+license-url: "https://github.com/rnanda19/Home_Credit_RiskIQ_Enterprise_Suite/blob/main/LICENSE"
+repository-code: "https://github.com/rnanda19/Home_Credit_RiskIQ_Enterprise_Suite"
+url: "https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/"
+keywords: [credit risk, probability of default, Basel IRB, stress testing, segmentation, early warning, liquidity, LightGBM, model risk management, MLOps]
+references:
+  - type: data
+    title: "Home Credit Default Risk"
+    authors:
+      - name: "Home Credit Group"
+    url: "https://www.kaggle.com/competitions/home-credit-default-risk"
+    year: 2018

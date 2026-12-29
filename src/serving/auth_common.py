@@ -76,13 +76,13 @@ import secrets
 import time
 from typing import Optional
 
+import jwt
 from fastapi import Depends, HTTPException, Request, Security
 from fastapi.security import (
     APIKeyHeader,
     OAuth2PasswordBearer,
     OAuth2PasswordRequestForm,
 )
-import jwt
 from jwt import InvalidTokenError
 
 from serving.rate_limit_common import TOKEN_RATE_LIMIT
@@ -135,14 +135,47 @@ def configured_jwt_secret() -> str:
     return secret
 
 
+def configured_api_keys() -> dict:
+    """Named, rotatable client keys.
+
+    ``HC_API_KEYS="analyst-ui:key1,batch-job:key2"`` gives one key per client; ``API_KEY`` (the
+    original single key) is added under the client name ``default``. Rotate a key by adding the
+    new one, redeploying, moving the client over, then removing the old one. With neither set the
+    published dev-only default is used (see configured_api_key()).
+    """
+    keys: dict = {}
+    for part in os.environ.get("HC_API_KEYS", "").split(","):
+        name, sep, key = part.strip().partition(":")
+        if sep and name and key:
+            keys[name] = key
+    single = os.environ.get("API_KEY")
+    if single:
+        keys.setdefault("default", single)
+    if not keys:
+        keys["default"] = configured_api_key()
+    return keys
+
+
+def match_client(presented: Optional[str]) -> Optional[str]:
+    """Client name whose key equals ``presented``, else None.
+
+    Every configured key is compared with secrets.compare_digest and there is no early exit, so
+    response timing reveals neither how much of a guess was right nor which key nearly matched.
+    """
+    if not presented:
+        return None
+    match = None
+    for name, key in configured_api_keys().items():
+        if secrets.compare_digest(presented.encode(), key.encode()):
+            match = name
+    return match
+
+
 def require_api_key(presented: str = Security(_api_key_header)) -> str:
     """FastAPI dependency: 401s on a missing or wrong X-API-Key header. Uses
-    secrets.compare_digest (constant-time) rather than `==`, so response timing
-    never leaks how much of a guessed key was correct. Unchanged since
-    2026-09-02 -- kept for any caller that imports this directly; see
-    require_auth() below for the newer, scoped OAuth2/JWT-aware dependency."""
-    expected = configured_api_key()
-    if not presented or not secrets.compare_digest(presented, expected):
+    secrets.compare_digest (constant-time, via match_client) rather than `==`,
+    so response timing never leaks how much of a guessed key was correct."""
+    if match_client(presented) is None:
         raise HTTPException(status_code=401, detail="Missing or invalid X-API-Key header.")
     return presented
 
@@ -176,25 +209,24 @@ def _decode_bearer_token(token: str) -> Optional[dict]:
 
 
 def require_auth(
+    request: Request,
     api_key: Optional[str] = Security(_api_key_header),
     bearer_token: Optional[str] = Security(_oauth2_scheme),
 ) -> str:
-    """The new, preferred dependency for /schema and /score routes. Accepts
-    EITHER:
-      - a still-valid X-API-Key header (kept as a documented secondary path
-        for simple machine-to-machine batch callers), or
-      - a valid, unexpired Bearer JWT (obtained from this service's own
-        POST /token -- see add_token_route()) carrying the API_ACCESS_SCOPE
-        scope.
-    401s if neither credential is valid. Real constant-time comparison for
-    the API-key path (secrets.compare_digest); real signature+expiry+
-    algorithm verification for the JWT path (PyJWT)."""
-    expected_key = configured_api_key()
-    if api_key and secrets.compare_digest(api_key, expected_key):
-        return "api-key-client"
+    """The preferred dependency for /schema and /score routes. Accepts EITHER:
+      - a valid X-API-Key header for one of the named clients (HC_API_KEYS / API_KEY), or
+      - a valid, unexpired Bearer JWT (from this service's own POST /token) carrying the
+        API_ACCESS_SCOPE scope.
+    401s if neither credential is valid. The client name is kept on request.state for the
+    per-client metrics; it is never written to the logs."""
+    client = match_client(api_key)
+    if client is not None:
+        request.state.client = client
+        return client
     if bearer_token:
         payload = _decode_bearer_token(bearer_token)
         if payload and API_ACCESS_SCOPE in payload.get("scopes", []):
+            request.state.client = "oauth2-client"
             return payload.get("sub", "jwt-client")
     raise HTTPException(
         status_code=401,
@@ -220,8 +252,7 @@ def add_token_route(app, scopes: tuple = (API_ACCESS_SCOPE,), limiter=None) -> N
     for callers that haven't installed rate limiting on `app` at all."""
 
     def issue_token(request: Request, form: OAuth2PasswordRequestForm = Depends()):
-        expected_key = configured_api_key()
-        if not secrets.compare_digest(form.password, expected_key):
+        if match_client(form.password) is None:
             raise HTTPException(status_code=401, detail="Invalid client credentials.")
         token = create_access_token(list(scopes))
         return {

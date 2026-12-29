@@ -20,11 +20,14 @@ It proves NOTHING about model quality, accuracy, or correctness -- the
 happens entirely at the notebook level, on the real dataset, and is
 reported in each problem's own MODEL_CARD.md.
 
-Used by .github/workflows/docker-build-verify.yml. Safe to run locally too
+Used by .github/workflows/ci.yml and security.yml (container jobs). Safe to run locally too
 (e.g. to smoke-test a Dockerfile change without waiting for CI), but never
-commit its output -- every path here is already `.gitignore`d.
+commit its output -- every path here is already `.gitignore`d. Each bundle is
+written with its `.sha256` sidecar, because the services verify the
+fingerprint of every bundle before opening it.
 """
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -75,16 +78,32 @@ def segment_bundle() -> dict:
 
 
 def write_bundle(path: Path, bundle: dict) -> None:
+    """Write the fixture bundle and its SHA-256 sidecar, exactly as a real bundle must be shipped
+    (the services refuse any bundle without a matching fingerprint)."""
     path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(bundle, path)
-    print(f"[fixture] wrote {path}")
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    path.with_name(path.name + ".sha256").write_text(f"{digest}  {path.name}\n", encoding="utf-8")
+    print(f"[fixture] wrote {path.relative_to(SUITE_ROOT)} (+ .sha256)")
+
+
+FIXTURE_MARKER = "CI_FIXTURE_BUNDLES.txt"
+
+
+def mark_fixture_dir(folder: Path) -> None:
+    """Leave a marker so tools (MLflow registration, fingerprinting) never mistake these for real bundles."""
+    (folder / FIXTURE_MARKER).write_text(
+        "The bundles in this folder are SYNTHETIC CI fixtures from scripts/generate_ci_fixture_bundles.py, "
+        "not trained models. Delete this folder's .joblib files and re-run the notebooks for real bundles.\n",
+        encoding="utf-8",
+    )
 
 
 def write_json(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w") as f:
         json.dump(payload, f)
-    print(f"[fixture] wrote {path}")
+    print(f"[fixture] wrote {path.relative_to(SUITE_ROOT)}")
 
 
 def main() -> None:
@@ -109,6 +128,9 @@ def main() -> None:
 
     mp5 = SUITE_ROOT / "05_mega_project_5_liquidity_cashflow" / "decision_engine" / "artifacts"
     write_bundle(mp5 / "notebook_04_segment_model.joblib", segment_bundle())
+
+    for folder in (mp1, mp3, mp4, mp5):
+        mark_fixture_dir(folder)
 
     # Mega Project 2's services (capital_requirement_service, stress_testing_service)
     # are pure closed-form Basel formula services -- no model bundle needed at all.

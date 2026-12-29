@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: home-credit-riskiq
+    folder: Home Credit RiskIQ
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

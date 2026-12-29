@@ -48,6 +48,7 @@ BUNDLE_PATH = Path(
 app = build_scoring_app(
     bundle_path=BUNDLE_PATH,
     title="Home Credit — Early Delinquency Risk Scoring (Problem 1)",
+    service_name="mp4-early-delinquency",
     description="Real early-delinquency-risk scoring using Notebook 01's trained champion model on real "
     "installment-payment behavioral features.",
     score_label="probability",
