@@ -10,7 +10,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-import joblib
 import numpy as np
 
 SUITE_ROOT = Path(__file__).resolve().parents[2]
@@ -20,6 +19,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 from sklearn.impute import SimpleImputer  # noqa: E402
 from sklearn.linear_model import LogisticRegression  # noqa: E402
 
+from serving.platform_common import dump_fingerprinted  # noqa: E402
 from serving.scoring_service_common import build_scoring_app  # noqa: E402
 
 
@@ -39,7 +39,7 @@ def _fit_tiny_classifier_bundle(tmp_path, feature_cols):
         "champion_name": "tiny_logreg",
     }
     path = tmp_path / "bundle.joblib"
-    joblib.dump(bundle, path)
+    dump_fingerprinted(bundle, path)
     return path
 
 

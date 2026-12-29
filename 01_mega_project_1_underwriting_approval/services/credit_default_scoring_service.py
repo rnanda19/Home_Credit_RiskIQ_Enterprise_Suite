@@ -37,6 +37,7 @@ BUNDLE_PATH = Path(
 app = build_scoring_app(
     bundle_path=BUNDLE_PATH,
     title="Home Credit — Credit Default Prediction (Problem 1)",
+    service_name="mp1-credit-default",
     description="Real probability-of-default scoring using Notebook 01's trained champion model.",
     score_label="probability_of_default",
 )

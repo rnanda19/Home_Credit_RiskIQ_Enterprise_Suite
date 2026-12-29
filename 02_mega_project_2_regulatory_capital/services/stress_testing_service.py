@@ -38,10 +38,11 @@ SUITE_ROOT = MP2_DIR.parent
 sys.path.insert(0, str(SUITE_ROOT / "src"))
 from features.regulatory_capital_features import (
     SEGMENT_DEFINITIONS,
-    other_retail_correlation,
     basel_retail_capital_k,
+    other_retail_correlation,
 )
 from serving.auth_common import add_token_route, require_auth
+from serving.platform_common import ModelState, install_platform  # noqa: E402
 from serving.rate_limit_common import DEFAULT_RATE_LIMIT, install_rate_limiting
 
 # Real, disclosed ASSUMPTION -- identical constants to pipeline_mp2_nb04.py
@@ -87,9 +88,7 @@ class StressRequest(BaseModel):
         description="Real, unstressed probability of default (0-1).",
     )
     AMT_CREDIT: float = Field(..., gt=0.0, description="Real disbursed/approved credit amount (EAD proxy).")
-    NAME_CONTRACT_TYPE: str = Field(
-        ..., description="Real Home Credit field: 'Cash loans' or 'Revolving loans'."
-    )
+    NAME_CONTRACT_TYPE: str = Field(..., description="Real Home Credit field: 'Cash loans' or 'Revolving loans'.")
     FLAG_OWN_REALTY: Optional[str] = Field(default="N")
     FLAG_OWN_CAR: Optional[str] = Field(default="N")
 
@@ -97,9 +96,12 @@ class StressRequest(BaseModel):
 app = FastAPI(
     title="Home Credit — Macro Stress Testing (Problem 4)",
     description="Real, documented macro stress scenarios applied via the same Vasicek capital formula as Problem 1.",
-    version="1.0.0",
+    version="1.1.0",
 )
-limiter = install_rate_limiting(app)  # real rate limiting (2026-09-08 hardening)
+_state = ModelState(service="mp2-stress-testing")
+_state.mark_formula_service()  # published formula, no model file
+install_platform(app, _state)
+limiter = install_rate_limiting(app)  # per-client rate limiting with Retry-After
 add_token_route(app, limiter=limiter)  # real POST /token -- OAuth2/JWT (2026-09-08 hardening)
 
 
@@ -133,11 +135,7 @@ def score(scenario: str, request: Request, body: StressRequest):
         scen = SCENARIOS[scenario]
         z = scen["z_shock"]
 
-        r = (
-            seg_def["r_fixed"]
-            if seg_def["correlation_mode"] == "fixed"
-            else other_retail_correlation(body.PD)
-        )
+        r = seg_def["r_fixed"] if seg_def["correlation_mode"] == "fixed" else other_retail_correlation(body.PD)
         if scenario == "Baseline":
             stressed_pd = body.PD
         else:
@@ -154,8 +152,8 @@ def score(scenario: str, request: Request, body: StressRequest):
         capital_requirement = rwa * 0.08
     except HTTPException:
         raise
-    except Exception as e:
-        raise HTTPException(status_code=422, detail=f"Scoring failed: {type(e).__name__}: {e}")
+    except Exception:
+        raise HTTPException(status_code=422, detail="Scoring failed: the record could not be scored.")
     return {
         "scenario": scenario,
         "z_shock": z,

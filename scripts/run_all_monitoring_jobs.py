@@ -78,7 +78,11 @@ def main() -> int:
         metavar="CONFIG_JSON_PATH=NEW_DATA_CSV_PATH",
         help="Repeatable. Maps one onboarded model's config.json to the new-data CSV to check it against this run.",
     )
-    parser.add_argument("--list-only", action="store_true", help="Report onboarding status for every model found and exit -- runs nothing.")
+    parser.add_argument(
+        "--list-only",
+        action="store_true",
+        help="Report onboarding status for every model found and exit -- runs nothing.",
+    )
     args = parser.parse_args()
 
     models = discover_onboarded_models()
@@ -99,19 +103,25 @@ def main() -> int:
     for m in models:
         rel_config = m["config"].relative_to(REPO_ROOT)
         if not m["onboarded"]:
-            print(f"  NOT_ONBOARDED  {m['project']:<45} {rel_config}  (no *_baseline.json committed -- see generate_monitoring_baseline.py)")
+            print(
+                f"  NOT_ONBOARDED  {m['project']:<45} {rel_config}  (no *_baseline.json committed -- see generate_monitoring_baseline.py)"
+            )
             results.append({"project": m["project"], "config": str(rel_config), "status": "NOT_ONBOARDED"})
             continue
 
         config_key = str(m["config"].resolve())
         if args.list_only:
             print(f"  ONBOARDED      {m['project']:<45} {rel_config}")
-            results.append({"project": m["project"], "config": str(rel_config), "status": "ONBOARDED (not run -- --list-only)"})
+            results.append(
+                {"project": m["project"], "config": str(rel_config), "status": "ONBOARDED (not run -- --list-only)"}
+            )
             continue
 
         new_data_csv = csv_map.get(config_key)
         if new_data_csv is None:
-            print(f"  BLOCKED        {m['project']:<45} {rel_config}  (onboarded, but no --new-data-csv given for it this run)")
+            print(
+                f"  BLOCKED        {m['project']:<45} {rel_config}  (onboarded, but no --new-data-csv given for it this run)"
+            )
             results.append({"project": m["project"], "config": str(rel_config), "status": "BLOCKED"})
             continue
 
@@ -120,10 +130,14 @@ def main() -> int:
         cmd = [
             sys.executable,
             str(MONITORING_JOB),
-            "--new-data-csv", new_data_csv,
-            "--baseline-json", str(baseline_rel),
-            "--config-json", str(rel_config),
-            "--out-log", str(out_log.relative_to(REPO_ROOT)),
+            "--new-data-csv",
+            new_data_csv,
+            "--baseline-json",
+            str(baseline_rel),
+            "--config-json",
+            str(rel_config),
+            "--out-log",
+            str(out_log.relative_to(REPO_ROOT)),
         ]
         proc = subprocess.run(cmd, cwd=str(REPO_ROOT), capture_output=True, text=True)
         status = "OK" if proc.returncode == 0 else "ALERT"

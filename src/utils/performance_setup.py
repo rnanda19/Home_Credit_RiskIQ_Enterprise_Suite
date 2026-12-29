@@ -46,13 +46,13 @@ this module — this suite never runs on your real hardware, so any number would
 Run verify_performance_setup.py on your own machine to see your own real numbers.
 """
 
-import os
-import time
-import gc
-import warnings
-import multiprocessing
 import contextlib
 import functools
+import gc
+import multiprocessing
+import os
+import time
+import warnings
 from pathlib import Path
 
 warnings.filterwarnings("ignore")
@@ -224,11 +224,7 @@ def threadpool_guard(n_threads: int = None):
     except ImportError:
         yield
         return
-    n = (
-        n_threads
-        or (_CONFIGURED.get("config") or {}).get("n_threads")
-        or max(1, multiprocessing.cpu_count() - 1)
-    )
+    n = n_threads or (_CONFIGURED.get("config") or {}).get("n_threads") or max(1, multiprocessing.cpu_count() - 1)
     with threadpool_limits(limits=n):
         yield
 
@@ -256,10 +252,7 @@ def check_ram_headroom(config: dict = None, hard_stop: bool = False) -> bool:
     used_gb = vm.used / (1024**3)
     ceiling_gb = config["ram_ceiling_gb"]
     ok = used_gb < ceiling_gb
-    print(
-        f"[PERF] RAM in use: {used_gb:.1f} GB / ceiling {ceiling_gb:.1f} GB "
-        f"({'OK' if ok else 'OVER CEILING'})"
-    )
+    print(f"[PERF] RAM in use: {used_gb:.1f} GB / ceiling {ceiling_gb:.1f} GB " f"({'OK' if ok else 'OVER CEILING'})")
     if not ok and hard_stop:
         raise MemoryError(
             f"RAM in use ({used_gb:.1f} GB) exceeds the configured {ceiling_gb:.1f} GB ceiling. "
@@ -317,10 +310,7 @@ def load_csv_cached(path, cache_dir, verbose: bool = True, **read_csv_kwargs):
     try:
         df.write_parquet(cache_path)
         if verbose:
-            print(
-                f"[PERF] {path.name}: read real CSV, wrote Parquet cache for future runs "
-                f"({cache_path.name})."
-            )
+            print(f"[PERF] {path.name}: read real CSV, wrote Parquet cache for future runs " f"({cache_path.name}).")
     except OSError as e:
         if verbose:
             print(f"[PERF] {path.name}: read real CSV; Parquet cache write skipped ({e}).")

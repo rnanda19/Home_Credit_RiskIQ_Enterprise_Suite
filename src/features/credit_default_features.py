@@ -99,10 +99,7 @@ def engineer_credit_default_features(app: pl.DataFrame, bureau: pl.DataFrame):
     ]
 
     keep_cols = (
-        ["SK_ID_CURR"]
-        + (["TARGET"] if "TARGET" in df.columns else [])
-        + numeric_features
-        + categorical_features
+        ["SK_ID_CURR"] + (["TARGET"] if "TARGET" in df.columns else []) + numeric_features + categorical_features
     )
     return df.select(keep_cols), numeric_features, categorical_features
 
@@ -170,8 +167,8 @@ def engineer_credit_default_features_v2(
 
     bureau_agg, bureau_feature_cols = engineer_bureau_history_features(bureau, bureau_balance)
     prevapp_agg, prevapp_feature_cols = engineer_previous_application_features(previous_application)
-    servicing_totals_df, _servicing_own_df, _servicing_feature_names = (
-        engineer_prev_loan_servicing_features_loo(pos_cash, installments, credit_card)
+    servicing_totals_df, _servicing_own_df, _servicing_feature_names = engineer_prev_loan_servicing_features_loo(
+        pos_cash, installments, credit_card
     )
 
     df = app.join(bureau_agg, on="SK_ID_CURR", how="left")
@@ -192,9 +189,7 @@ def engineer_credit_default_features_v2(
             pl.col("POS_N_COMPLETED_TOT").alias("POS_CNT_COMPLETED"),
             (pl.col("POS_SUM_SK_DPD_DEF_TOT") / (pl.col("POS_N_TOT") + 1.0)).alias("POS_MEAN_SK_DPD_DEF"),
             pl.col("INSTAL_N_TOT").alias("INSTAL_CNT_PAYMENTS"),
-            (pl.col("INSTAL_SUM_PAY_RATIO_TOT") / (pl.col("INSTAL_N_TOT") + 1.0)).alias(
-                "INSTAL_MEAN_PAYMENT_RATIO"
-            ),
+            (pl.col("INSTAL_SUM_PAY_RATIO_TOT") / (pl.col("INSTAL_N_TOT") + 1.0)).alias("INSTAL_MEAN_PAYMENT_RATIO"),
             (pl.col("INSTAL_N_LATE_TOT") / (pl.col("INSTAL_N_TOT") + 1.0)).alias("INSTAL_PCT_LATE"),
             (pl.col("INSTAL_SUM_DAYS_LATE_TOT") / (pl.col("INSTAL_N_LATE_TOT") + 1.0)).alias(
                 "INSTAL_MEAN_DAYS_LATE_WHEN_LATE"
@@ -279,9 +274,6 @@ def engineer_credit_default_features_v2(
     ]
 
     keep_cols = (
-        ["SK_ID_CURR"]
-        + (["TARGET"] if "TARGET" in df.columns else [])
-        + numeric_features
-        + categorical_features
+        ["SK_ID_CURR"] + (["TARGET"] if "TARGET" in df.columns else []) + numeric_features + categorical_features
     )
     return df.select(keep_cols), numeric_features, categorical_features

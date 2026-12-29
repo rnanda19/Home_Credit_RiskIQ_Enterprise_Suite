@@ -30,6 +30,9 @@ THIS_DIR = Path(__file__).resolve().parent
 MP4_DIR = THIS_DIR.parent
 SUITE_ROOT = MP4_DIR.parent
 ARTIFACTS_DIR = MP4_DIR / "decision_engine" / "artifacts"
+# Synthetic CI fixture bundles (scripts/generate_ci_fixture_bundles.py) are not the notebooks' real bundles:
+# the bit-identical comparisons below need the real ones, so a fixture folder counts as "not run yet".
+REAL_BUNDLES = not (ARTIFACTS_DIR / "CI_FIXTURE_BUNDLES.txt").exists()
 
 sys.path.insert(0, str(SUITE_ROOT / "src"))
 sys.path.insert(0, str(MP4_DIR / "services"))
@@ -44,10 +47,18 @@ NB02_BUNDLE_PATH = ARTIFACTS_DIR / "notebook_02_kmeans_model.joblib"
 NB03_BUNDLE_PATH = ARTIFACTS_DIR / "notebook_03_champion_model.joblib"
 NB04_BUNDLE_PATH = ARTIFACTS_DIR / "notebook_04_champion_model.joblib"
 
-skip_no_nb01 = pytest.mark.skipif(not NB01_BUNDLE_PATH.exists(), reason="Notebook 01 has not been run yet")
-skip_no_nb02 = pytest.mark.skipif(not NB02_BUNDLE_PATH.exists(), reason="Notebook 02 has not been run yet")
-skip_no_nb03 = pytest.mark.skipif(not NB03_BUNDLE_PATH.exists(), reason="Notebook 03 has not been run yet")
-skip_no_nb04 = pytest.mark.skipif(not NB04_BUNDLE_PATH.exists(), reason="Notebook 04 has not been run yet")
+skip_no_nb01 = pytest.mark.skipif(
+    not REAL_BUNDLES or not NB01_BUNDLE_PATH.exists(), reason="Notebook 01 has not been run yet"
+)
+skip_no_nb02 = pytest.mark.skipif(
+    not REAL_BUNDLES or not NB02_BUNDLE_PATH.exists(), reason="Notebook 02 has not been run yet"
+)
+skip_no_nb03 = pytest.mark.skipif(
+    not REAL_BUNDLES or not NB03_BUNDLE_PATH.exists(), reason="Notebook 03 has not been run yet"
+)
+skip_no_nb04 = pytest.mark.skipif(
+    not REAL_BUNDLES or not NB04_BUNDLE_PATH.exists(), reason="Notebook 04 has not been run yet"
+)
 
 
 def _direct_score_no_categoricals(bundle, row: dict) -> float:

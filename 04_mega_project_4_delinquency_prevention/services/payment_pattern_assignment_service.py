@@ -48,6 +48,7 @@ BUNDLE_PATH = Path(
 app = build_segment_app(
     bundle_path=BUNDLE_PATH,
     title="Home Credit — Installment Payment Behavior Detection (Problem 2)",
+    service_name="mp4-payment-pattern",
     description="Real payment-pattern assignment using Notebook 02's fitted K-Means model on real "
     "installment-payment behavioral features.",
     segment_field_name="payment_pattern",

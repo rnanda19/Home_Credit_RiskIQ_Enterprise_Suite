@@ -78,7 +78,7 @@ finished in minutes at real production scale rather than hours.
 
 - **Docker image build/run time and container resource usage** — still not
   measured here (no Docker daemon or registry is available in this build
-  sandbox), but no longer untested overall: `.github/workflows/docker-build-verify.yml`
+  sandbox), but no longer untested overall: `.github/workflows/ci.yml` (container and tls jobs, formerly docker-build-verify.yml)
   performs a real `docker build`/`docker run` for all 5 Mega Projects on
   GitHub Actions' own `ubuntu-latest` runners on every push, including a
   real TLS-termination check (self-signed cert + nginx + HTTPS curl) for

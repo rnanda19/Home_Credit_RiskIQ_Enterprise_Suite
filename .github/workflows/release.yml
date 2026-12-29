@@ -1,0 +1,133 @@
+name: Release
+# Tag v1.2.3 -> five signed container images (one per Mega Project) on GitHub Container Registry, each with an SBOM,
+# SLSA build provenance, a verified cosign signature and a vulnerability scan, plus a GitHub Release with the
+# Kubernetes bundles pinned to the signed digests. Images carry code only: model bundles are mounted at run time.
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  images:
+    name: Image ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      id-token: write        # keyless signing (Sigstore) and provenance attestation
+      attestations: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {image: hc-mp1-underwriting, mp: 01_mega_project_1_underwriting_approval}
+          - {image: hc-mp2-capital, mp: 02_mega_project_2_regulatory_capital}
+          - {image: hc-mp3-segmentation, mp: 03_mega_project_3_risk_segmentation}
+          - {image: hc-mp4-delinquency, mp: 04_mega_project_4_delinquency_prevention}
+          - {image: hc-mp5-liquidity, mp: 05_mega_project_5_liquidity_cashflow}
+    env:
+      REGISTRY: ghcr.io
+    steps:
+      - uses: actions/checkout@v7
+      - name: Image name (lower case owner)
+        run: echo "IMAGE=${REGISTRY}/${GITHUB_REPOSITORY_OWNER,,}/${{ matrix.image }}" >> "$GITHUB_ENV"
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha
+          labels: |
+            org.opencontainers.image.title=${{ matrix.image }}
+            org.opencontainers.image.description=Home Credit RiskIQ scoring services (${{ matrix.mp }}); model bundles mounted at run time
+            org.opencontainers.image.licenses=LicenseRef-All-Rights-Reserved
+      - id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ${{ matrix.mp }}/docker/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          sbom: true
+          provenance: mode=max
+          cache-from: type=gha,scope=${{ matrix.image }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image }}
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3.9.1
+      - name: Sign the image (keyless, recorded in the Sigstore transparency log)
+        run: cosign sign --yes "${IMAGE}@${{ steps.build.outputs.digest }}"
+      - name: Verify the signature exactly as the Kubernetes admission policy will
+        run: |
+          cosign verify "${IMAGE}@${{ steps.build.outputs.digest }}" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            --certificate-identity-regexp "^https://github.com/${GITHUB_REPOSITORY}/.github/workflows/release.yml@refs/tags/v" \
+            > /dev/null && echo "signature verified"
+      - name: Scan the pushed image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0 (pinned by commit)
+        with:
+          image-ref: ${{ env.IMAGE }}@${{ steps.build.outputs.digest }}
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+
+  github-release:
+    name: GitHub Release
+    needs: images
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Kubernetes bundles for this version, pinned to the signed image digests
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          OWNER_IMG="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
+          TAG="${VERSION#v}"
+          digest() { docker buildx imagetools inspect "$OWNER_IMG/$1:$TAG" --format '{{json .Manifest.Digest}}' | tr -d '"'; }
+          curl -fsSL https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.6.0/kustomize_v5.6.0_linux_amd64.tar.gz | tar -xz
+          for env in staging production; do
+            (cd deploy/k8s/overlays/$env && ../../../../kustomize edit set image "ghcr.io/rnanda19/hc-mp1-underwriting=${OWNER_IMG}/hc-mp1-underwriting@$(digest hc-mp1-underwriting)")
+            (cd deploy/k8s/overlays/$env && ../../../../kustomize edit set image "ghcr.io/rnanda19/hc-mp2-capital=${OWNER_IMG}/hc-mp2-capital@$(digest hc-mp2-capital)")
+            (cd deploy/k8s/overlays/$env && ../../../../kustomize edit set image "ghcr.io/rnanda19/hc-mp3-segmentation=${OWNER_IMG}/hc-mp3-segmentation@$(digest hc-mp3-segmentation)")
+            (cd deploy/k8s/overlays/$env && ../../../../kustomize edit set image "ghcr.io/rnanda19/hc-mp4-delinquency=${OWNER_IMG}/hc-mp4-delinquency@$(digest hc-mp4-delinquency)")
+            (cd deploy/k8s/overlays/$env && ../../../../kustomize edit set image "ghcr.io/rnanda19/hc-mp5-liquidity=${OWNER_IMG}/hc-mp5-liquidity@$(digest hc-mp5-liquidity)")
+          done
+          ./kustomize build deploy/k8s/overlays/production > home-credit-k8s.yaml
+          ./kustomize build deploy/k8s/overlays/staging > home-credit-k8s-staging.yaml
+          test "$(grep -c '@sha256:' home-credit-k8s.yaml)" -ge 15
+      - uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0.24.0
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: sbom.cdx.json
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          generate_release_notes: true
+          files: |
+            home-credit-k8s.yaml
+            home-credit-k8s-staging.yaml
+            sbom.cdx.json

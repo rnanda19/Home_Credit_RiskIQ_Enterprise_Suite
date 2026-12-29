@@ -1,0 +1,30 @@
+name: Model risk finding
+description: Raise a validation or monitoring finding against one of the suite's 25 problem models (name the Mega Project and problem).
+title: "finding: "
+labels: [model-risk, finding]
+body:
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: [High - limits use of the model, Medium - fix before next validation, Low - improvement]
+    validations: {required: true}
+  - type: dropdown
+    id: type
+    attributes:
+      label: Finding type
+      options: [Conceptual soundness, Data quality, Performance / out-of-time, Stability / drift, Adversarial robustness, Threshold / capital / benefit assumptions, Implementation, Documentation]
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Criterion, threshold, observed value, and the notebook or report it comes from.
+    validations: {required: true}
+  - type: textarea
+    id: remediation
+    attributes:
+      label: Proposed remediation, owner and due date
+  - type: markdown
+    attributes:
+      value: "Validation gates are set before modelling and are never lowered to close a finding."

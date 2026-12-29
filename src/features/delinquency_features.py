@@ -69,10 +69,7 @@ def engineer_installment_behavior_features(
             # convention (see module docstring), not a fabricated value.
             (pl.col("_NO_PAYMENT_RECORDED") | (pl.col("DAYS_LATE") > 0)).alias("IS_LATE"),
             (pl.col("_NO_PAYMENT_RECORDED") | (pl.col("PAYMENT_RATIO") < 0.99)).alias("IS_UNDERPAID"),
-            pl.when(pl.col("_NO_PAYMENT_RECORDED"))
-            .then(0.0)
-            .otherwise(pl.col("PAYMENT_RATIO"))
-            .alias("PAYMENT_RATIO"),
+            pl.when(pl.col("_NO_PAYMENT_RECORDED")).then(0.0).otherwise(pl.col("PAYMENT_RATIO")).alias("PAYMENT_RATIO"),
             pl.when(pl.col("_NO_PAYMENT_RECORDED"))
             .then(pl.col("AMT_INSTALMENT").clip(lower_bound=0))
             .otherwise(pl.col("SHORTFALL_AMT"))
@@ -112,13 +109,9 @@ def engineer_installment_behavior_features(
     )
 
     half_agg = (
-        base.group_by(["SK_ID_CURR", "_IS_RECENT_HALF"])
-        .agg(pl.col("IS_LATE").mean().alias("_LATE_RATE"))
-        .collect()
+        base.group_by(["SK_ID_CURR", "_IS_RECENT_HALF"]).agg(pl.col("IS_LATE").mean().alias("_LATE_RATE")).collect()
         if isinstance(base, pl.LazyFrame)
-        else base.group_by(["SK_ID_CURR", "_IS_RECENT_HALF"]).agg(
-            pl.col("IS_LATE").mean().alias("_LATE_RATE")
-        )
+        else base.group_by(["SK_ID_CURR", "_IS_RECENT_HALF"]).agg(pl.col("IS_LATE").mean().alias("_LATE_RATE"))
     )
     recent = half_agg.filter(pl.col("_IS_RECENT_HALF")).select(
         ["SK_ID_CURR", pl.col("_LATE_RATE").alias("_LATE_RATE_RECENT")]
@@ -200,16 +193,13 @@ def engineer_payment_streak_features(
     base = installments.sort(["SK_ID_CURR", "DAYS_INSTALMENT"]).with_columns(
         [
             (
-                pl.col("DAYS_ENTRY_PAYMENT").is_null()
-                | (pl.col("DAYS_ENTRY_PAYMENT") - pl.col("DAYS_INSTALMENT") > 0)
+                pl.col("DAYS_ENTRY_PAYMENT").is_null() | (pl.col("DAYS_ENTRY_PAYMENT") - pl.col("DAYS_INSTALMENT") > 0)
             ).alias("IS_LATE"),
         ]
     )
     base = base.with_columns(
         [
-            (pl.col("IS_LATE") != pl.col("IS_LATE").shift(1).over("SK_ID_CURR"))
-            .fill_null(True)
-            .alias("_NEW_STREAK"),
+            (pl.col("IS_LATE") != pl.col("IS_LATE").shift(1).over("SK_ID_CURR")).fill_null(True).alias("_NEW_STREAK"),
         ]
     )
     base = base.with_columns(

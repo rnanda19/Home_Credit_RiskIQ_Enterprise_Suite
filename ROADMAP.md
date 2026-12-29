@@ -50,7 +50,7 @@ Mega Projects 1-4 are at full parity on:
   pytest suite verifying each service bit-identical against an
   independent reference computation. 15 services total across all 5
   Mega Projects (4 + 2 + 4 + 4 + 1).
-- CI (`ci.yml` notebook-syntax + unit-tests, `code-quality.yml`
+- CI (`ci.yml` notebook-syntax + unit-tests, `ci.yml`/`security.yml` (formerly code-quality.yml)
   pyflakes/black/bandit) running across Mega Projects 1-4.
 - GitHub Pages live dashboards for all 3 of Mega Projects 1-3's problems,
   plus Mega Project 4's Problems 1-2 (the only ones with a fixture-
@@ -109,10 +109,10 @@ Immediate next steps below).
 - **Repo-wide `black` reformat**: done. All 38 files `black --check` used
   to flag are reformatted (pure style, zero logic change -- every existing
   test suite re-verified passing afterward). CI's lint gate
-  (`.github/workflows/code-quality.yml`) is now blocking, not advisory --
+  (`.github/workflows/ci.yml` + `security.yml` (formerly code-quality.yml)) is now blocking, not advisory --
   the `|| true` fallback on both `pyflakes` and `black --check` is gone.
 - **Verified container build & run**: done, for real, in CI --
-  `.github/workflows/docker-build-verify.yml` builds and runs all 5 Mega
+  `.github/workflows/ci.yml` (container and tls jobs, formerly docker-build-verify.yml) builds and runs all 5 Mega
   Projects' Docker images on GitHub Actions' own `ubuntu-latest` runners
   (Docker ships preinstalled there) and curls each one's real `/health`
   endpoint inside the running container. This build environment still has

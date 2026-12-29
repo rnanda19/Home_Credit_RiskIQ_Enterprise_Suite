@@ -23,3 +23,6 @@ python-multipart>=0.0.32  # required by OAuth2PasswordRequestForm (POST /token)
 
 # Reproducibility: install with `-c constraints.txt` to pin exact,
 # tested versions (see that file for how each pin was verified).
+
+# Prometheus /metrics endpoint for the scoring services
+prometheus-client>=0.23

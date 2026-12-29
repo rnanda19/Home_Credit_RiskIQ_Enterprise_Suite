@@ -40,6 +40,7 @@ BUNDLE_PATH = Path(
 app = build_segment_app(
     bundle_path=BUNDLE_PATH,
     title="Home Credit — Revolving Credit Utilization Segmentation (Problem 4)",
+    service_name="mp3-utilization-segment",
     description="Real utilization segment assignment using Notebook 04's fitted, winsorized K-Means model.",
     segment_field_name="utilization_segment",
     history_flag_note="Applicants with zero real previous-loan revolving-credit history get 'No Revolving "

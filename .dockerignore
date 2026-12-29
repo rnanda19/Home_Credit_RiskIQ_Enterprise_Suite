@@ -1,0 +1,22 @@
+# Build context is the repository root; images copy only src/serving, src/features and one Mega Project's services.
+.git
+**/__pycache__
+**/*.pyc
+**/.ipynb_checkpoints
+**/notebooks
+**/decision_engine
+**/sample_reports
+**/tests
+**/loadtest
+data
+docs
+reports
+PHASE4_BENCHMARK_EVIDENCE
+mlops/mlruns
+mlops/mlflow.db
+orchestration/runs
+.env
+.env.*
+project_config.json
+**/*.csv
+**/*.joblib

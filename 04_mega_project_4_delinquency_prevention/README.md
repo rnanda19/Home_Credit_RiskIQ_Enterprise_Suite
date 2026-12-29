@@ -353,9 +353,11 @@ folder — see the comment at the top of `docker/docker-compose.yml`; copy
 docker compose -f 04_mega_project_4_delinquency_prevention/docker/docker-compose.yml up --build
 ```
 
+**Update, 2026-12-29:** the image now carries code only. The compose file mounts this Mega Project's `decision_engine/artifacts/` read-only, and each service opens a bundle only after its `.sha256` sidecar matches (run `python scripts/fingerprint_bundles.py` after the notebooks). Without verified bundles the services start but report not-ready (`/ready` 503). The full stack with monitoring is the root `docker-compose.yml`; see the root README and `docs/adr/0001-bundles-mounted-at-run-time.md`.
+
 **Update, 2026-09-08**: same as the other Mega Projects — a real
 `docker build`/`docker run` of this exact image now runs on every push in
-`.github/workflows/docker-build-verify.yml`. This build sandbox still has
+`.github/workflows/ci.yml` (container and tls jobs, formerly docker-build-verify.yml). This build sandbox still has
 no local Docker daemon, so local verification here remains structural
 only, but the image is no longer untested — it builds, runs, and passes a
 real `/health` check in CI.

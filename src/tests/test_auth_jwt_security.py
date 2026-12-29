@@ -165,9 +165,7 @@ def test_require_auth_rejects_no_credential_at_all(monkeypatch):
 def test_require_auth_rejects_a_well_formed_token_with_the_wrong_scope(monkeypatch):
     monkeypatch.setenv("API_KEY", "a-real-configured-key")
     monkeypatch.setenv("JWT_SECRET_KEY", REAL_SECRET)
-    wrong_scope_token = pyjwt.encode(
-        {"sub": "x", "scopes": ["some:other:scope"]}, REAL_SECRET, algorithm="HS256"
-    )
+    wrong_scope_token = pyjwt.encode({"sub": "x", "scopes": ["some:other:scope"]}, REAL_SECRET, algorithm="HS256")
     client = TestClient(_tiny_authenticated_app())
     resp = client.get("/protected", headers={"Authorization": f"Bearer {wrong_scope_token}"})
     assert resp.status_code == 401

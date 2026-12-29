@@ -113,9 +113,7 @@ def engineer_bureau_behavior_features(
         .head(4)["CREDIT_TYPE"]
         .to_list()
     )
-    type_share_exprs = [
-        (pl.col("CREDIT_TYPE") == t).mean().alias(f"PCT_TYPE_{i}") for i, t in enumerate(top_types)
-    ]
+    type_share_exprs = [(pl.col("CREDIT_TYPE") == t).mean().alias(f"PCT_TYPE_{i}") for i, t in enumerate(top_types)]
 
     bureau_agg = (
         bureau_with_bb.group_by("SK_ID_CURR")
@@ -133,9 +131,7 @@ def engineer_bureau_behavior_features(
                 (pl.col("DAYS_CREDIT").abs() / 365.25).mean().alias("MEAN_YEARS_SINCE_CREDIT_OPENED"),
                 pl.col("CREDIT_TYPE").n_unique().alias("N_DISTINCT_CREDIT_TYPES"),
                 pl.col("_BB_WORST_SEVERITY").max().alias("WORST_BUREAU_BALANCE_STATUS"),
-                (pl.col("_BB_N_DPD_MONTHS").sum() / (pl.col("_BB_N_MONTHS").sum() + 1.0)).alias(
-                    "PCT_DPD_MONTHS"
-                ),
+                (pl.col("_BB_N_DPD_MONTHS").sum() / (pl.col("_BB_N_MONTHS").sum() + 1.0)).alias("PCT_DPD_MONTHS"),
                 *type_share_exprs,
             ]
         )
@@ -271,9 +267,7 @@ def engineer_repayment_behavior_features(
             how="left",
         )
         .join(
-            installments.group_by("SK_ID_CURR").agg(
-                pl.col("SK_ID_PREV").n_unique().alias("N_DISTINCT_PREV_LOANS")
-            ),
+            installments.group_by("SK_ID_CURR").agg(pl.col("SK_ID_PREV").n_unique().alias("N_DISTINCT_PREV_LOANS")),
             on="SK_ID_CURR",
             how="left",
         )
@@ -317,10 +311,7 @@ def engineer_repayment_behavior_features(
             "n_with_history": int(vals.len()),
         }
         df = df.with_columns(
-            pl.when(pl.col("HAS_REPAYMENT_HISTORY"))
-            .then(pl.col(col).clip(lo, hi))
-            .otherwise(pl.col(col))
-            .alias(col)
+            pl.when(pl.col("HAS_REPAYMENT_HISTORY")).then(pl.col(col).clip(lo, hi)).otherwise(pl.col(col)).alias(col)
         )
 
     return df, feature_names, winsorize_report
@@ -404,12 +395,8 @@ def engineer_revolving_credit_utilization_features(
     )
     cc_min_valid = credit_card.filter(pl.col("AMT_INST_MIN_REGULARITY").is_not_null()).with_columns(
         [
-            (pl.col("AMT_PAYMENT_TOTAL_CURRENT") / (pl.col("AMT_INST_MIN_REGULARITY") + 1.0)).alias(
-                "_MIN_PAY_RATIO"
-            ),
-            (pl.col("AMT_PAYMENT_TOTAL_CURRENT") <= pl.col("AMT_INST_MIN_REGULARITY") * 1.05).alias(
-                "_MIN_PAY_ONLY"
-            ),
+            (pl.col("AMT_PAYMENT_TOTAL_CURRENT") / (pl.col("AMT_INST_MIN_REGULARITY") + 1.0)).alias("_MIN_PAY_RATIO"),
+            (pl.col("AMT_PAYMENT_TOTAL_CURRENT") <= pl.col("AMT_INST_MIN_REGULARITY") * 1.05).alias("_MIN_PAY_ONLY"),
         ]
     )
 
@@ -465,10 +452,7 @@ def engineer_revolving_credit_utilization_features(
             "n_with_history": int(vals.len()),
         }
         df = df.with_columns(
-            pl.when(pl.col("HAS_REVOLVING_HISTORY"))
-            .then(pl.col(col).clip(lo, hi))
-            .otherwise(pl.col(col))
-            .alias(col)
+            pl.when(pl.col("HAS_REVOLVING_HISTORY")).then(pl.col(col).clip(lo, hi)).otherwise(pl.col(col)).alias(col)
         )
 
     return df, feature_names, winsorize_report

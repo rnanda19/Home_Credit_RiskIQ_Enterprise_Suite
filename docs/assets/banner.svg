@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+  <title>Home Credit RiskIQ Enterprise Suite</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06111c"/><stop offset=".55" stop-color="#08202a"/><stop offset="1" stop-color="#0b2419"/>
+    </linearGradient>
+    <linearGradient id="tx" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#a3e635"/>
+    </linearGradient>
+    <radialGradient id="g1" cx=".15" cy=".1" r=".6"><stop offset="0" stop-color="#10b981" stop-opacity=".35"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx=".9" cy=".25" r=".55"><stop offset="0" stop-color="#a3e635" stop-opacity=".22"/><stop offset="1" stop-color="#a3e635" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".04"/></pattern>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#grid)"/>
+  <rect width="1280" height="320" fill="url(#g1)"/>
+  <rect width="1280" height="320" fill="url(#g2)"/>
+  <g transform="translate(980,58)" opacity=".9">
+    <rect x="0" y="150" width="34" height="50" rx="6" fill="#10b981" opacity=".45"/>
+    <rect x="46" y="118" width="34" height="82" rx="6" fill="#10b981" opacity=".6"/>
+    <rect x="92" y="84" width="34" height="116" rx="6" fill="#34d399" opacity=".75"/>
+    <rect x="138" y="44" width="34" height="156" rx="6" fill="#84cc16" opacity=".85"/>
+    <rect x="184" y="10" width="34" height="190" rx="6" fill="#a3e635"/>
+    <path d="M0 140 L63 104 L109 72 L155 34 L218 0" fill="none" stroke="#ecfccb" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="64" y="118" font-size="54" font-weight="800" fill="url(#tx)">Home Credit RiskIQ</text>
+  <text x="64" y="166" font-size="30" font-weight="600" fill="#e6f6ee">Enterprise Suite</text>
+  <text x="64" y="214" font-size="19" fill="#b9d7ca">Underwriting · Basel capital · segmentation · delinquency · liquidity</text>
+  <text x="64" y="250" font-size="16" fill="#8fb5a5">5 Mega Projects · 25 credit-risk problems · 15 secured scoring services · governed, observable, signed</text>
+</svg>

@@ -38,8 +38,13 @@ transport-layer and belongs in front of it, not duplicated into each
 FastAPI process.
 """
 
-from fastapi import FastAPI
-from slowapi import Limiter, _rate_limit_exceeded_handler
+import math
+import os
+import time
+
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from slowapi import Limiter
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 from slowapi.util import get_remote_address
@@ -53,23 +58,58 @@ TOKEN_RATE_LIMIT = "10/minute"
 # /schema and /score (and MP2's /score/{scenario}) -- generous enough for
 # real interactive or small-batch use, tight enough that a runaway or
 # abusive caller cannot starve the service for everyone else.
-DEFAULT_RATE_LIMIT = "60/minute"
+# HC_RATE_LIMIT overrides it per deployment (e.g. "600/minute").
+DEFAULT_RATE_LIMIT = os.environ.get("HC_RATE_LIMIT", "60/minute")
+
+
+def client_key(request: Request) -> str:
+    """Rate-limit bucket per client: the named API-key client when the X-API-Key header matches one,
+    otherwise the caller's address (Bearer-token callers and unauthenticated callers)."""
+    from serving.auth_common import match_client
+
+    name = match_client(request.headers.get("X-API-Key"))
+    if name is not None:
+        return f"client:{name}"
+    return f"addr:{get_remote_address(request)}"
+
+
+def _rate_limit_handler(request: Request, exc: RateLimitExceeded) -> JSONResponse:
+    """429 with Retry-After (seconds until the caller's window resets)."""
+    retry_after = 60
+    try:
+        limit, args = request.state.view_rate_limit
+        reset, _remaining = request.app.state.limiter.limiter.get_window_stats(limit, *args)
+        retry_after = max(1, int(math.ceil(reset - time.time())))
+    except Exception:  # noqa: BLE001 - fall back to the window length
+        pass
+    try:
+        from serving.platform_common import RATE_LIMITED
+
+        bucket = client_key(request)
+        client = bucket.split(":", 1)[1] if bucket.startswith("client:") else "anonymous"
+        RATE_LIMITED.labels(getattr(request.app.state, "service_name", "unknown"), client).inc()
+    except Exception:  # noqa: BLE001 - metrics must never break the response
+        pass
+    resp = JSONResponse({"detail": f"Rate limit exceeded: {exc.detail}"}, status_code=429)
+    resp.headers["Retry-After"] = str(retry_after)
+    return resp
 
 
 def install_rate_limiting(app: FastAPI) -> Limiter:
     """Wires a real, per-app slowapi Limiter onto `app`: attaches it as
     `app.state.limiter` (slowapi's own required convention), registers the
-    standard 429 handler, and adds the middleware that injects real
-    `X-RateLimit-*` response headers. Returns the `Limiter` instance so the
-    caller can apply `@limiter.limit(...)` to individual routes.
+    429 handler (with Retry-After), and adds the slowapi middleware. Returns
+    the `Limiter` instance so the caller can apply `@limiter.limit(...)` to
+    individual routes. Buckets are per client (see client_key()).
+
+    HC_RATE_LIMIT_ENABLED=0 turns limiting off (used only by the CI load test,
+    which measures latency rather than the limiter).
 
     Every decorated route needs a parameter literally named `request`,
-    typed `fastapi.Request` (slowapi's own real requirement -- it inspects
-    the wrapped function's signature for exactly that) -- see each call
-    site for how this suite's existing `request: <PydanticModel>` request
-    bodies were renamed to avoid the collision."""
-    limiter = Limiter(key_func=get_remote_address, key_style="endpoint")
+    typed `fastapi.Request` (slowapi's own real requirement)."""
+    enabled = os.environ.get("HC_RATE_LIMIT_ENABLED", "1") != "0"
+    limiter = Limiter(key_func=client_key, key_style="endpoint", enabled=enabled)
     app.state.limiter = limiter
-    app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+    app.add_exception_handler(RateLimitExceeded, _rate_limit_handler)  # type: ignore[arg-type]
     app.add_middleware(SlowAPIMiddleware)
     return limiter

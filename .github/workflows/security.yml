@@ -1,0 +1,180 @@
+name: Security
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 3 * * 1"   # weekly, Monday 03:23 UTC: new advisories appear without code changes
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # CodeQL runs in its own workflow (.github/workflows/codeql.yml).
+
+  dependencies:
+    name: Python dependency audit (pip-audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit==2.10.1
+      - name: Audit every requirements file (pinned lock, notebooks, services, operations, demo, load test)
+        # Accepted, no fixed release yet - reviewed 2026-12-29, see SECURITY.md "Accepted advisories":
+        #   CVE-2026-92786 lightgbm: exploitable only through a crafted model file; the services open a bundle only
+        #                  after its SHA-256 fingerprint matches, and load no outside model files.
+        #   CVE-2026-137940 pillow (indirect, via matplotlib): ImageMath is never called; no service reads images.
+        env:
+          ACCEPTED: --ignore-vuln CVE-2026-92786 --ignore-vuln CVE-2026-137940
+        run: |
+          for f in constraints.txt requirements.txt requirements-dev.txt requirements-ops.txt requirements-performance.txt \
+                   demo/requirements.txt 0*_mega_project_*/services/requirements-services.txt 0*_mega_project_*/loadtest/requirements-loadtest.txt; do
+            [ -f "$f" ] || continue
+            echo "::group::$f"; pip-audit --progress-spinner off $ACCEPTED -r "$f"; echo "::endgroup::"
+          done
+
+  bandit:
+    name: Static security scan (bandit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install bandit==1.9.4
+      - run: bandit -q -ll -r src scripts agents mlops orchestration demo 0*_mega_project_*/services -x src/tests
+
+  trivy:
+    name: Trivy (vulnerabilities, secrets, misconfiguration)
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0 (pinned by commit)
+        with:
+          scan-type: fs
+          scanners: vuln,secret,misconfig
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          format: sarif
+          output: trivy.sarif
+          skip-dirs: data,docs/dashboards,docs/reports
+      - uses: github/codeql-action/upload-sarif@v4
+        if: always()
+        with:
+          sarif_file: trivy.sarif
+          category: trivy
+
+  sbom:
+    name: Software bill of materials (CycloneDX)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0.24.0
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: sbom.cdx.json
+          artifact-name: sbom-repository.cdx.json
+
+  dast:
+    name: Attack scan ${{ matrix.svc }} (OWASP ZAP)
+    # ZAP reads each service's OpenAPI description, then actively attacks every endpoint with the API key attached.
+    # The job fails on any High-risk finding; the full report is kept as an artifact.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {svc: mp1-credit-default, image: hc-mp1-underwriting, mp: 01_mega_project_1_underwriting_approval, module: credit_default_scoring_service, port: 8001}
+          - {svc: mp1-loan-approval, image: hc-mp1-underwriting, mp: 01_mega_project_1_underwriting_approval, module: loan_approval_scoring_service, port: 8002}
+          - {svc: mp1-credit-score, image: hc-mp1-underwriting, mp: 01_mega_project_1_underwriting_approval, module: credit_score_service, port: 8003}
+          - {svc: mp1-repayment-capacity, image: hc-mp1-underwriting, mp: 01_mega_project_1_underwriting_approval, module: repayment_capacity_service, port: 8004}
+          - {svc: mp2-capital-requirement, image: hc-mp2-capital, mp: 02_mega_project_2_regulatory_capital, module: capital_requirement_service, port: 8005}
+          - {svc: mp2-stress-testing, image: hc-mp2-capital, mp: 02_mega_project_2_regulatory_capital, module: stress_testing_service, port: 8006}
+          - {svc: mp3-risk-tier, image: hc-mp3-segmentation, mp: 03_mega_project_3_risk_segmentation, module: risk_tier_assignment_service, port: 8007}
+          - {svc: mp3-bureau-segment, image: hc-mp3-segmentation, mp: 03_mega_project_3_risk_segmentation, module: bureau_segment_assignment_service, port: 8008}
+          - {svc: mp3-repayment-segment, image: hc-mp3-segmentation, mp: 03_mega_project_3_risk_segmentation, module: repayment_segment_assignment_service, port: 8009}
+          - {svc: mp3-utilization-segment, image: hc-mp3-segmentation, mp: 03_mega_project_3_risk_segmentation, module: utilization_segment_assignment_service, port: 8010}
+          - {svc: mp4-early-delinquency, image: hc-mp4-delinquency, mp: 04_mega_project_4_delinquency_prevention, module: early_delinquency_scoring_service, port: 8011}
+          - {svc: mp4-payment-pattern, image: hc-mp4-delinquency, mp: 04_mega_project_4_delinquency_prevention, module: payment_pattern_assignment_service, port: 8012}
+          - {svc: mp4-revolving-distress, image: hc-mp4-delinquency, mp: 04_mega_project_4_delinquency_prevention, module: revolving_distress_scoring_service, port: 8013}
+          - {svc: mp4-pos-cash-trajectory, image: hc-mp4-delinquency, mp: 04_mega_project_4_delinquency_prevention, module: pos_cash_trajectory_scoring_service, port: 8014}
+          - {svc: mp5-prepayment-segment, image: hc-mp5-liquidity, mp: 05_mega_project_5_liquidity_cashflow, module: prepayment_segment_assignment_service, port: 8015}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -c constraints.txt joblib numpy scikit-learn
+          python scripts/generate_ci_fixture_bundles.py
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ${{ matrix.mp }}/docker/Dockerfile
+          tags: ${{ matrix.image }}:dast
+          load: true
+          cache-from: type=gha,scope=${{ matrix.image }}
+      - name: Start the service
+        env:
+          MP: ${{ matrix.mp }}
+          PORT: ${{ matrix.port }}
+          MODULE: ${{ matrix.module }}
+          IMAGE: ${{ matrix.image }}
+        run: |
+          MOUNT=""
+          if [ -d "$MP/decision_engine/artifacts" ]; then
+            MOUNT="-v $PWD/$MP/decision_engine/artifacts:/app/$MP/decision_engine/artifacts:ro"
+          fi
+          docker run -d --name svc --read-only --tmpfs /tmp $MOUNT -p "$PORT:$PORT" -e API_KEY=dast-key \
+            -e HC_RATE_LIMIT_ENABLED=0 -e HEALTHCHECK_PORT="$PORT" "$IMAGE:dast" \
+            uvicorn "$MODULE:app" --host 0.0.0.0 --port "$PORT" --workers 1
+          for i in $(seq 1 45); do curl -fs "http://127.0.0.1:$PORT/ready" && exit 0; sleep 2; done; docker logs svc; exit 1
+      - name: ZAP API scan
+        env:
+          PORT: ${{ matrix.port }}
+        run: |
+          mkdir -p zap && chmod 777 zap
+          curl -fs -H "X-API-Key: dast-key" "http://127.0.0.1:$PORT/openapi.json" > zap/openapi.json
+          cp .zap/rules.tsv zap/rules.tsv
+          docker run --rm --network host -v "$PWD/zap:/zap/wrk:rw" \
+            zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c \
+            zap-api-scan.py -t /zap/wrk/openapi.json -f openapi -O "http://127.0.0.1:$PORT" -c rules.tsv -I \
+            -J zap-report.json -r zap-report.html \
+            -z "-config replacer.full_list(0).description=apikey -config replacer.full_list(0).enabled=true -config replacer.full_list(0).matchtype=REQ_HEADER -config replacer.full_list(0).matchstr=X-API-Key -config replacer.full_list(0).regex=false -config replacer.full_list(0).replacement=dast-key"
+      - name: Fail on High-risk findings
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          r = json.load(open("zap/zap-report.json"))
+          alerts = [a for s in r.get("site", []) for a in s.get("alerts", [])]
+          for a in sorted(alerts, key=lambda a: -int(a["riskcode"])):
+              print(f'risk {a["riskcode"]} ({a["riskdesc"]}): {a["name"]} - {a.get("count", "?")} instance(s)')
+          high = [a for a in alerts if int(a["riskcode"]) >= 3]
+          print(f"{len(alerts)} alert types, {len(high)} High")
+          sys.exit(1 if high else 0)
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: zap-report-${{ matrix.svc }}
+          path: zap/zap-report.*
+
+  dependency-review:
+    name: Dependency review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: high
+          comment-summary-in-pr: on-failure

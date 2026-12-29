@@ -1,5 +1,11 @@
 # Baseline Validation Report — Home_Credit_RiskIQ_Enterprise_Suite
 
+> **Historical record (2026-10-14 audit).** Workflow names below are as they were then. Since 2026-12-29 the
+> checks run in `ci.yml` (lint, tests, notebook syntax, site, infrastructure, validation gate, per-service container
+> smoke + load tests, TLS), `security.yml` (pip-audit, bandit, Trivy, SBOM, ZAP, dependency review), `codeql.yml`,
+> `release.yml`, `deploy.yml` and `scorecard.yml`.
+
+
 **Audited:** 2026-10-14 · **Commit audited:** `5f89bb63` ("Add system architecture diagram to README introduction") · **Branch:** `main`
 **Method:** Independent, hands-on verification against the local clone — not a re-read of README claims. Every number below came from a command actually run during this audit (pytest, grep, git, file inspection), not from documentation.
 
@@ -48,7 +54,7 @@ Every number below is from `python3 -m pytest` executed against this exact clone
 
 - **31 tracked notebooks** confirmed via `git ls-files` (30 per-MP notebooks [5 MPs × (5 problems + 1 rollup)] + 1 suite-level `00_suite_executive_rollup.ipynb` — consistent with the README's "30" figure, which scopes to the per-MP count only).
 - Only **2 of 31** notebooks have any cell with a saved `execution_count` (i.e., visible proof-of-run in the committed file itself). The other 29 have been cleared before commit — a common, defensible practice (clean diffs, smaller repo), but it means **the notebooks themselves are not self-evident proof of execution**. The real evidence has to come from elsewhere: the 10 real `.joblib` bundles found on disk, and the DOCX/XLSX reports under `decision_engine/reports/` that `.gitignore` explicitly keeps as committed deliverables.
-- Full re-execution of all 31 notebooks against the real 307K-row Kaggle tables was **not attempted in this audit** — each notebook runs long enough, and this session's tool calls are capped at 180 seconds each, that a full suite-wide rerun needs to happen outside this audit (realistically, on your own machine, same as you've already been doing).
+- Full re-execution of all 31 notebooks against the real 307K-row Kaggle tables was **not attempted in this audit** — each notebook runs long enough, and the audit environment's tool calls are capped at 180 seconds each, that a full suite-wide rerun needs to happen outside this audit (realistically, on your own machine, same as you've already been doing).
 
 ---
 
@@ -67,7 +73,7 @@ Four real workflow files exist (`.github/workflows/`): `ci.yml`, `docker-build-v
 | SAST security scan | ✅ | `code-quality.yml` → `security-scan` job, runs `bandit` (pinned 1.9.4), blocking, against `src/`, all 5 `services/` dirs, and `demo/` |
 | CodeQL | ✅ | `codeql.yml` |
 
-**Correction to the diagram I built earlier this session:** I had labeled two of these as if they were their own workflow *files* — `tls-termination-verify.yml` and `e2e-tests.yml`. They're real, but they're **jobs inside `docker-build-verify.yml` and `ci.yml` respectively**, not separate files. The capability is genuine; only the diagram's file-level granularity was wrong. Worth a quick fix next time the diagram is touched.
+**Correction to an earlier diagram (historical record):** it labeled two of these as if they were their own workflow *files* — `tls-termination-verify.yml` and `e2e-tests.yml`. They're real, but they're **jobs inside `docker-build-verify.yml` and `ci.yml` respectively**, not separate files. The capability is genuine; only the diagram's file-level granularity was wrong. Worth a quick fix next time the diagram is touched.
 
 ---
 
@@ -112,7 +118,7 @@ The gap, stated plainly: load testing exists for **1 of 15 services** (MP1 Probl
 - **This is not theoretical.** Running the real test suite (section 1) against this exact clone produced repeated `sklearn.exceptions.InconsistentVersionWarning: Trying to unpickle estimator ... from version 1.9.0 when using version 1.7.2` — the `.joblib` bundles on disk were trained with scikit-learn 1.9.0; the environment's loose `scikit-learn>=1.4` constraint installed 1.7.2 instead. Tests still passed here, but an unpinned, meaningfully-older minor version loading a newer version's pickle is exactly the kind of drift that can silently change behavior — scikit-learn's own warning says so.
 - **`python-jose[cryptography]>=3.5.0`** (used for the real OAuth2/JWT implementation in `auth_common.py`) — a `pip-audit` scan flagged **CVE-2026-85394** against version 3.5.0 specifically. Because the constraint is `>=3.5.0` rather than a higher minimum or an exact pin, a fresh install can still land on the vulnerable version.
 - **Positive finding:** `bandit` SAST scanning is real and blocking in CI (section 3), and Dependabot is configured — the gap is specifically *dependency-vulnerability* scanning and *version pinning*, not security tooling in general.
-- **Methodology caveat:** `pip-audit` could only be run against this session's whole device Python environment (a clean per-project virtualenv failed to create — disk space), so most of its output is noise from unrelated system packages (`ufw`, `distro-info`, etc.) that aren't part of this project. `python-jose` is the one finding directly tied to a real project dependency and worth treating as real.
+- **Methodology caveat:** `pip-audit` could only be run against the audit machine's whole Python environment (a clean per-project virtualenv failed to create — disk space), so most of its output is noise from unrelated system packages (`ufw`, `distro-info`, etc.) that aren't part of this project. `python-jose` is the one finding directly tied to a real project dependency and worth treating as real.
 
 ---
 

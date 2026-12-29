@@ -14,7 +14,6 @@ mocked or fabricated expectation.
 import sys
 from pathlib import Path
 
-import joblib
 import numpy as np
 import pytest
 from fastapi import Depends, FastAPI
@@ -34,14 +33,11 @@ from serving.auth_common import (  # noqa: E402
     require_auth,
 )
 from serving.explainability_common import top_reason_codes  # noqa: E402
+from serving.platform_common import dump_fingerprinted  # noqa: E402
 from serving.scoring_service_common import build_scoring_app  # noqa: E402
-from serving.scoring_service_common import (
-    load_bundle as load_scoring_bundle,
-)  # noqa: E402
+from serving.scoring_service_common import load_bundle as load_scoring_bundle  # noqa: E402
 from serving.segment_assignment_common import build_segment_app  # noqa: E402
-from serving.segment_assignment_common import (
-    load_bundle as load_segment_bundle,
-)  # noqa: E402
+from serving.segment_assignment_common import load_bundle as load_segment_bundle  # noqa: E402
 
 # --------------------------------------------------------------------------
 # auth_common.py
@@ -309,7 +305,7 @@ def _fit_classifier_bundle_no_categoricals(tmp_path):
         "champion_name": "LogisticRegression",
     }
     bundle_path = tmp_path / "bundle.joblib"
-    joblib.dump(bundle, bundle_path)
+    dump_fingerprinted(bundle, bundle_path)
     return bundle_path
 
 
@@ -343,7 +339,7 @@ def test_load_bundle_leaves_existing_categorical_fields_untouched(tmp_path):
         "champion_name": "LogisticRegression",
     }
     bundle_path = tmp_path / "bundle.joblib"
-    joblib.dump(bundle, bundle_path)
+    dump_fingerprinted(bundle, bundle_path)
 
     loaded = load_scoring_bundle(bundle_path)
     assert loaded["numeric_features"] == ["f1"]
@@ -391,7 +387,7 @@ def _fit_clustering_bundle_alt_key_names(tmp_path):
         "silhouette_chosen": 0.9,
     }
     bundle_path = tmp_path / "cbundle.joblib"
-    joblib.dump(bundle, bundle_path)
+    dump_fingerprinted(bundle, bundle_path)
     return bundle_path
 
 
@@ -419,7 +415,7 @@ def test_segment_load_bundle_leaves_canonical_keys_untouched(tmp_path):
         "k_chosen": 1,
     }
     bundle_path = tmp_path / "cbundle.joblib"
-    joblib.dump(bundle, bundle_path)
+    dump_fingerprinted(bundle, bundle_path)
 
     loaded = load_segment_bundle(bundle_path)
     assert loaded["feature_names"] == ["x", "y"]

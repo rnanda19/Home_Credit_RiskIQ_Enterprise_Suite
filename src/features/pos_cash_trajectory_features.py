@@ -103,9 +103,7 @@ def engineer_pos_cash_trajectory_features(
     # 0 (no jump measurable), not null.
     base = base.with_columns(
         [
-            (pl.col("_SK_DPD") - pl.col("_SK_DPD").shift(1).over("SK_ID_CURR"))
-            .fill_null(0)
-            .alias("_DPD_JUMP"),
+            (pl.col("_SK_DPD") - pl.col("_SK_DPD").shift(1).over("SK_ID_CURR")).fill_null(0).alias("_DPD_JUMP"),
         ]
     )
     DPD_SPIKE_THRESHOLD = 5  # real, disclosed: a 5-day month-over-month DPD jump
@@ -129,9 +127,7 @@ def engineer_pos_cash_trajectory_features(
     # and `engineer_revolving_distress_features()`.
     base = base.with_columns(
         [
-            (pl.col("_IS_DPD") != pl.col("_IS_DPD").shift(1).over("SK_ID_CURR"))
-            .fill_null(True)
-            .alias("_NEW_STREAK"),
+            (pl.col("_IS_DPD") != pl.col("_IS_DPD").shift(1).over("SK_ID_CURR")).fill_null(True).alias("_NEW_STREAK"),
         ]
     )
     base = base.with_columns(
@@ -148,11 +144,7 @@ def engineer_pos_cash_trajectory_features(
     )
     longest_dpd = streaks.group_by("SK_ID_CURR").agg(
         [
-            pl.col("STREAK_LEN")
-            .filter(pl.col("STREAK_IS_DPD"))
-            .max()
-            .fill_null(0)
-            .alias("LONGEST_DPD_STREAK"),
+            pl.col("STREAK_LEN").filter(pl.col("STREAK_IS_DPD")).max().fill_null(0).alias("LONGEST_DPD_STREAK"),
         ]
     )
     current_dpd = (

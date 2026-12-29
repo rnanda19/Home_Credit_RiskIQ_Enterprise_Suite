@@ -48,7 +48,8 @@ the same way).
 
 HARDENING (2026-09-02): every service built by this factory now requires a
 real `X-API-Key` header on `/schema` and `/score` (never `/health`) via
-`serving.auth_common.require_auth` (X-API-Key or OAuth2/JWT Bearer -- 2026-09-08 hardening), and `/score` now returns real,
+`serving.auth_common.require_auth` (X-API-Key or OAuth2/JWT Bearer -- 2026-09-08 hardening),
+and `/score` now returns real,
 per-request `distance_to_each_segment` transparency -- the real Euclidean
 distance (in the same real fitted-`StandardScaler` space `kmeans.predict()`
 itself scores in) from this request's real feature vector to every real
@@ -59,23 +60,27 @@ for the real gap this closes.
 """
 
 from pathlib import Path
+from typing import List, Optional
 
-import joblib
 import numpy as np
 from fastapi import Depends, FastAPI, HTTPException, Request
-from pydantic import BaseModel, Field, create_model
+from pydantic import Field, create_model
 
 from serving.auth_common import add_token_route, require_auth
+from serving.platform_common import ModelState, install_platform, load_verified_joblib, max_batch
 from serving.rate_limit_common import DEFAULT_RATE_LIMIT, install_rate_limiting
+from serving.scoring_service_common import check_finite, service_slug
 
 
-def load_bundle(bundle_path: Path) -> dict:
+def load_bundle(bundle_path: Path, service: str = "unknown") -> dict:
+    """Load a segment bundle after verifying its SHA-256 fingerprint (see serving.platform_common)."""
+    bundle_path = Path(bundle_path)
     if not bundle_path.exists():
         raise FileNotFoundError(
-            f"Segment model bundle not found at {bundle_path}. Run the notebook that fits and "
-            "saves this bundle at least once before starting this service."
+            "Segment model bundle not found. Run the notebook that fits and saves this bundle, then "
+            "scripts/fingerprint_bundles.py, before starting this service."
         )
-    bundle = joblib.load(bundle_path)
+    bundle = load_verified_joblib(bundle_path, service=service)
     # Real backward-compatible key aliases for a bundle saved under different
     # real key names (Mega Project 4's Notebook 02) -- see module docstring's
     # 2026-09-02 GENERALIZATION note. A bundle that already carries the
@@ -142,29 +147,48 @@ def build_segment_app(
     description: str,
     segment_field_name: str,
     history_flag_note: str,
+    service_name: Optional[str] = None,
 ) -> FastAPI:
-    """Returns a real, runnable FastAPI app. The clustering bundle is loaded once
-    at import time (fails fast, loudly, at startup if missing -- never a silent
-    no-op service)."""
-    bundle = load_bundle(bundle_path)
-    feature_names = bundle["feature_names"]
-    segment_labels = bundle["segment_labels"]
-    k_chosen = bundle["k_chosen"]
+    """Returns a real, runnable FastAPI app. The clustering bundle is verified (SHA-256) and loaded
+    once at startup; if it is missing or refused the app starts degraded (/ready 503, scoring 503)."""
+    service = service_name or service_slug(title)
+    state = ModelState(service=service)
+    bundle = state.load(lambda: load_bundle(Path(bundle_path), service=service)) or {}
+    feature_names = bundle.get("feature_names") or []
+    segment_labels = bundle.get("segment_labels") or []
+    k_chosen = bundle.get("k_chosen")
     has_winsorize = bool(bundle.get("winsorize_report"))
+    state.details = {"k_chosen": k_chosen}
 
     RequestModel = build_request_model(title.replace(" ", ""), feature_names)
+    BatchRequest = create_model(
+        f"{title.replace(' ', '')}SegmentBatchRequest",
+        records=(List[RequestModel], Field(..., min_length=1)),  # type: ignore[valid-type]
+    )
 
-    class ScoreResponse(BaseModel):
-        pass
+    app = FastAPI(title=title, description=description, version="1.1.0")
+    install_platform(app, state)
+    limiter = install_rate_limiting(app)  # per-client rate limiting with Retry-After
+    add_token_route(app, limiter=limiter)  # POST /token -- OAuth2/JWT
 
-    app = FastAPI(title=title, description=description, version="1.0.0")
-    limiter = install_rate_limiting(app)  # real rate limiting (2026-09-08 hardening)
-    add_token_route(app, limiter=limiter)  # real POST /token -- OAuth2/JWT (2026-09-08 hardening)
+    def _require_loaded() -> None:
+        if not state.loaded:
+            raise HTTPException(status_code=503, detail=f"Model not loaded: {state.error}")
+
+    def _assign(payload: dict) -> tuple:
+        _require_loaded()
+        check_finite(payload)
+        try:
+            return assign_segment(bundle, payload)
+        except Exception:
+            raise HTTPException(status_code=422, detail="Segment assignment failed: the record could not be assigned.")
 
     @app.get("/health")
     def health():
         return {
-            "status": "ok",
+            "status": "ok" if state.loaded else "degraded",
+            "model_loaded": state.loaded,
+            "model_load_error": state.error,
             "k_chosen": k_chosen,
             "n_features": len(feature_names),
             "winsorization_applied": has_winsorize,
@@ -174,30 +198,39 @@ def build_segment_app(
     @app.get("/schema", dependencies=[Depends(require_auth)])
     @limiter.limit(DEFAULT_RATE_LIMIT)
     def schema(request: Request):
+        _require_loaded()
         return {
             "feature_names": feature_names,
             "segment_labels": segment_labels,
             "k_chosen": k_chosen,
             "winsorize_bounds": bundle.get("winsorize_report"),
+            "max_batch": max_batch(),
         }
 
     @app.post("/score", dependencies=[Depends(require_auth)])
     @limiter.limit(DEFAULT_RATE_LIMIT)
-    def score(request: Request, body: RequestModel):
+    def score(request: Request, body: RequestModel):  # type: ignore[valid-type]
         payload = body.model_dump()
-        try:
-            segment, idx = assign_segment(bundle, payload)
-        except Exception as e:
-            raise HTTPException(
-                status_code=422,
-                detail=f"Segment assignment failed: {type(e).__name__}: {e}",
-            )
+        segment, idx = _assign(payload)
         distances = _distance_to_each_segment(bundle, payload)
         return {
             segment_field_name: segment,
             "segment_index": idx,
             "k_chosen": k_chosen,
             "distance_to_each_segment": distances,
+            "request_id": request.state.request_id,
         }
+
+    @app.post("/score/batch", dependencies=[Depends(require_auth)])
+    @limiter.limit(DEFAULT_RATE_LIMIT)
+    def score_batch(request: Request, body: BatchRequest):  # type: ignore[valid-type]
+        records = body.records
+        if len(records) > max_batch():
+            raise HTTPException(status_code=413, detail=f"batch larger than {max_batch()} records")
+        out = []
+        for r in records:
+            segment, idx = _assign(r.model_dump())
+            out.append({segment_field_name: segment, "segment_index": idx})
+        return {"k_chosen": k_chosen, "n_records": len(out), "results": out}
 
     return app

@@ -19,10 +19,10 @@ SUITE_ROOT = MP2_DIR.parent
 sys.path.insert(0, str(SUITE_ROOT / "src"))
 sys.path.insert(0, str(MP2_DIR / "services"))
 
-from features.regulatory_capital_features import (
+from features.regulatory_capital_features import (  # noqa: E402
     compute_capital_row,
     other_retail_correlation,
-)  # noqa: E402
+)
 
 REAL_ROW = {
     "PD": 0.08,

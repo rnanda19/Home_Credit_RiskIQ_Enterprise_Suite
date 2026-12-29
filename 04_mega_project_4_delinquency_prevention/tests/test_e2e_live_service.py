@@ -27,7 +27,6 @@ actually starts and serves real traffic end to end.
 import sys
 from pathlib import Path
 
-import joblib
 import pytest
 import requests
 
@@ -37,10 +36,13 @@ SUITE_ROOT = MP4_DIR.parent
 SERVICE_DIR = MP4_DIR / "services"
 
 sys.path.insert(0, str(SUITE_ROOT / "src"))
+
+from serving.platform_common import dump_fingerprinted  # noqa: E402
+
 sys.path.insert(0, str(SUITE_ROOT / "scripts"))
 
-from testing.e2e_process_harness import run_service_subprocess  # noqa: E402
 from generate_ci_fixture_bundles import scoring_bundle, segment_bundle  # noqa: E402
+from testing.e2e_process_harness import run_service_subprocess  # noqa: E402
 
 PORT_P1 = 8911
 PORT_P2 = 8912
@@ -59,7 +61,7 @@ TEST_JWT_SECRET = "e2e-pytest-only-test-jwt-secret"
 @pytest.fixture()
 def live_service_p1(tmp_path):
     bundle_path = tmp_path / "notebook_01_champion_model.joblib"
-    joblib.dump(scoring_bundle(), bundle_path)
+    dump_fingerprinted(scoring_bundle(), bundle_path)
     env = {
         "NB01_BUNDLE_PATH": str(bundle_path),
         "API_KEY": TEST_API_KEY,
@@ -148,7 +150,7 @@ def test_p1_real_adverse_action_notice_call_end_to_end(live_service_p1):
 @pytest.fixture()
 def live_service_p2(tmp_path):
     bundle_path = tmp_path / "notebook_02_kmeans_model.joblib"
-    joblib.dump(segment_bundle(), bundle_path)
+    dump_fingerprinted(segment_bundle(), bundle_path)
     env = {
         "NB02_KMEANS_MODEL_PATH": str(bundle_path),
         "API_KEY": TEST_API_KEY,
@@ -199,7 +201,7 @@ def test_p2_real_score_call_over_x_api_key_auth(live_service_p2):
 @pytest.fixture()
 def live_service_p3(tmp_path):
     bundle_path = tmp_path / "notebook_03_champion_model.joblib"
-    joblib.dump(scoring_bundle(), bundle_path)
+    dump_fingerprinted(scoring_bundle(), bundle_path)
     env = {
         "NB03_BUNDLE_PATH": str(bundle_path),
         "API_KEY": TEST_API_KEY,
@@ -252,7 +254,7 @@ def test_p3_real_score_call_over_x_api_key_auth(live_service_p3):
 @pytest.fixture()
 def live_service_p4(tmp_path):
     bundle_path = tmp_path / "notebook_04_champion_model.joblib"
-    joblib.dump(scoring_bundle(), bundle_path)
+    dump_fingerprinted(scoring_bundle(), bundle_path)
     env = {
         "NB04_BUNDLE_PATH": str(bundle_path),
         "API_KEY": TEST_API_KEY,
