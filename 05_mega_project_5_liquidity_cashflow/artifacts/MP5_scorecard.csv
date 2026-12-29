@@ -1,0 +1,10 @@
+problem_id,unit,problem,met,total,all_met,source
+MP5-01,MP5,Problem 1 - Portfolio Cashflow Timing & Reliability,8,8,True,05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks
+MP5-02,MP5,Problem 2 - Cash-Flow-at-Risk (CFaR) Rolling Forecast,8,8,True,05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks
+MP5-03,MP5,Problem 3 - Retail Liquidity Coverage Proxy (RLCP),9,9,True,05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks
+MP5-04,MP5,Problem 4 - Prepayment / Early-Repayment Behavior Segmentation,7,7,True,05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks
+MP5-05,MP5,Problem 5 - Macro Cashflow Stress Test,6,6,True,05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks
+MP5 cross,MP5,Cross-notebook: nb02_nb03_90d_cfar_identity,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP5 cross,MP5,Cross-notebook: nb02_nb05_relative_diff_recomputation_consistency,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP5 cross,MP5,Cross-notebook: nb01_nb05_collection_rate_reasonableness,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP5 cross,MP5,Cross-notebook: roi_timeline_cumulative_benefit_non_decreasing,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP

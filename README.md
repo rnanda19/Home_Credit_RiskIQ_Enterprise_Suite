@@ -32,6 +32,7 @@ Every figure below is read from the notebooks' saved workbooks; nothing here is 
 |---|---|---|
 | Problems recommended | **24 / 25** | 1 disclosed exception: MP3 Problem 3 fails its Cramer's V significance gate |
 | Consistency checks | **4/4 + 16/16** | suite-wide checks + per-Mega-Project cross-notebook checks, all PASS |
+| Documented checks met | **211 of 211** | every notebook's saved integrity checks + cross-notebook + suite checks (documented, not frozen criteria) |
 | Credit default ROC-AUC | **0.7795** | MP1 LightGBM champion, holdout of 46,127 applicants |
 | Holdout default rate | **8.07%** | mean predicted 8.06% - calibrated; the live drift alert is anchored here |
 | Loan approval ROC-AUC | **0.9523** | MP1 Problem 2 LightGBM champion on holdout |
@@ -69,6 +70,32 @@ Every figure below is read from the notebooks' saved workbooks; nothing here is 
 | MP5 | Problem 4 - Prepayment / Early-Repayment Behavior Segmentation | Recommended | 7/7 PASS | k=3 prepayment segments, Cramer's V=0.0312 vs. TARGET |
 | MP5 | Problem 5 - Macro Cashflow Stress Test | Recommended | 6/6 PASS | Severely Adverse 90-day coverage = 0.98 (REVIEW) |
 
+### The 5 business problems (Mega Projects)
+
+| Unit | Question | Methods | Headline result | Verdict | Live report |
+|---|---|---|---|---|---|
+| [MP1 Underwriting & Approval](01_mega_project_1_underwriting_approval/README.md) | Who should be approved, at what score, and with how much repayment capacity? | LightGBM; Statistical/tiering analysis | annual illustrative benefit $37.4M; 68 of 68 documented checks | 5 of 5 recommended | [open](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP1/html/MP1_Executive_Report.html) |
+| [MP2 Regulatory Capital & Stress Testing](02_mega_project_2_regulatory_capital/README.md) | How much capital does the portfolio need under Basel Pillar 1, economic capital and stress? | Basel retail-IRB Vasicek/ASRF closed-for; Herfindahl-Hirschman Index; Real RWA density | annual illustrative benefit $1.1M; 44 of 44 documented checks | 5 of 5 recommended | [open](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP2/html/MP2_Executive_Report.html) |
+| [MP3 Risk Segmentation](03_mega_project_3_risk_segmentation/README.md) | Which customer segments carry materially different default risk and capital? | CART-based decision-tree binning of real; K-means clustering of real credit-bureau; K-means clustering of real instalment-lo | annual illustrative benefit $52.8M; 48 of 48 documented checks | 4 of 5 recommended | [open](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP3/html/MP3_Executive_Report.html) |
+| [MP4 Delinquency Prevention](04_mega_project_4_delinquency_prevention/README.md) | Which customers are drifting toward delinquency early enough to intervene? | 4-model-screened supervised classifier; 4-model-screened supervised classifier o; Real, disclosed fusion of whichever of P | annual illustrative benefit $859.9M; 5 of 5 documented checks | 5 of 5 recommended | [open](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP4/html/MP4_Executive_Report.html) |
+| [MP5 Liquidity & Cashflow](05_mega_project_5_liquidity_cashflow/README.md) | How reliable and how stressed are the portfolio's cash inflows? | N/A | annual illustrative benefit $339.6K; 42 of 42 documented checks | 5 of 5 recommended | [open](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP5/html/MP5_Executive_Report.html) |
+| [Suite roll-up](00_executive_rollup_report/README.md) | All 25 problems together | consolidation of the five roll-ups | $951.5M annual illustrative benefit | 24 of 25 recommended | [open](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/SUITE/html/SUITE_Executive_Report.html) |
+
+**211 of 211 documented checks met** - documented checks - each notebook's own integrity checks and the roll-ups' cross-notebook and suite consistency checks, as saved in the workbooks. The suite never pre-registered (froze) acceptance criteria, so this is a set of documented checks, not a frozen-criteria set.
+
+### Live reports (one feed per unit, every format)
+
+| Unit | HTML | PDF | Word | Excel | PowerPoint | Power BI |
+|---|---|---|---|---|---|---|
+| MP1 | [HTML](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP1/html/MP1_Executive_Report.html) | [PDF](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP1/pdf/MP1_Executive_Report.pdf) | [Word](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP1/word/MP1_Executive_Report.docx) | [Excel](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP1/excel/MP1_Executive_Report.xlsx) | [PowerPoint](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP1/powerpoint/MP1_Executive_Report.pptx) | [placeholder + CSVs](https://github.com/rnanda19/Home_Credit_RiskIQ_Enterprise_Suite/tree/main/docs/reports/MP1/powerbi) |
+| MP2 | [HTML](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP2/html/MP2_Executive_Report.html) | [PDF](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP2/pdf/MP2_Executive_Report.pdf) | [Word](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP2/word/MP2_Executive_Report.docx) | [Excel](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP2/excel/MP2_Executive_Report.xlsx) | [PowerPoint](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP2/powerpoint/MP2_Executive_Report.pptx) | [placeholder + CSVs](https://github.com/rnanda19/Home_Credit_RiskIQ_Enterprise_Suite/tree/main/docs/reports/MP2/powerbi) |
+| MP3 | [HTML](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP3/html/MP3_Executive_Report.html) | [PDF](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP3/pdf/MP3_Executive_Report.pdf) | [Word](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP3/word/MP3_Executive_Report.docx) | [Excel](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP3/excel/MP3_Executive_Report.xlsx) | [PowerPoint](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP3/powerpoint/MP3_Executive_Report.pptx) | [placeholder + CSVs](https://github.com/rnanda19/Home_Credit_RiskIQ_Enterprise_Suite/tree/main/docs/reports/MP3/powerbi) |
+| MP4 | [HTML](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP4/html/MP4_Executive_Report.html) | [PDF](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP4/pdf/MP4_Executive_Report.pdf) | [Word](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP4/word/MP4_Executive_Report.docx) | [Excel](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP4/excel/MP4_Executive_Report.xlsx) | [PowerPoint](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP4/powerpoint/MP4_Executive_Report.pptx) | [placeholder + CSVs](https://github.com/rnanda19/Home_Credit_RiskIQ_Enterprise_Suite/tree/main/docs/reports/MP4/powerbi) |
+| MP5 | [HTML](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP5/html/MP5_Executive_Report.html) | [PDF](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP5/pdf/MP5_Executive_Report.pdf) | [Word](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP5/word/MP5_Executive_Report.docx) | [Excel](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP5/excel/MP5_Executive_Report.xlsx) | [PowerPoint](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/MP5/powerpoint/MP5_Executive_Report.pptx) | [placeholder + CSVs](https://github.com/rnanda19/Home_Credit_RiskIQ_Enterprise_Suite/tree/main/docs/reports/MP5/powerbi) |
+| SUITE | [HTML](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/SUITE/html/SUITE_Executive_Report.html) | [PDF](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/SUITE/pdf/SUITE_Executive_Report.pdf) | [Word](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/SUITE/word/SUITE_Executive_Report.docx) | [Excel](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/SUITE/excel/SUITE_Executive_Report.xlsx) | [PowerPoint](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx) | [placeholder + CSVs](https://github.com/rnanda19/Home_Credit_RiskIQ_Enterprise_Suite/tree/main/docs/reports/SUITE/powerbi) |
+
+Each unit's six formats come from one feed and print the same content SHA-256 (`scripts/build_report_packs.py`, Corporate Credit Risk IQ ADR 0002). The Power BI file is an empty placeholder to open and save in Power BI Desktop with the CSVs and build guide next to it.
+
 **Live site:** [https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/) · [all reports and dashboards](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/reports/) · [zoomable architecture](https://rnanda19.github.io/Home_Credit_RiskIQ_Enterprise_Suite/architecture.html)
 <!-- RESULTS:END -->
 
@@ -81,10 +108,32 @@ Notes on the figures:
   pipeline checks (which pass).
 - **Cross-format consistency** is checked by `scripts/check_report_consistency.py` (CI): every headline KPI of the
   25 problems and the roll-ups is compared across the Excel workbooks, Word reports, HTML dashboards, model cards,
-  READMEs and the site ([consistency report](docs/reports/consistency_report.md)). Two generated dashboards predate
-  the saved results and need their notebook re-run on the machine that holds the notebooks' JSON summaries: the
-  Mega Project 4 roll-up dashboard (re-run `04_mega_project_4_delinquency_prevention/notebooks/06_mp4_executive_report.ipynb`)
-  and the suite roll-up dashboard (re-run `00_executive_rollup_report/00_suite_executive_rollup.ipynb`).
+  READMEs, the site and the one-feed report packs (Word, Excel, PowerPoint, PDF, HTML) -
+  [consistency report](docs/reports/consistency_report.md): 0 conflicts. The two notebook dashboards that showed an
+  older run's figures (Mega Project 4 and suite roll-up) now open the one-feed reports built from the saved results;
+  every correction is listed in [governance/correction_register.csv](governance/correction_register.csv).
+- **Documented checks, not frozen criteria:** the suite never pre-registered acceptance criteria, so the scorecard
+  counts the integrity checks each notebook saved plus the cross-notebook and suite checks
+  ([governance pack](governance/), [unit policies](PROJECT_STRUCTURE.md)).
+
+## End-to-end workflow
+
+```mermaid
+flowchart LR
+  K["Kaggle Home Credit tables<br/>data/raw - not committed"] --> N["31 notebooks<br/>25 problems + 5 MP roll-ups + suite roll-up"]
+  N --> W["Saved workbooks<br/>*/decision_engine/reports/*.xlsx"]
+  N --> B["Model bundles + SHA-256 sidecars<br/>git-ignored"]
+  W --> F["One feed per unit<br/>scripts/build_report_packs.py"]
+  F --> R["Word · Excel · PowerPoint · PDF<br/>interactive HTML · Power BI pack"]
+  F --> RU["Executive roll-up<br/>roll-up = sum of units"]
+  W --> S["Site + README<br/>scripts/build_site.py"]
+  W --> G["Governance pack<br/>scripts/build_governance.py"]
+  R --> C["Consistency check<br/>every KPI x every format"]
+  S --> C
+  B --> API["15 secured scoring services"] --> OPS["Prometheus · Alertmanager · Grafana"]
+```
+
+The folder-by-folder map (unit folders, config, governance, runtime) is in [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md).
 
 ## Architecture
 
@@ -185,6 +234,15 @@ notebook in place) - see [PERFORMANCE_SETUP_README.md](PERFORMANCE_SETUP_README.
 - Load-test and attack-scan figures in CI are measured on the synthetic fixture bundles (one worker, one container).
 - Scores, tiers and notices are decision support for credit analysts; final credit decisions, adverse-action
   wording and model approval remain with people under the lender's own policy.
+
+## Data and citation
+
+- **Data:** [Home Credit Default Risk](https://www.kaggle.com/competitions/home-credit-default-risk) (Kaggle
+  competition, Home Credit Group) - application, bureau, previous-application, instalment, POS/cash and credit-card
+  tables. Download it yourself into `data/raw/`; it is never redistributed here. Which notebook reads which table is
+  in [governance/data_provenance_log.csv](governance/data_provenance_log.csv); the documented inputs are in
+  [config/data_contract.json](config/data_contract.json).
+- **Cite this repository:** see [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button).
 
 ## License
 

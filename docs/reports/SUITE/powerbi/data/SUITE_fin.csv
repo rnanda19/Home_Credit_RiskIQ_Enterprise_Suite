@@ -1,0 +1,26 @@
+mega_project,notebook_id,problem,kind,label,usd
+MP1,1.0,Problem 1,benefit,Real default losses prevented,33300864.0
+MP1,2.0,Problem 2,benefit,Manual review cost avoided,3198275.0
+MP1,3.0,Problem 3,benefit,Manual credit-scoring cost avoided,922533.0
+MP1,4.0,Problem 4,cost_context,"Recommended investment: enhanced manual review for the weakest repayment-capacity tier (a proactive spend this analysis recommends, not a savings it produced)",922500.0
+MP1,5.0,Problem 5,cost_context,"Existing real operational cost of processing historical refused applications (informational context on today's process, not a cost this notebook avoided)",2906780.0
+MP2,1.0,Problem 1,benefit,Avoided cost of manual/spreadsheet Basel capital-requirement calculation,615022.0
+MP2,2.0,Problem 2,benefit,Avoided cost of manual segment-level RWA / Pillar-3 analytics,307511.0
+MP2,3.0,Problem 3,benefit,Avoided cost of periodic independent economic-capital (Monte Carlo) validation,153755.5
+MP2,4.0,Problem 4,cost_context,"Real incremental capital required under Severely Adverse stress vs. Baseline (informational risk quantification, not a savings this notebook produced)",10779138657.86
+MP2,5.0,Problem 5,cost_context,"Real capital exposure in the single most concentrated real dimension (NAME_CONTRACT_TYPE) -- informational, flags Pillar 2 concentration risk, not a savings",9756908312.96
+MP3,1.0,Problem 1,benefit,Avoided cost of manual/ad-hoc risk-tier construction,461266.5
+MP3,2.0,Problem 2,benefit,Avoided cost of manual credit-bureau file review,526982.0
+MP3,3.0,Problem 3,benefit,"Illustrative avoided loss from real repayment segment differentiation (4,070 real applicants in the highest-default segment x 2.42% real default-rate spread x $269,562 real avg loss-per-default x 10% realization assumption)",2657608.6
+MP3,4.0,Problem 4,benefit,"Illustrative avoided loss from real utilization segment differentiation (17,345 real applicants in the highest-default segment x 10.51% real default-rate spread x $269,562 real avg loss-per-default x 10% realization assumption)",49157498.93
+MP3,5.0,Problem 5,cost_context,"Real capital exposure in the highest-default segment of this suite's widest-differentiating real axis (Risk Tier) -- informational, flags where real risk and real capital concentrate together, not a savings",395088438.98
+MP4,1.0,Problem 1,benefit,"Illustrative avoided loss from real captured defaults (11,824 real defaults captured = 49.5% real recall x 291,643 real scope x 8.19% real default rate, x $269,562 real avg loss-per-default x 10% realization assumption)",318729753.92
+MP4,3.0,Problem 3,benefit,"Illustrative avoided loss from real captured defaults (3,799 real defaults captured = 50.4% real recall x 86,905 real scope x 8.67% real default rate, x $269,562 real avg loss-per-default x 10% realization assumption)",102406260.85
+MP4,4.0,Problem 4,benefit,"Illustrative avoided loss from real captured defaults (12,777 real defaults captured = 54.1% real recall x 289,444 real scope x 8.16% real default rate, x $269,562 real avg loss-per-default x 10% realization assumption)",344406608.28
+MP4,2.0,Problem 2,benefit,"Illustrative avoided loss from real payment-pattern differentiation (14,118 real applicants in the highest-default pattern x 7.76% real default-rate spread x $269,562 real avg loss-per-default x 10% realization assumption)",29514074.35
+MP4,5.0,Problem 5,benefit,"Illustrative avoided loss from composite ranking's real incremental top-decile capture over the naive baseline (2,404.0 real incremental defaults = 28,944 real top-decile applicants x 8.31% real rate delta, x $269,562 real avg loss-per-default x 10% realization assumption)",64802632.65
+MP5,1.0,Problem 1,benefit,"Illustrative avoided manual cashflow-reconciliation cost (339,587 real applicants x $1.00 disclosed per-applicant assumption)",339587.0
+MP5,2.0,Problem 2,cost_context,"Real 90-day Cash-Flow-at-Risk (5th pct) -- the real dollar amount of stressed collections exposure this problem quantifies, not a savings (informational)",14324059697.74
+MP5,3.0,Problem 3,cost_context,"Real 90-day RLCP verdict is PASS on this run -- no coverage shortfall (informational, $0)",0.0
+MP5,4.0,Problem 4,cost_context,"Not monetized: this problem's real effect is on interest revenue/margin from prepayment/early-repayment behavior, which requires the firm's own actual interest-rate and margin data -- absent from this Kaggle extract. Disclosed as $0 rather than fabricated (informational).",0.0
+MP5,5.0,Problem 5,cost_context,"Real Severely Adverse 90-day required-coverage shortfall, derived from Notebook 05's own two real saved fields (required coverage = $12,817,989,832.02 ($12.82B) stressed collections / 0.9847 real coverage ratio = $13,017,783,210.86 ($13.02B); gap = $199,793,378.83 ($199.8M)) -- a real risk gap under macro stress, not a savings (informational)",199793378.83

@@ -1,0 +1,9 @@
+indicator,value,note
+Problems recommended,5 of 5 problems,deployment / analysis verdicts
+Documented checks met,68 of 68,integrity + cross-notebook checks
+Annual illustrative benefit,$37.4M,"$37,421,672.00 - ASSUMPTION-based unit costs"
+P01 Credit Default Prediction,ROC-AUC 0.7795,RECOMMENDED FOR PRODUCTION
+P02 Loan Application Approval,ROC-AUC 0.9523,RECOMMENDED FOR PRODUCTION
+P03 Credit Score Estimation,score-AUC 0.8167,RECOMMENDED FOR PRODUCTION
+P04 Repayment Capacity Analysis,Cramér's V=0.020,STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION
+P05 Previous Application Outcomes,utilization rate 97.5%,STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION

@@ -1,0 +1,22 @@
+{
+ "status": "integrity checks the notebooks saved; data-quality baselines on raw data are pending a laptop run",
+ "checks_saved": 106,
+ "checks_pass": 106,
+ "problems_with_named_checks": [
+  "MP1-01",
+  "MP1-02",
+  "MP1-03",
+  "MP1-04",
+  "MP1-05",
+  "MP5-01",
+  "MP5-02",
+  "MP5-03",
+  "MP5-04",
+  "MP5-05"
+ ],
+ "monitoring_baselines": {
+  "status": "pending laptop run",
+  "generator": "scripts/generate_monitoring_baseline.py",
+  "why": "baselines are derived from the raw Kaggle data and are git-ignored (DATA_PRIVACY.md, MONITORING.md)"
+ }
+}

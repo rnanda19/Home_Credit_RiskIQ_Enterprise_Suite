@@ -48,13 +48,14 @@ where = ["src"]
 [tool.black]
 line-length = 120
 target-version = ["py311", "py312"]
-extend-exclude = "(scripts/build_ipynb_mp4_06\\.py|scripts/pipeline_mp4_nb06\\.py)"
+extend-exclude = "(scripts/build_ipynb_mp4_06\\.py|scripts/pipeline_mp4_nb06\\.py|src/runtime/)"
 
 [tool.isort]
 profile = "black"
 line_length = 120
 src_paths = ["src", "scripts", "tests"]
 skip = ["scripts/build_ipynb_mp4_06.py", "scripts/pipeline_mp4_nb06.py"]
+extend_skip_glob = ["src/runtime/*"]
 
 [tool.mypy]
 python_version = "3.12"
@@ -63,7 +64,8 @@ no_implicit_optional = true
 follow_imports = "silent"
 files = ["src/serving", "scripts/service_registry.py", "scripts/generate_platform.py", "scripts/results_feed.py",
          "scripts/build_site.py", "scripts/smoke_test.py", "scripts/fingerprint_bundles.py", "agents", "mlops",
-         "orchestration"]
+         "orchestration", "scripts/build_report_packs.py", "scripts/build_governance.py",
+         "scripts/check_report_consistency.py"]
 
 [tool.pytest.ini_options]
 addopts = "-q"

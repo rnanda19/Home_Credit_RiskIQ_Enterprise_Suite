@@ -9,51 +9,43 @@ notebook - saved results are never changed to match a report).
 
 | BP | Formats checked | MATCH | MISSING | CONFLICT |
 |---|---|---|---|---|
-| MP1-01 | 17 | 8 | 11 | 0 |
-| MP1-02 | 17 | 8 | 11 | 0 |
-| MP1-03 | 17 | 8 | 11 | 0 |
-| MP1-04 | 17 | 8 | 11 | 0 |
-| MP1-05 | 17 | 8 | 11 | 0 |
-| MP2-01 | 17 | 10 | 9 | 0 |
-| MP2-02 | 17 | 14 | 5 | 0 |
-| MP2-03 | 17 | 10 | 9 | 0 |
-| MP2-04 | 17 | 10 | 9 | 0 |
-| MP2-05 | 17 | 14 | 5 | 0 |
-| MP3-01 | 17 | 14 | 5 | 0 |
-| MP3-02 | 17 | 12 | 7 | 0 |
-| MP3-03 | 17 | 12 | 7 | 0 |
-| MP3-04 | 17 | 12 | 7 | 0 |
-| MP3-05 | 17 | 14 | 5 | 0 |
-| MP4-01 | 17 | 12 | 7 | 0 |
-| MP4-02 | 17 | 11 | 7 | 1 |
-| MP4-03 | 17 | 12 | 6 | 1 |
-| MP4-04 | 17 | 13 | 6 | 0 |
-| MP4-05 | 17 | 22 | 14 | 2 |
-| MP5-01 | 17 | 11 | 8 | 0 |
-| MP5-02 | 17 | 6 | 13 | 0 |
-| MP5-03 | 17 | 11 | 8 | 0 |
-| MP5-04 | 17 | 11 | 8 | 0 |
-| MP5-05 | 17 | 11 | 8 | 0 |
-| SUITE | 7 | 6 | 6 | 2 |
+| MP1-01 | 27 | 18 | 11 | 0 |
+| MP1-02 | 27 | 18 | 11 | 0 |
+| MP1-03 | 27 | 18 | 11 | 0 |
+| MP1-04 | 27 | 18 | 11 | 0 |
+| MP1-05 | 27 | 18 | 11 | 0 |
+| MP2-01 | 27 | 20 | 9 | 0 |
+| MP2-02 | 27 | 24 | 5 | 0 |
+| MP2-03 | 27 | 20 | 9 | 0 |
+| MP2-04 | 27 | 20 | 9 | 0 |
+| MP2-05 | 27 | 24 | 5 | 0 |
+| MP3-01 | 27 | 24 | 5 | 0 |
+| MP3-02 | 27 | 22 | 7 | 0 |
+| MP3-03 | 27 | 22 | 7 | 0 |
+| MP3-04 | 27 | 22 | 7 | 0 |
+| MP3-05 | 27 | 24 | 5 | 0 |
+| MP4-01 | 27 | 21 | 8 | 0 |
+| MP4-02 | 27 | 21 | 8 | 0 |
+| MP4-03 | 27 | 22 | 7 | 0 |
+| MP4-04 | 27 | 22 | 7 | 0 |
+| MP4-05 | 27 | 42 | 16 | 0 |
+| MP5-01 | 27 | 21 | 8 | 0 |
+| MP5-02 | 27 | 16 | 13 | 0 |
+| MP5-03 | 27 | 21 | 8 | 0 |
+| MP5-04 | 27 | 21 | 8 | 0 |
+| MP5-05 | 27 | 21 | 8 | 0 |
+| SUITE | 12 | 17 | 7 | 0 |
 
 ## Reports to regenerate on the laptop
 
 These generated dashboards predate the saved results and need their notebook re-run where the
 Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 
-- `docs/dashboards/mp4_executive_dashboard.html` - re-run `04_mega_project_4_delinquency_prevention/notebooks/06_mp4_executive_report.ipynb`
-- `docs/dashboards/00_suite_executive_dashboard.html` - re-run `00_executive_rollup_report/00_suite_executive_rollup.ipynb`
+None.
 
 ## Conflicts
 
-| BP | KPI | saved value | report | states |
-|---|---|---|---|---|
-| MP4-02 | silhouette (k=4) | 0.5181 | `docs/dashboards/mp4_executive_dashboard.html` | 0.5190 |
-| MP4-03 | holdout ROC-AUC | 0.657 | `docs/dashboards/mp4_executive_dashboard.html` | 0.6571 |
-| MP4-05 | composite top-decile lift | 2.0694 | `docs/dashboards/mp4_executive_dashboard.html` | 2.06 |
-| MP4-05 | naive top-decile lift | 1.0516 | `docs/dashboards/mp4_executive_dashboard.html` | 1.04 |
-| SUITE | problems recommended (of 25) | 24.0 | `docs/dashboards/00_suite_executive_dashboard.html` | 22 |
-| SUITE | annual illustrative benefit ($) | 951500233.58 | `docs/dashboards/00_suite_executive_dashboard.html` | 952,138,853, 952,138,853.40 |
+None.
 
 ## Detail (BP x format x KPI)
 
@@ -71,6 +63,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP1-01 | MP1 roll-up DOCX (sample_reports) | `01_mega_project_1_underwriting_approval/sample_reports/mp1_executive_report.docx` | holdout ROC-AUC | MISSING |
 | MP1-01 | MP1 roll-up HTML dashboard | `docs/dashboards/mp1_executive_dashboard.html` | holdout ROC-AUC | MISSING |
 | MP1-01 | MP1 README | `01_mega_project_1_underwriting_approval/README.md` | holdout ROC-AUC | MISSING |
+| MP1-01 | MP1 pack Word | `docs/reports/MP1/word/MP1_Executive_Report.docx` | holdout ROC-AUC | MATCH |
+| MP1-01 | MP1 pack Excel | `docs/reports/MP1/excel/MP1_Executive_Report.xlsx` | holdout ROC-AUC | MATCH |
+| MP1-01 | MP1 pack PowerPoint | `docs/reports/MP1/powerpoint/MP1_Executive_Report.pptx` | holdout ROC-AUC | MATCH |
+| MP1-01 | MP1 pack PDF | `docs/reports/MP1/pdf/MP1_Executive_Report.pdf` | holdout ROC-AUC | MATCH |
+| MP1-01 | MP1 pack HTML | `docs/reports/MP1/html/MP1_Executive_Report.html` | holdout ROC-AUC | MATCH |
 | MP1-01 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | holdout ROC-AUC | MISSING |
 | MP1-01 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | holdout ROC-AUC | MISSING |
 | MP1-01 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | holdout ROC-AUC | MISSING |
@@ -78,6 +75,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP1-01 | Suite README | `00_executive_rollup_report/README.md` | holdout ROC-AUC | MISSING |
 | MP1-01 | Root README | `README.md` | holdout ROC-AUC | MATCH |
 | MP1-01 | GitHub Pages site | `docs/index.html` | holdout ROC-AUC | MATCH |
+| MP1-01 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | holdout ROC-AUC | MATCH |
+| MP1-01 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | holdout ROC-AUC | MATCH |
+| MP1-01 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | holdout ROC-AUC | MATCH |
+| MP1-01 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | holdout ROC-AUC | MATCH |
+| MP1-01 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | holdout ROC-AUC | MATCH |
 | MP1-02 | Excel workbook | `01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx` | holdout ROC-AUC | MATCH |
 | MP1-02 | Word report | `01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_report.docx` | holdout ROC-AUC | MATCH |
 | MP1-02 | Excel (sample_reports) | `01_mega_project_1_underwriting_approval/sample_reports/notebook_02_workbook.xlsx` | holdout ROC-AUC | MATCH |
@@ -90,6 +92,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP1-02 | MP1 roll-up DOCX (sample_reports) | `01_mega_project_1_underwriting_approval/sample_reports/mp1_executive_report.docx` | holdout ROC-AUC | MISSING |
 | MP1-02 | MP1 roll-up HTML dashboard | `docs/dashboards/mp1_executive_dashboard.html` | holdout ROC-AUC | MISSING |
 | MP1-02 | MP1 README | `01_mega_project_1_underwriting_approval/README.md` | holdout ROC-AUC | MISSING |
+| MP1-02 | MP1 pack Word | `docs/reports/MP1/word/MP1_Executive_Report.docx` | holdout ROC-AUC | MATCH |
+| MP1-02 | MP1 pack Excel | `docs/reports/MP1/excel/MP1_Executive_Report.xlsx` | holdout ROC-AUC | MATCH |
+| MP1-02 | MP1 pack PowerPoint | `docs/reports/MP1/powerpoint/MP1_Executive_Report.pptx` | holdout ROC-AUC | MATCH |
+| MP1-02 | MP1 pack PDF | `docs/reports/MP1/pdf/MP1_Executive_Report.pdf` | holdout ROC-AUC | MATCH |
+| MP1-02 | MP1 pack HTML | `docs/reports/MP1/html/MP1_Executive_Report.html` | holdout ROC-AUC | MATCH |
 | MP1-02 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | holdout ROC-AUC | MISSING |
 | MP1-02 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | holdout ROC-AUC | MISSING |
 | MP1-02 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | holdout ROC-AUC | MISSING |
@@ -97,6 +104,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP1-02 | Suite README | `00_executive_rollup_report/README.md` | holdout ROC-AUC | MISSING |
 | MP1-02 | Root README | `README.md` | holdout ROC-AUC | MATCH |
 | MP1-02 | GitHub Pages site | `docs/index.html` | holdout ROC-AUC | MATCH |
+| MP1-02 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | holdout ROC-AUC | MATCH |
+| MP1-02 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | holdout ROC-AUC | MATCH |
+| MP1-02 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | holdout ROC-AUC | MATCH |
+| MP1-02 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | holdout ROC-AUC | MATCH |
+| MP1-02 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | holdout ROC-AUC | MATCH |
 | MP1-03 | Excel workbook | `01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx` | score AUC | MATCH |
 | MP1-03 | Word report | `01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_report.docx` | score AUC | MATCH |
 | MP1-03 | Excel (sample_reports) | `01_mega_project_1_underwriting_approval/sample_reports/notebook_03_workbook.xlsx` | score AUC | MATCH |
@@ -109,6 +121,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP1-03 | MP1 roll-up DOCX (sample_reports) | `01_mega_project_1_underwriting_approval/sample_reports/mp1_executive_report.docx` | score AUC | MISSING |
 | MP1-03 | MP1 roll-up HTML dashboard | `docs/dashboards/mp1_executive_dashboard.html` | score AUC | MISSING |
 | MP1-03 | MP1 README | `01_mega_project_1_underwriting_approval/README.md` | score AUC | MISSING |
+| MP1-03 | MP1 pack Word | `docs/reports/MP1/word/MP1_Executive_Report.docx` | score AUC | MATCH |
+| MP1-03 | MP1 pack Excel | `docs/reports/MP1/excel/MP1_Executive_Report.xlsx` | score AUC | MATCH |
+| MP1-03 | MP1 pack PowerPoint | `docs/reports/MP1/powerpoint/MP1_Executive_Report.pptx` | score AUC | MATCH |
+| MP1-03 | MP1 pack PDF | `docs/reports/MP1/pdf/MP1_Executive_Report.pdf` | score AUC | MATCH |
+| MP1-03 | MP1 pack HTML | `docs/reports/MP1/html/MP1_Executive_Report.html` | score AUC | MATCH |
 | MP1-03 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | score AUC | MISSING |
 | MP1-03 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | score AUC | MISSING |
 | MP1-03 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | score AUC | MISSING |
@@ -116,6 +133,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP1-03 | Suite README | `00_executive_rollup_report/README.md` | score AUC | MISSING |
 | MP1-03 | Root README | `README.md` | score AUC | MATCH |
 | MP1-03 | GitHub Pages site | `docs/index.html` | score AUC | MATCH |
+| MP1-03 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | score AUC | MATCH |
+| MP1-03 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | score AUC | MATCH |
+| MP1-03 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | score AUC | MATCH |
+| MP1-03 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | score AUC | MATCH |
+| MP1-03 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | score AUC | MATCH |
 | MP1-04 | Excel workbook | `01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx` | Cramer's V (tier vs default) | MATCH |
 | MP1-04 | Word report | `01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_report.docx` | Cramer's V (tier vs default) | MATCH |
 | MP1-04 | Excel (sample_reports) | `01_mega_project_1_underwriting_approval/sample_reports/notebook_04_workbook.xlsx` | Cramer's V (tier vs default) | MATCH |
@@ -128,6 +150,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP1-04 | MP1 roll-up DOCX (sample_reports) | `01_mega_project_1_underwriting_approval/sample_reports/mp1_executive_report.docx` | Cramer's V (tier vs default) | MISSING |
 | MP1-04 | MP1 roll-up HTML dashboard | `docs/dashboards/mp1_executive_dashboard.html` | Cramer's V (tier vs default) | MISSING |
 | MP1-04 | MP1 README | `01_mega_project_1_underwriting_approval/README.md` | Cramer's V (tier vs default) | MISSING |
+| MP1-04 | MP1 pack Word | `docs/reports/MP1/word/MP1_Executive_Report.docx` | Cramer's V (tier vs default) | MATCH |
+| MP1-04 | MP1 pack Excel | `docs/reports/MP1/excel/MP1_Executive_Report.xlsx` | Cramer's V (tier vs default) | MATCH |
+| MP1-04 | MP1 pack PowerPoint | `docs/reports/MP1/powerpoint/MP1_Executive_Report.pptx` | Cramer's V (tier vs default) | MATCH |
+| MP1-04 | MP1 pack PDF | `docs/reports/MP1/pdf/MP1_Executive_Report.pdf` | Cramer's V (tier vs default) | MATCH |
+| MP1-04 | MP1 pack HTML | `docs/reports/MP1/html/MP1_Executive_Report.html` | Cramer's V (tier vs default) | MATCH |
 | MP1-04 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | Cramer's V (tier vs default) | MISSING |
 | MP1-04 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | Cramer's V (tier vs default) | MISSING |
 | MP1-04 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | Cramer's V (tier vs default) | MISSING |
@@ -135,6 +162,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP1-04 | Suite README | `00_executive_rollup_report/README.md` | Cramer's V (tier vs default) | MISSING |
 | MP1-04 | Root README | `README.md` | Cramer's V (tier vs default) | MATCH |
 | MP1-04 | GitHub Pages site | `docs/index.html` | Cramer's V (tier vs default) | MATCH |
+| MP1-04 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | Cramer's V (tier vs default) | MATCH |
+| MP1-04 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | Cramer's V (tier vs default) | MATCH |
+| MP1-04 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | Cramer's V (tier vs default) | MATCH |
+| MP1-04 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | Cramer's V (tier vs default) | MATCH |
+| MP1-04 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | Cramer's V (tier vs default) | MATCH |
 | MP1-05 | Excel workbook | `01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx` | offer utilization rate | MATCH |
 | MP1-05 | Word report | `01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_report.docx` | offer utilization rate | MATCH |
 | MP1-05 | Excel (sample_reports) | `01_mega_project_1_underwriting_approval/sample_reports/notebook_05_workbook.xlsx` | offer utilization rate | MATCH |
@@ -147,6 +179,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP1-05 | MP1 roll-up DOCX (sample_reports) | `01_mega_project_1_underwriting_approval/sample_reports/mp1_executive_report.docx` | offer utilization rate | MISSING |
 | MP1-05 | MP1 roll-up HTML dashboard | `docs/dashboards/mp1_executive_dashboard.html` | offer utilization rate | MISSING |
 | MP1-05 | MP1 README | `01_mega_project_1_underwriting_approval/README.md` | offer utilization rate | MISSING |
+| MP1-05 | MP1 pack Word | `docs/reports/MP1/word/MP1_Executive_Report.docx` | offer utilization rate | MATCH |
+| MP1-05 | MP1 pack Excel | `docs/reports/MP1/excel/MP1_Executive_Report.xlsx` | offer utilization rate | MATCH |
+| MP1-05 | MP1 pack PowerPoint | `docs/reports/MP1/powerpoint/MP1_Executive_Report.pptx` | offer utilization rate | MATCH |
+| MP1-05 | MP1 pack PDF | `docs/reports/MP1/pdf/MP1_Executive_Report.pdf` | offer utilization rate | MATCH |
+| MP1-05 | MP1 pack HTML | `docs/reports/MP1/html/MP1_Executive_Report.html` | offer utilization rate | MATCH |
 | MP1-05 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | offer utilization rate | MISSING |
 | MP1-05 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | offer utilization rate | MISSING |
 | MP1-05 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | offer utilization rate | MISSING |
@@ -154,6 +191,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP1-05 | Suite README | `00_executive_rollup_report/README.md` | offer utilization rate | MISSING |
 | MP1-05 | Root README | `README.md` | offer utilization rate | MATCH |
 | MP1-05 | GitHub Pages site | `docs/index.html` | offer utilization rate | MATCH |
+| MP1-05 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | offer utilization rate | MATCH |
+| MP1-05 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | offer utilization rate | MATCH |
+| MP1-05 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | offer utilization rate | MATCH |
+| MP1-05 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | offer utilization rate | MATCH |
+| MP1-05 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | offer utilization rate | MATCH |
 | MP2-01 | Excel workbook | `02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_01_workbook.xlsx` | Pillar-1 capital ($B) | MATCH |
 | MP2-01 | Word report | `02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_01_report.docx` | Pillar-1 capital ($B) | MATCH |
 | MP2-01 | Excel (sample_reports) | `02_mega_project_2_regulatory_capital/sample_reports/notebook_01_workbook.xlsx` | Pillar-1 capital ($B) | MISSING |
@@ -166,6 +208,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP2-01 | MP2 roll-up DOCX (sample_reports) | `02_mega_project_2_regulatory_capital/sample_reports/mp2_executive_report.docx` | Pillar-1 capital ($B) | MISSING |
 | MP2-01 | MP2 roll-up HTML dashboard | `docs/dashboards/mp2_executive_dashboard.html` | Pillar-1 capital ($B) | MATCH |
 | MP2-01 | MP2 README | `02_mega_project_2_regulatory_capital/README.md` | Pillar-1 capital ($B) | MISSING |
+| MP2-01 | MP2 pack Word | `docs/reports/MP2/word/MP2_Executive_Report.docx` | Pillar-1 capital ($B) | MATCH |
+| MP2-01 | MP2 pack Excel | `docs/reports/MP2/excel/MP2_Executive_Report.xlsx` | Pillar-1 capital ($B) | MATCH |
+| MP2-01 | MP2 pack PowerPoint | `docs/reports/MP2/powerpoint/MP2_Executive_Report.pptx` | Pillar-1 capital ($B) | MATCH |
+| MP2-01 | MP2 pack PDF | `docs/reports/MP2/pdf/MP2_Executive_Report.pdf` | Pillar-1 capital ($B) | MATCH |
+| MP2-01 | MP2 pack HTML | `docs/reports/MP2/html/MP2_Executive_Report.html` | Pillar-1 capital ($B) | MATCH |
 | MP2-01 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | Pillar-1 capital ($B) | MATCH |
 | MP2-01 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | Pillar-1 capital ($B) | MATCH |
 | MP2-01 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | Pillar-1 capital ($B) | MISSING |
@@ -173,6 +220,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP2-01 | Suite README | `00_executive_rollup_report/README.md` | Pillar-1 capital ($B) | MISSING |
 | MP2-01 | Root README | `README.md` | Pillar-1 capital ($B) | MATCH |
 | MP2-01 | GitHub Pages site | `docs/index.html` | Pillar-1 capital ($B) | MATCH |
+| MP2-01 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | Pillar-1 capital ($B) | MATCH |
+| MP2-01 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | Pillar-1 capital ($B) | MATCH |
+| MP2-01 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | Pillar-1 capital ($B) | MATCH |
+| MP2-01 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | Pillar-1 capital ($B) | MATCH |
+| MP2-01 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | Pillar-1 capital ($B) | MATCH |
 | MP2-02 | Excel workbook | `02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_02_workbook.xlsx` | RWA density | MATCH |
 | MP2-02 | Word report | `02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_02_report.docx` | RWA density | MATCH |
 | MP2-02 | Excel (sample_reports) | `02_mega_project_2_regulatory_capital/sample_reports/notebook_02_workbook.xlsx` | RWA density | MATCH |
@@ -185,6 +237,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP2-02 | MP2 roll-up DOCX (sample_reports) | `02_mega_project_2_regulatory_capital/sample_reports/mp2_executive_report.docx` | RWA density | MATCH |
 | MP2-02 | MP2 roll-up HTML dashboard | `docs/dashboards/mp2_executive_dashboard.html` | RWA density | MATCH |
 | MP2-02 | MP2 README | `02_mega_project_2_regulatory_capital/README.md` | RWA density | MISSING |
+| MP2-02 | MP2 pack Word | `docs/reports/MP2/word/MP2_Executive_Report.docx` | RWA density | MATCH |
+| MP2-02 | MP2 pack Excel | `docs/reports/MP2/excel/MP2_Executive_Report.xlsx` | RWA density | MATCH |
+| MP2-02 | MP2 pack PowerPoint | `docs/reports/MP2/powerpoint/MP2_Executive_Report.pptx` | RWA density | MATCH |
+| MP2-02 | MP2 pack PDF | `docs/reports/MP2/pdf/MP2_Executive_Report.pdf` | RWA density | MATCH |
+| MP2-02 | MP2 pack HTML | `docs/reports/MP2/html/MP2_Executive_Report.html` | RWA density | MATCH |
 | MP2-02 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | RWA density | MATCH |
 | MP2-02 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | RWA density | MATCH |
 | MP2-02 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | RWA density | MISSING |
@@ -192,6 +249,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP2-02 | Suite README | `00_executive_rollup_report/README.md` | RWA density | MISSING |
 | MP2-02 | Root README | `README.md` | RWA density | MATCH |
 | MP2-02 | GitHub Pages site | `docs/index.html` | RWA density | MATCH |
+| MP2-02 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | RWA density | MATCH |
+| MP2-02 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | RWA density | MATCH |
+| MP2-02 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | RWA density | MATCH |
+| MP2-02 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | RWA density | MATCH |
+| MP2-02 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | RWA density | MATCH |
 | MP2-03 | Excel workbook | `02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_03_workbook.xlsx` | 99.9% economic capital ($B) | MATCH |
 | MP2-03 | Word report | `02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_03_report.docx` | 99.9% economic capital ($B) | MATCH |
 | MP2-03 | Excel (sample_reports) | `02_mega_project_2_regulatory_capital/sample_reports/notebook_03_workbook.xlsx` | 99.9% economic capital ($B) | MISSING |
@@ -204,6 +266,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP2-03 | MP2 roll-up DOCX (sample_reports) | `02_mega_project_2_regulatory_capital/sample_reports/mp2_executive_report.docx` | 99.9% economic capital ($B) | MISSING |
 | MP2-03 | MP2 roll-up HTML dashboard | `docs/dashboards/mp2_executive_dashboard.html` | 99.9% economic capital ($B) | MATCH |
 | MP2-03 | MP2 README | `02_mega_project_2_regulatory_capital/README.md` | 99.9% economic capital ($B) | MISSING |
+| MP2-03 | MP2 pack Word | `docs/reports/MP2/word/MP2_Executive_Report.docx` | 99.9% economic capital ($B) | MATCH |
+| MP2-03 | MP2 pack Excel | `docs/reports/MP2/excel/MP2_Executive_Report.xlsx` | 99.9% economic capital ($B) | MATCH |
+| MP2-03 | MP2 pack PowerPoint | `docs/reports/MP2/powerpoint/MP2_Executive_Report.pptx` | 99.9% economic capital ($B) | MATCH |
+| MP2-03 | MP2 pack PDF | `docs/reports/MP2/pdf/MP2_Executive_Report.pdf` | 99.9% economic capital ($B) | MATCH |
+| MP2-03 | MP2 pack HTML | `docs/reports/MP2/html/MP2_Executive_Report.html` | 99.9% economic capital ($B) | MATCH |
 | MP2-03 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | 99.9% economic capital ($B) | MATCH |
 | MP2-03 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | 99.9% economic capital ($B) | MATCH |
 | MP2-03 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | 99.9% economic capital ($B) | MISSING |
@@ -211,6 +278,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP2-03 | Suite README | `00_executive_rollup_report/README.md` | 99.9% economic capital ($B) | MISSING |
 | MP2-03 | Root README | `README.md` | 99.9% economic capital ($B) | MATCH |
 | MP2-03 | GitHub Pages site | `docs/index.html` | 99.9% economic capital ($B) | MATCH |
+| MP2-03 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | 99.9% economic capital ($B) | MATCH |
+| MP2-03 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | 99.9% economic capital ($B) | MATCH |
+| MP2-03 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | 99.9% economic capital ($B) | MATCH |
+| MP2-03 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | 99.9% economic capital ($B) | MATCH |
+| MP2-03 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | 99.9% economic capital ($B) | MATCH |
 | MP2-04 | Excel workbook | `02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_04_workbook.xlsx` | severely adverse capital ($B) | MATCH |
 | MP2-04 | Word report | `02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_04_report.docx` | severely adverse capital ($B) | MATCH |
 | MP2-04 | Excel (sample_reports) | `02_mega_project_2_regulatory_capital/sample_reports/notebook_04_workbook.xlsx` | severely adverse capital ($B) | MISSING |
@@ -223,6 +295,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP2-04 | MP2 roll-up DOCX (sample_reports) | `02_mega_project_2_regulatory_capital/sample_reports/mp2_executive_report.docx` | severely adverse capital ($B) | MISSING |
 | MP2-04 | MP2 roll-up HTML dashboard | `docs/dashboards/mp2_executive_dashboard.html` | severely adverse capital ($B) | MATCH |
 | MP2-04 | MP2 README | `02_mega_project_2_regulatory_capital/README.md` | severely adverse capital ($B) | MISSING |
+| MP2-04 | MP2 pack Word | `docs/reports/MP2/word/MP2_Executive_Report.docx` | severely adverse capital ($B) | MATCH |
+| MP2-04 | MP2 pack Excel | `docs/reports/MP2/excel/MP2_Executive_Report.xlsx` | severely adverse capital ($B) | MATCH |
+| MP2-04 | MP2 pack PowerPoint | `docs/reports/MP2/powerpoint/MP2_Executive_Report.pptx` | severely adverse capital ($B) | MATCH |
+| MP2-04 | MP2 pack PDF | `docs/reports/MP2/pdf/MP2_Executive_Report.pdf` | severely adverse capital ($B) | MATCH |
+| MP2-04 | MP2 pack HTML | `docs/reports/MP2/html/MP2_Executive_Report.html` | severely adverse capital ($B) | MATCH |
 | MP2-04 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | severely adverse capital ($B) | MATCH |
 | MP2-04 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | severely adverse capital ($B) | MATCH |
 | MP2-04 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | severely adverse capital ($B) | MISSING |
@@ -230,6 +307,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP2-04 | Suite README | `00_executive_rollup_report/README.md` | severely adverse capital ($B) | MISSING |
 | MP2-04 | Root README | `README.md` | severely adverse capital ($B) | MATCH |
 | MP2-04 | GitHub Pages site | `docs/index.html` | severely adverse capital ($B) | MATCH |
+| MP2-04 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | severely adverse capital ($B) | MATCH |
+| MP2-04 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | severely adverse capital ($B) | MATCH |
+| MP2-04 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | severely adverse capital ($B) | MATCH |
+| MP2-04 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | severely adverse capital ($B) | MATCH |
+| MP2-04 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | severely adverse capital ($B) | MATCH |
 | MP2-05 | Excel workbook | `02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_05_workbook.xlsx` | HHI (most concentrated dimension) | MATCH |
 | MP2-05 | Word report | `02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_05_report.docx` | HHI (most concentrated dimension) | MATCH |
 | MP2-05 | Excel (sample_reports) | `02_mega_project_2_regulatory_capital/sample_reports/notebook_05_workbook.xlsx` | HHI (most concentrated dimension) | MATCH |
@@ -242,6 +324,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP2-05 | MP2 roll-up DOCX (sample_reports) | `02_mega_project_2_regulatory_capital/sample_reports/mp2_executive_report.docx` | HHI (most concentrated dimension) | MATCH |
 | MP2-05 | MP2 roll-up HTML dashboard | `docs/dashboards/mp2_executive_dashboard.html` | HHI (most concentrated dimension) | MATCH |
 | MP2-05 | MP2 README | `02_mega_project_2_regulatory_capital/README.md` | HHI (most concentrated dimension) | MISSING |
+| MP2-05 | MP2 pack Word | `docs/reports/MP2/word/MP2_Executive_Report.docx` | HHI (most concentrated dimension) | MATCH |
+| MP2-05 | MP2 pack Excel | `docs/reports/MP2/excel/MP2_Executive_Report.xlsx` | HHI (most concentrated dimension) | MATCH |
+| MP2-05 | MP2 pack PowerPoint | `docs/reports/MP2/powerpoint/MP2_Executive_Report.pptx` | HHI (most concentrated dimension) | MATCH |
+| MP2-05 | MP2 pack PDF | `docs/reports/MP2/pdf/MP2_Executive_Report.pdf` | HHI (most concentrated dimension) | MATCH |
+| MP2-05 | MP2 pack HTML | `docs/reports/MP2/html/MP2_Executive_Report.html` | HHI (most concentrated dimension) | MATCH |
 | MP2-05 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | HHI (most concentrated dimension) | MATCH |
 | MP2-05 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | HHI (most concentrated dimension) | MATCH |
 | MP2-05 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | HHI (most concentrated dimension) | MISSING |
@@ -249,6 +336,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP2-05 | Suite README | `00_executive_rollup_report/README.md` | HHI (most concentrated dimension) | MISSING |
 | MP2-05 | Root README | `README.md` | HHI (most concentrated dimension) | MATCH |
 | MP2-05 | GitHub Pages site | `docs/index.html` | HHI (most concentrated dimension) | MATCH |
+| MP2-05 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | HHI (most concentrated dimension) | MATCH |
+| MP2-05 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | HHI (most concentrated dimension) | MATCH |
+| MP2-05 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | HHI (most concentrated dimension) | MATCH |
+| MP2-05 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | HHI (most concentrated dimension) | MATCH |
+| MP2-05 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | HHI (most concentrated dimension) | MATCH |
 | MP3-01 | Excel workbook | `03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_01_workbook.xlsx` | risk-tier default rate (highest tier) | MATCH |
 | MP3-01 | Word report | `03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_01_report.docx` | risk-tier default rate (highest tier) | MATCH |
 | MP3-01 | Excel (sample_reports) | `03_mega_project_3_risk_segmentation/sample_reports/notebook_01_workbook.xlsx` | risk-tier default rate (highest tier) | MATCH |
@@ -261,6 +353,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP3-01 | MP3 roll-up DOCX (sample_reports) | `03_mega_project_3_risk_segmentation/sample_reports/mp3_executive_report.docx` | risk-tier default rate (highest tier) | MATCH |
 | MP3-01 | MP3 roll-up HTML dashboard | `docs/dashboards/mp3_executive_dashboard.html` | risk-tier default rate (highest tier) | MATCH |
 | MP3-01 | MP3 README | `03_mega_project_3_risk_segmentation/README.md` | risk-tier default rate (highest tier) | MISSING |
+| MP3-01 | MP3 pack Word | `docs/reports/MP3/word/MP3_Executive_Report.docx` | risk-tier default rate (highest tier) | MATCH |
+| MP3-01 | MP3 pack Excel | `docs/reports/MP3/excel/MP3_Executive_Report.xlsx` | risk-tier default rate (highest tier) | MATCH |
+| MP3-01 | MP3 pack PowerPoint | `docs/reports/MP3/powerpoint/MP3_Executive_Report.pptx` | risk-tier default rate (highest tier) | MATCH |
+| MP3-01 | MP3 pack PDF | `docs/reports/MP3/pdf/MP3_Executive_Report.pdf` | risk-tier default rate (highest tier) | MATCH |
+| MP3-01 | MP3 pack HTML | `docs/reports/MP3/html/MP3_Executive_Report.html` | risk-tier default rate (highest tier) | MATCH |
 | MP3-01 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | risk-tier default rate (highest tier) | MATCH |
 | MP3-01 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | risk-tier default rate (highest tier) | MATCH |
 | MP3-01 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | risk-tier default rate (highest tier) | MISSING |
@@ -268,6 +365,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP3-01 | Suite README | `00_executive_rollup_report/README.md` | risk-tier default rate (highest tier) | MISSING |
 | MP3-01 | Root README | `README.md` | risk-tier default rate (highest tier) | MATCH |
 | MP3-01 | GitHub Pages site | `docs/index.html` | risk-tier default rate (highest tier) | MATCH |
+| MP3-01 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | risk-tier default rate (highest tier) | MATCH |
+| MP3-01 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | risk-tier default rate (highest tier) | MATCH |
+| MP3-01 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | risk-tier default rate (highest tier) | MATCH |
+| MP3-01 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | risk-tier default rate (highest tier) | MATCH |
+| MP3-01 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | risk-tier default rate (highest tier) | MATCH |
 | MP3-02 | Excel workbook | `03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_02_workbook.xlsx` | bureau default rate (highest segment) | MATCH |
 | MP3-02 | Word report | `03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_02_report.docx` | bureau default rate (highest segment) | MATCH |
 | MP3-02 | Excel (sample_reports) | `03_mega_project_3_risk_segmentation/sample_reports/notebook_02_workbook.xlsx` | bureau default rate (highest segment) | MATCH |
@@ -280,6 +382,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP3-02 | MP3 roll-up DOCX (sample_reports) | `03_mega_project_3_risk_segmentation/sample_reports/mp3_executive_report.docx` | bureau default rate (highest segment) | MATCH |
 | MP3-02 | MP3 roll-up HTML dashboard | `docs/dashboards/mp3_executive_dashboard.html` | bureau default rate (highest segment) | MATCH |
 | MP3-02 | MP3 README | `03_mega_project_3_risk_segmentation/README.md` | bureau default rate (highest segment) | MISSING |
+| MP3-02 | MP3 pack Word | `docs/reports/MP3/word/MP3_Executive_Report.docx` | bureau default rate (highest segment) | MATCH |
+| MP3-02 | MP3 pack Excel | `docs/reports/MP3/excel/MP3_Executive_Report.xlsx` | bureau default rate (highest segment) | MATCH |
+| MP3-02 | MP3 pack PowerPoint | `docs/reports/MP3/powerpoint/MP3_Executive_Report.pptx` | bureau default rate (highest segment) | MATCH |
+| MP3-02 | MP3 pack PDF | `docs/reports/MP3/pdf/MP3_Executive_Report.pdf` | bureau default rate (highest segment) | MATCH |
+| MP3-02 | MP3 pack HTML | `docs/reports/MP3/html/MP3_Executive_Report.html` | bureau default rate (highest segment) | MATCH |
 | MP3-02 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | bureau default rate (highest segment) | MATCH |
 | MP3-02 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | bureau default rate (highest segment) | MATCH |
 | MP3-02 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | bureau default rate (highest segment) | MISSING |
@@ -287,6 +394,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP3-02 | Suite README | `00_executive_rollup_report/README.md` | bureau default rate (highest segment) | MISSING |
 | MP3-02 | Root README | `README.md` | bureau default rate (highest segment) | MISSING |
 | MP3-02 | GitHub Pages site | `docs/index.html` | bureau default rate (highest segment) | MISSING |
+| MP3-02 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | bureau default rate (highest segment) | MATCH |
+| MP3-02 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | bureau default rate (highest segment) | MATCH |
+| MP3-02 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | bureau default rate (highest segment) | MATCH |
+| MP3-02 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | bureau default rate (highest segment) | MATCH |
+| MP3-02 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | bureau default rate (highest segment) | MATCH |
 | MP3-03 | Excel workbook | `03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_03_workbook.xlsx` | repayment default rate (highest segment) | MATCH |
 | MP3-03 | Word report | `03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_03_report.docx` | repayment default rate (highest segment) | MATCH |
 | MP3-03 | Excel (sample_reports) | `03_mega_project_3_risk_segmentation/sample_reports/notebook_03_workbook.xlsx` | repayment default rate (highest segment) | MATCH |
@@ -299,6 +411,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP3-03 | MP3 roll-up DOCX (sample_reports) | `03_mega_project_3_risk_segmentation/sample_reports/mp3_executive_report.docx` | repayment default rate (highest segment) | MATCH |
 | MP3-03 | MP3 roll-up HTML dashboard | `docs/dashboards/mp3_executive_dashboard.html` | repayment default rate (highest segment) | MATCH |
 | MP3-03 | MP3 README | `03_mega_project_3_risk_segmentation/README.md` | repayment default rate (highest segment) | MISSING |
+| MP3-03 | MP3 pack Word | `docs/reports/MP3/word/MP3_Executive_Report.docx` | repayment default rate (highest segment) | MATCH |
+| MP3-03 | MP3 pack Excel | `docs/reports/MP3/excel/MP3_Executive_Report.xlsx` | repayment default rate (highest segment) | MATCH |
+| MP3-03 | MP3 pack PowerPoint | `docs/reports/MP3/powerpoint/MP3_Executive_Report.pptx` | repayment default rate (highest segment) | MATCH |
+| MP3-03 | MP3 pack PDF | `docs/reports/MP3/pdf/MP3_Executive_Report.pdf` | repayment default rate (highest segment) | MATCH |
+| MP3-03 | MP3 pack HTML | `docs/reports/MP3/html/MP3_Executive_Report.html` | repayment default rate (highest segment) | MATCH |
 | MP3-03 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | repayment default rate (highest segment) | MATCH |
 | MP3-03 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | repayment default rate (highest segment) | MATCH |
 | MP3-03 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | repayment default rate (highest segment) | MISSING |
@@ -306,6 +423,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP3-03 | Suite README | `00_executive_rollup_report/README.md` | repayment default rate (highest segment) | MISSING |
 | MP3-03 | Root README | `README.md` | repayment default rate (highest segment) | MISSING |
 | MP3-03 | GitHub Pages site | `docs/index.html` | repayment default rate (highest segment) | MISSING |
+| MP3-03 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | repayment default rate (highest segment) | MATCH |
+| MP3-03 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | repayment default rate (highest segment) | MATCH |
+| MP3-03 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | repayment default rate (highest segment) | MATCH |
+| MP3-03 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | repayment default rate (highest segment) | MATCH |
+| MP3-03 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | repayment default rate (highest segment) | MATCH |
 | MP3-04 | Excel workbook | `03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_04_workbook.xlsx` | utilization default rate (highest segment) | MATCH |
 | MP3-04 | Word report | `03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_04_report.docx` | utilization default rate (highest segment) | MATCH |
 | MP3-04 | Excel (sample_reports) | `03_mega_project_3_risk_segmentation/sample_reports/notebook_04_workbook.xlsx` | utilization default rate (highest segment) | MATCH |
@@ -318,6 +440,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP3-04 | MP3 roll-up DOCX (sample_reports) | `03_mega_project_3_risk_segmentation/sample_reports/mp3_executive_report.docx` | utilization default rate (highest segment) | MATCH |
 | MP3-04 | MP3 roll-up HTML dashboard | `docs/dashboards/mp3_executive_dashboard.html` | utilization default rate (highest segment) | MATCH |
 | MP3-04 | MP3 README | `03_mega_project_3_risk_segmentation/README.md` | utilization default rate (highest segment) | MISSING |
+| MP3-04 | MP3 pack Word | `docs/reports/MP3/word/MP3_Executive_Report.docx` | utilization default rate (highest segment) | MATCH |
+| MP3-04 | MP3 pack Excel | `docs/reports/MP3/excel/MP3_Executive_Report.xlsx` | utilization default rate (highest segment) | MATCH |
+| MP3-04 | MP3 pack PowerPoint | `docs/reports/MP3/powerpoint/MP3_Executive_Report.pptx` | utilization default rate (highest segment) | MATCH |
+| MP3-04 | MP3 pack PDF | `docs/reports/MP3/pdf/MP3_Executive_Report.pdf` | utilization default rate (highest segment) | MATCH |
+| MP3-04 | MP3 pack HTML | `docs/reports/MP3/html/MP3_Executive_Report.html` | utilization default rate (highest segment) | MATCH |
 | MP3-04 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | utilization default rate (highest segment) | MATCH |
 | MP3-04 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | utilization default rate (highest segment) | MATCH |
 | MP3-04 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | utilization default rate (highest segment) | MISSING |
@@ -325,6 +452,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP3-04 | Suite README | `00_executive_rollup_report/README.md` | utilization default rate (highest segment) | MISSING |
 | MP3-04 | Root README | `README.md` | utilization default rate (highest segment) | MISSING |
 | MP3-04 | GitHub Pages site | `docs/index.html` | utilization default rate (highest segment) | MISSING |
+| MP3-04 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | utilization default rate (highest segment) | MATCH |
+| MP3-04 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | utilization default rate (highest segment) | MATCH |
+| MP3-04 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | utilization default rate (highest segment) | MATCH |
+| MP3-04 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | utilization default rate (highest segment) | MATCH |
+| MP3-04 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | utilization default rate (highest segment) | MATCH |
 | MP3-05 | Excel workbook | `03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_05_workbook.xlsx` | risk-tier default-rate spread | MATCH |
 | MP3-05 | Word report | `03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_05_report.docx` | risk-tier default-rate spread | MATCH |
 | MP3-05 | Excel (sample_reports) | `03_mega_project_3_risk_segmentation/sample_reports/notebook_05_workbook.xlsx` | risk-tier default-rate spread | MATCH |
@@ -337,6 +469,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP3-05 | MP3 roll-up DOCX (sample_reports) | `03_mega_project_3_risk_segmentation/sample_reports/mp3_executive_report.docx` | risk-tier default-rate spread | MATCH |
 | MP3-05 | MP3 roll-up HTML dashboard | `docs/dashboards/mp3_executive_dashboard.html` | risk-tier default-rate spread | MATCH |
 | MP3-05 | MP3 README | `03_mega_project_3_risk_segmentation/README.md` | risk-tier default-rate spread | MISSING |
+| MP3-05 | MP3 pack Word | `docs/reports/MP3/word/MP3_Executive_Report.docx` | risk-tier default-rate spread | MATCH |
+| MP3-05 | MP3 pack Excel | `docs/reports/MP3/excel/MP3_Executive_Report.xlsx` | risk-tier default-rate spread | MATCH |
+| MP3-05 | MP3 pack PowerPoint | `docs/reports/MP3/powerpoint/MP3_Executive_Report.pptx` | risk-tier default-rate spread | MATCH |
+| MP3-05 | MP3 pack PDF | `docs/reports/MP3/pdf/MP3_Executive_Report.pdf` | risk-tier default-rate spread | MATCH |
+| MP3-05 | MP3 pack HTML | `docs/reports/MP3/html/MP3_Executive_Report.html` | risk-tier default-rate spread | MATCH |
 | MP3-05 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | risk-tier default-rate spread | MATCH |
 | MP3-05 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | risk-tier default-rate spread | MATCH |
 | MP3-05 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | risk-tier default-rate spread | MISSING |
@@ -344,6 +481,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP3-05 | Suite README | `00_executive_rollup_report/README.md` | risk-tier default-rate spread | MISSING |
 | MP3-05 | Root README | `README.md` | risk-tier default-rate spread | MATCH |
 | MP3-05 | GitHub Pages site | `docs/index.html` | risk-tier default-rate spread | MATCH |
+| MP3-05 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | risk-tier default-rate spread | MATCH |
+| MP3-05 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | risk-tier default-rate spread | MATCH |
+| MP3-05 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | risk-tier default-rate spread | MATCH |
+| MP3-05 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | risk-tier default-rate spread | MATCH |
+| MP3-05 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | risk-tier default-rate spread | MATCH |
 | MP4-01 | Excel workbook | `04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_01_workbook.xlsx` | holdout ROC-AUC | MISSING |
 | MP4-01 | Word report | `04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_01_report.docx` | holdout ROC-AUC | MATCH |
 | MP4-01 | Excel (sample_reports) | `04_mega_project_4_delinquency_prevention/sample_reports/notebook_01_workbook.xlsx` | holdout ROC-AUC | MISSING |
@@ -354,8 +496,13 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP4-01 | MP4 roll-up DOCX | `04_mega_project_4_delinquency_prevention/decision_engine/reports/mp4_executive_report.docx` | holdout ROC-AUC | MATCH |
 | MP4-01 | MP4 roll-up XLSX (sample_reports) | `04_mega_project_4_delinquency_prevention/sample_reports/mp4_executive_report.xlsx` | holdout ROC-AUC | MATCH |
 | MP4-01 | MP4 roll-up DOCX (sample_reports) | `04_mega_project_4_delinquency_prevention/sample_reports/mp4_executive_report.docx` | holdout ROC-AUC | MATCH |
-| MP4-01 | MP4 roll-up HTML dashboard | `docs/dashboards/mp4_executive_dashboard.html` | holdout ROC-AUC | MATCH |
+| MP4-01 | MP4 roll-up HTML dashboard | `docs/dashboards/mp4_executive_dashboard.html` | holdout ROC-AUC | MISSING |
 | MP4-01 | MP4 README | `04_mega_project_4_delinquency_prevention/README.md` | holdout ROC-AUC | MISSING |
+| MP4-01 | MP4 pack Word | `docs/reports/MP4/word/MP4_Executive_Report.docx` | holdout ROC-AUC | MATCH |
+| MP4-01 | MP4 pack Excel | `docs/reports/MP4/excel/MP4_Executive_Report.xlsx` | holdout ROC-AUC | MATCH |
+| MP4-01 | MP4 pack PowerPoint | `docs/reports/MP4/powerpoint/MP4_Executive_Report.pptx` | holdout ROC-AUC | MATCH |
+| MP4-01 | MP4 pack PDF | `docs/reports/MP4/pdf/MP4_Executive_Report.pdf` | holdout ROC-AUC | MATCH |
+| MP4-01 | MP4 pack HTML | `docs/reports/MP4/html/MP4_Executive_Report.html` | holdout ROC-AUC | MATCH |
 | MP4-01 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | holdout ROC-AUC | MATCH |
 | MP4-01 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | holdout ROC-AUC | MATCH |
 | MP4-01 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | holdout ROC-AUC | MISSING |
@@ -363,6 +510,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP4-01 | Suite README | `00_executive_rollup_report/README.md` | holdout ROC-AUC | MISSING |
 | MP4-01 | Root README | `README.md` | holdout ROC-AUC | MATCH |
 | MP4-01 | GitHub Pages site | `docs/index.html` | holdout ROC-AUC | MATCH |
+| MP4-01 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | holdout ROC-AUC | MATCH |
+| MP4-01 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | holdout ROC-AUC | MATCH |
+| MP4-01 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | holdout ROC-AUC | MATCH |
+| MP4-01 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | holdout ROC-AUC | MATCH |
+| MP4-01 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | holdout ROC-AUC | MATCH |
 | MP4-02 | Excel workbook | `04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_02_workbook.xlsx` | silhouette (k=4) | MISSING |
 | MP4-02 | Word report | `04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_02_report.docx` | silhouette (k=4) | MATCH |
 | MP4-02 | Excel (sample_reports) | `04_mega_project_4_delinquency_prevention/sample_reports/notebook_02_workbook.xlsx` | silhouette (k=4) | MISSING |
@@ -373,8 +525,13 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP4-02 | MP4 roll-up DOCX | `04_mega_project_4_delinquency_prevention/decision_engine/reports/mp4_executive_report.docx` | silhouette (k=4) | MATCH |
 | MP4-02 | MP4 roll-up XLSX (sample_reports) | `04_mega_project_4_delinquency_prevention/sample_reports/mp4_executive_report.xlsx` | silhouette (k=4) | MATCH |
 | MP4-02 | MP4 roll-up DOCX (sample_reports) | `04_mega_project_4_delinquency_prevention/sample_reports/mp4_executive_report.docx` | silhouette (k=4) | MATCH |
-| MP4-02 | MP4 roll-up HTML dashboard | `docs/dashboards/mp4_executive_dashboard.html` | silhouette (k=4) | CONFLICT (0.5190) |
+| MP4-02 | MP4 roll-up HTML dashboard | `docs/dashboards/mp4_executive_dashboard.html` | silhouette (k=4) | MISSING |
 | MP4-02 | MP4 README | `04_mega_project_4_delinquency_prevention/README.md` | silhouette (k=4) | MISSING |
+| MP4-02 | MP4 pack Word | `docs/reports/MP4/word/MP4_Executive_Report.docx` | silhouette (k=4) | MATCH |
+| MP4-02 | MP4 pack Excel | `docs/reports/MP4/excel/MP4_Executive_Report.xlsx` | silhouette (k=4) | MATCH |
+| MP4-02 | MP4 pack PowerPoint | `docs/reports/MP4/powerpoint/MP4_Executive_Report.pptx` | silhouette (k=4) | MATCH |
+| MP4-02 | MP4 pack PDF | `docs/reports/MP4/pdf/MP4_Executive_Report.pdf` | silhouette (k=4) | MATCH |
+| MP4-02 | MP4 pack HTML | `docs/reports/MP4/html/MP4_Executive_Report.html` | silhouette (k=4) | MATCH |
 | MP4-02 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | silhouette (k=4) | MATCH |
 | MP4-02 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | silhouette (k=4) | MATCH |
 | MP4-02 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | silhouette (k=4) | MISSING |
@@ -382,6 +539,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP4-02 | Suite README | `00_executive_rollup_report/README.md` | silhouette (k=4) | MISSING |
 | MP4-02 | Root README | `README.md` | silhouette (k=4) | MATCH |
 | MP4-02 | GitHub Pages site | `docs/index.html` | silhouette (k=4) | MATCH |
+| MP4-02 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | silhouette (k=4) | MATCH |
+| MP4-02 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | silhouette (k=4) | MATCH |
+| MP4-02 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | silhouette (k=4) | MATCH |
+| MP4-02 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | silhouette (k=4) | MATCH |
+| MP4-02 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | silhouette (k=4) | MATCH |
 | MP4-03 | Excel workbook | `04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_03_workbook.xlsx` | holdout ROC-AUC | MISSING |
 | MP4-03 | Word report | `04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_03_report.docx` | holdout ROC-AUC | MATCH |
 | MP4-03 | Excel (sample_reports) | `04_mega_project_4_delinquency_prevention/sample_reports/notebook_03_workbook.xlsx` | holdout ROC-AUC | MISSING |
@@ -392,8 +554,13 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP4-03 | MP4 roll-up DOCX | `04_mega_project_4_delinquency_prevention/decision_engine/reports/mp4_executive_report.docx` | holdout ROC-AUC | MATCH |
 | MP4-03 | MP4 roll-up XLSX (sample_reports) | `04_mega_project_4_delinquency_prevention/sample_reports/mp4_executive_report.xlsx` | holdout ROC-AUC | MATCH |
 | MP4-03 | MP4 roll-up DOCX (sample_reports) | `04_mega_project_4_delinquency_prevention/sample_reports/mp4_executive_report.docx` | holdout ROC-AUC | MATCH |
-| MP4-03 | MP4 roll-up HTML dashboard | `docs/dashboards/mp4_executive_dashboard.html` | holdout ROC-AUC | CONFLICT (0.6571) |
+| MP4-03 | MP4 roll-up HTML dashboard | `docs/dashboards/mp4_executive_dashboard.html` | holdout ROC-AUC | MISSING |
 | MP4-03 | MP4 README | `04_mega_project_4_delinquency_prevention/README.md` | holdout ROC-AUC | MISSING |
+| MP4-03 | MP4 pack Word | `docs/reports/MP4/word/MP4_Executive_Report.docx` | holdout ROC-AUC | MATCH |
+| MP4-03 | MP4 pack Excel | `docs/reports/MP4/excel/MP4_Executive_Report.xlsx` | holdout ROC-AUC | MATCH |
+| MP4-03 | MP4 pack PowerPoint | `docs/reports/MP4/powerpoint/MP4_Executive_Report.pptx` | holdout ROC-AUC | MATCH |
+| MP4-03 | MP4 pack PDF | `docs/reports/MP4/pdf/MP4_Executive_Report.pdf` | holdout ROC-AUC | MATCH |
+| MP4-03 | MP4 pack HTML | `docs/reports/MP4/html/MP4_Executive_Report.html` | holdout ROC-AUC | MATCH |
 | MP4-03 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | holdout ROC-AUC | MATCH |
 | MP4-03 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | holdout ROC-AUC | MATCH |
 | MP4-03 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | holdout ROC-AUC | MISSING |
@@ -401,6 +568,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP4-03 | Suite README | `00_executive_rollup_report/README.md` | holdout ROC-AUC | MISSING |
 | MP4-03 | Root README | `README.md` | holdout ROC-AUC | MATCH |
 | MP4-03 | GitHub Pages site | `docs/index.html` | holdout ROC-AUC | MATCH |
+| MP4-03 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | holdout ROC-AUC | MATCH |
+| MP4-03 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | holdout ROC-AUC | MATCH |
+| MP4-03 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | holdout ROC-AUC | MATCH |
+| MP4-03 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | holdout ROC-AUC | MATCH |
+| MP4-03 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | holdout ROC-AUC | MATCH |
 | MP4-04 | Excel workbook | `04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_04_workbook.xlsx` | holdout ROC-AUC | MISSING |
 | MP4-04 | Word report | `04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_04_report.docx` | holdout ROC-AUC | MATCH |
 | MP4-04 | Excel (sample_reports) | `04_mega_project_4_delinquency_prevention/sample_reports/notebook_04_workbook.xlsx` | holdout ROC-AUC | MISSING |
@@ -411,8 +583,13 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP4-04 | MP4 roll-up DOCX | `04_mega_project_4_delinquency_prevention/decision_engine/reports/mp4_executive_report.docx` | holdout ROC-AUC | MATCH |
 | MP4-04 | MP4 roll-up XLSX (sample_reports) | `04_mega_project_4_delinquency_prevention/sample_reports/mp4_executive_report.xlsx` | holdout ROC-AUC | MATCH |
 | MP4-04 | MP4 roll-up DOCX (sample_reports) | `04_mega_project_4_delinquency_prevention/sample_reports/mp4_executive_report.docx` | holdout ROC-AUC | MATCH |
-| MP4-04 | MP4 roll-up HTML dashboard | `docs/dashboards/mp4_executive_dashboard.html` | holdout ROC-AUC | MATCH |
+| MP4-04 | MP4 roll-up HTML dashboard | `docs/dashboards/mp4_executive_dashboard.html` | holdout ROC-AUC | MISSING |
 | MP4-04 | MP4 README | `04_mega_project_4_delinquency_prevention/README.md` | holdout ROC-AUC | MISSING |
+| MP4-04 | MP4 pack Word | `docs/reports/MP4/word/MP4_Executive_Report.docx` | holdout ROC-AUC | MATCH |
+| MP4-04 | MP4 pack Excel | `docs/reports/MP4/excel/MP4_Executive_Report.xlsx` | holdout ROC-AUC | MATCH |
+| MP4-04 | MP4 pack PowerPoint | `docs/reports/MP4/powerpoint/MP4_Executive_Report.pptx` | holdout ROC-AUC | MATCH |
+| MP4-04 | MP4 pack PDF | `docs/reports/MP4/pdf/MP4_Executive_Report.pdf` | holdout ROC-AUC | MATCH |
+| MP4-04 | MP4 pack HTML | `docs/reports/MP4/html/MP4_Executive_Report.html` | holdout ROC-AUC | MATCH |
 | MP4-04 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | holdout ROC-AUC | MATCH |
 | MP4-04 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | holdout ROC-AUC | MATCH |
 | MP4-04 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | holdout ROC-AUC | MISSING |
@@ -420,6 +597,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP4-04 | Suite README | `00_executive_rollup_report/README.md` | holdout ROC-AUC | MISSING |
 | MP4-04 | Root README | `README.md` | holdout ROC-AUC | MATCH |
 | MP4-04 | GitHub Pages site | `docs/index.html` | holdout ROC-AUC | MATCH |
+| MP4-04 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | holdout ROC-AUC | MATCH |
+| MP4-04 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | holdout ROC-AUC | MATCH |
+| MP4-04 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | holdout ROC-AUC | MATCH |
+| MP4-04 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | holdout ROC-AUC | MATCH |
+| MP4-04 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | holdout ROC-AUC | MATCH |
 | MP4-05 | Excel workbook | `04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_05_workbook.xlsx` | composite top-decile lift | MISSING |
 | MP4-05 | Excel workbook | `04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_05_workbook.xlsx` | naive top-decile lift | MISSING |
 | MP4-05 | Word report | `04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_05_report.docx` | composite top-decile lift | MATCH |
@@ -440,10 +622,20 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP4-05 | MP4 roll-up XLSX (sample_reports) | `04_mega_project_4_delinquency_prevention/sample_reports/mp4_executive_report.xlsx` | naive top-decile lift | MATCH |
 | MP4-05 | MP4 roll-up DOCX (sample_reports) | `04_mega_project_4_delinquency_prevention/sample_reports/mp4_executive_report.docx` | composite top-decile lift | MATCH |
 | MP4-05 | MP4 roll-up DOCX (sample_reports) | `04_mega_project_4_delinquency_prevention/sample_reports/mp4_executive_report.docx` | naive top-decile lift | MATCH |
-| MP4-05 | MP4 roll-up HTML dashboard | `docs/dashboards/mp4_executive_dashboard.html` | composite top-decile lift | CONFLICT (2.06) |
-| MP4-05 | MP4 roll-up HTML dashboard | `docs/dashboards/mp4_executive_dashboard.html` | naive top-decile lift | CONFLICT (1.04) |
+| MP4-05 | MP4 roll-up HTML dashboard | `docs/dashboards/mp4_executive_dashboard.html` | composite top-decile lift | MISSING |
+| MP4-05 | MP4 roll-up HTML dashboard | `docs/dashboards/mp4_executive_dashboard.html` | naive top-decile lift | MISSING |
 | MP4-05 | MP4 README | `04_mega_project_4_delinquency_prevention/README.md` | composite top-decile lift | MISSING |
 | MP4-05 | MP4 README | `04_mega_project_4_delinquency_prevention/README.md` | naive top-decile lift | MISSING |
+| MP4-05 | MP4 pack Word | `docs/reports/MP4/word/MP4_Executive_Report.docx` | composite top-decile lift | MATCH |
+| MP4-05 | MP4 pack Word | `docs/reports/MP4/word/MP4_Executive_Report.docx` | naive top-decile lift | MATCH |
+| MP4-05 | MP4 pack Excel | `docs/reports/MP4/excel/MP4_Executive_Report.xlsx` | composite top-decile lift | MATCH |
+| MP4-05 | MP4 pack Excel | `docs/reports/MP4/excel/MP4_Executive_Report.xlsx` | naive top-decile lift | MATCH |
+| MP4-05 | MP4 pack PowerPoint | `docs/reports/MP4/powerpoint/MP4_Executive_Report.pptx` | composite top-decile lift | MATCH |
+| MP4-05 | MP4 pack PowerPoint | `docs/reports/MP4/powerpoint/MP4_Executive_Report.pptx` | naive top-decile lift | MATCH |
+| MP4-05 | MP4 pack PDF | `docs/reports/MP4/pdf/MP4_Executive_Report.pdf` | composite top-decile lift | MATCH |
+| MP4-05 | MP4 pack PDF | `docs/reports/MP4/pdf/MP4_Executive_Report.pdf` | naive top-decile lift | MATCH |
+| MP4-05 | MP4 pack HTML | `docs/reports/MP4/html/MP4_Executive_Report.html` | composite top-decile lift | MATCH |
+| MP4-05 | MP4 pack HTML | `docs/reports/MP4/html/MP4_Executive_Report.html` | naive top-decile lift | MATCH |
 | MP4-05 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | composite top-decile lift | MATCH |
 | MP4-05 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | naive top-decile lift | MATCH |
 | MP4-05 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | composite top-decile lift | MATCH |
@@ -458,6 +650,16 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP4-05 | Root README | `README.md` | naive top-decile lift | MATCH |
 | MP4-05 | GitHub Pages site | `docs/index.html` | composite top-decile lift | MATCH |
 | MP4-05 | GitHub Pages site | `docs/index.html` | naive top-decile lift | MATCH |
+| MP4-05 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | composite top-decile lift | MATCH |
+| MP4-05 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | naive top-decile lift | MATCH |
+| MP4-05 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | composite top-decile lift | MATCH |
+| MP4-05 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | naive top-decile lift | MATCH |
+| MP4-05 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | composite top-decile lift | MATCH |
+| MP4-05 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | naive top-decile lift | MATCH |
+| MP4-05 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | composite top-decile lift | MATCH |
+| MP4-05 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | naive top-decile lift | MATCH |
+| MP4-05 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | composite top-decile lift | MATCH |
+| MP4-05 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | naive top-decile lift | MATCH |
 | MP5-01 | Excel workbook | `05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx` | dollar collection rate | MATCH |
 | MP5-01 | Word report | `05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_report.docx` | dollar collection rate | MATCH |
 | MP5-01 | Excel (sample_reports) | `05_mega_project_5_liquidity_cashflow/sample_reports/notebook_01_workbook.xlsx` | dollar collection rate | MATCH |
@@ -470,6 +672,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP5-01 | MP5 roll-up DOCX (sample_reports) | `05_mega_project_5_liquidity_cashflow/sample_reports/notebook_06_report.docx` | dollar collection rate | MATCH |
 | MP5-01 | MP5 roll-up HTML dashboard | `docs/dashboards/mp5_executive_dashboard.html` | dollar collection rate | MISSING |
 | MP5-01 | MP5 README | `05_mega_project_5_liquidity_cashflow/README.md` | dollar collection rate | MISSING |
+| MP5-01 | MP5 pack Word | `docs/reports/MP5/word/MP5_Executive_Report.docx` | dollar collection rate | MATCH |
+| MP5-01 | MP5 pack Excel | `docs/reports/MP5/excel/MP5_Executive_Report.xlsx` | dollar collection rate | MATCH |
+| MP5-01 | MP5 pack PowerPoint | `docs/reports/MP5/powerpoint/MP5_Executive_Report.pptx` | dollar collection rate | MATCH |
+| MP5-01 | MP5 pack PDF | `docs/reports/MP5/pdf/MP5_Executive_Report.pdf` | dollar collection rate | MATCH |
+| MP5-01 | MP5 pack HTML | `docs/reports/MP5/html/MP5_Executive_Report.html` | dollar collection rate | MATCH |
 | MP5-01 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | dollar collection rate | MISSING |
 | MP5-01 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | dollar collection rate | MISSING |
 | MP5-01 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | dollar collection rate | MISSING |
@@ -477,6 +684,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP5-01 | Suite README | `00_executive_rollup_report/README.md` | dollar collection rate | MISSING |
 | MP5-01 | Root README | `README.md` | dollar collection rate | MATCH |
 | MP5-01 | GitHub Pages site | `docs/index.html` | dollar collection rate | MATCH |
+| MP5-01 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | dollar collection rate | MATCH |
+| MP5-01 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | dollar collection rate | MATCH |
+| MP5-01 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | dollar collection rate | MATCH |
+| MP5-01 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | dollar collection rate | MATCH |
+| MP5-01 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | dollar collection rate | MATCH |
 | MP5-02 | Excel workbook | `05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx` | 90-day CFaR ($B) | MISSING |
 | MP5-02 | Word report | `05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_report.docx` | 90-day CFaR ($B) | MATCH |
 | MP5-02 | Excel (sample_reports) | `05_mega_project_5_liquidity_cashflow/sample_reports/notebook_02_workbook.xlsx` | 90-day CFaR ($B) | MISSING |
@@ -489,6 +701,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP5-02 | MP5 roll-up DOCX (sample_reports) | `05_mega_project_5_liquidity_cashflow/sample_reports/notebook_06_report.docx` | 90-day CFaR ($B) | MISSING |
 | MP5-02 | MP5 roll-up HTML dashboard | `docs/dashboards/mp5_executive_dashboard.html` | 90-day CFaR ($B) | MISSING |
 | MP5-02 | MP5 README | `05_mega_project_5_liquidity_cashflow/README.md` | 90-day CFaR ($B) | MISSING |
+| MP5-02 | MP5 pack Word | `docs/reports/MP5/word/MP5_Executive_Report.docx` | 90-day CFaR ($B) | MATCH |
+| MP5-02 | MP5 pack Excel | `docs/reports/MP5/excel/MP5_Executive_Report.xlsx` | 90-day CFaR ($B) | MATCH |
+| MP5-02 | MP5 pack PowerPoint | `docs/reports/MP5/powerpoint/MP5_Executive_Report.pptx` | 90-day CFaR ($B) | MATCH |
+| MP5-02 | MP5 pack PDF | `docs/reports/MP5/pdf/MP5_Executive_Report.pdf` | 90-day CFaR ($B) | MATCH |
+| MP5-02 | MP5 pack HTML | `docs/reports/MP5/html/MP5_Executive_Report.html` | 90-day CFaR ($B) | MATCH |
 | MP5-02 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | 90-day CFaR ($B) | MISSING |
 | MP5-02 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | 90-day CFaR ($B) | MISSING |
 | MP5-02 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | 90-day CFaR ($B) | MISSING |
@@ -496,6 +713,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP5-02 | Suite README | `00_executive_rollup_report/README.md` | 90-day CFaR ($B) | MISSING |
 | MP5-02 | Root README | `README.md` | 90-day CFaR ($B) | MATCH |
 | MP5-02 | GitHub Pages site | `docs/index.html` | 90-day CFaR ($B) | MATCH |
+| MP5-02 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | 90-day CFaR ($B) | MATCH |
+| MP5-02 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | 90-day CFaR ($B) | MATCH |
+| MP5-02 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | 90-day CFaR ($B) | MATCH |
+| MP5-02 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | 90-day CFaR ($B) | MATCH |
+| MP5-02 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | 90-day CFaR ($B) | MATCH |
 | MP5-03 | Excel workbook | `05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx` | 90-day RLCP | MATCH |
 | MP5-03 | Word report | `05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_report.docx` | 90-day RLCP | MATCH |
 | MP5-03 | Excel (sample_reports) | `05_mega_project_5_liquidity_cashflow/sample_reports/notebook_03_workbook.xlsx` | 90-day RLCP | MATCH |
@@ -508,6 +730,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP5-03 | MP5 roll-up DOCX (sample_reports) | `05_mega_project_5_liquidity_cashflow/sample_reports/notebook_06_report.docx` | 90-day RLCP | MATCH |
 | MP5-03 | MP5 roll-up HTML dashboard | `docs/dashboards/mp5_executive_dashboard.html` | 90-day RLCP | MISSING |
 | MP5-03 | MP5 README | `05_mega_project_5_liquidity_cashflow/README.md` | 90-day RLCP | MISSING |
+| MP5-03 | MP5 pack Word | `docs/reports/MP5/word/MP5_Executive_Report.docx` | 90-day RLCP | MATCH |
+| MP5-03 | MP5 pack Excel | `docs/reports/MP5/excel/MP5_Executive_Report.xlsx` | 90-day RLCP | MATCH |
+| MP5-03 | MP5 pack PowerPoint | `docs/reports/MP5/powerpoint/MP5_Executive_Report.pptx` | 90-day RLCP | MATCH |
+| MP5-03 | MP5 pack PDF | `docs/reports/MP5/pdf/MP5_Executive_Report.pdf` | 90-day RLCP | MATCH |
+| MP5-03 | MP5 pack HTML | `docs/reports/MP5/html/MP5_Executive_Report.html` | 90-day RLCP | MATCH |
 | MP5-03 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | 90-day RLCP | MISSING |
 | MP5-03 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | 90-day RLCP | MISSING |
 | MP5-03 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | 90-day RLCP | MISSING |
@@ -515,6 +742,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP5-03 | Suite README | `00_executive_rollup_report/README.md` | 90-day RLCP | MISSING |
 | MP5-03 | Root README | `README.md` | 90-day RLCP | MATCH |
 | MP5-03 | GitHub Pages site | `docs/index.html` | 90-day RLCP | MATCH |
+| MP5-03 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | 90-day RLCP | MATCH |
+| MP5-03 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | 90-day RLCP | MATCH |
+| MP5-03 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | 90-day RLCP | MATCH |
+| MP5-03 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | 90-day RLCP | MATCH |
+| MP5-03 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | 90-day RLCP | MATCH |
 | MP5-04 | Excel workbook | `05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_workbook.xlsx` | Cramer's V vs TARGET | MATCH |
 | MP5-04 | Word report | `05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_report.docx` | Cramer's V vs TARGET | MATCH |
 | MP5-04 | Excel (sample_reports) | `05_mega_project_5_liquidity_cashflow/sample_reports/notebook_04_workbook.xlsx` | Cramer's V vs TARGET | MATCH |
@@ -527,6 +759,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP5-04 | MP5 roll-up DOCX (sample_reports) | `05_mega_project_5_liquidity_cashflow/sample_reports/notebook_06_report.docx` | Cramer's V vs TARGET | MATCH |
 | MP5-04 | MP5 roll-up HTML dashboard | `docs/dashboards/mp5_executive_dashboard.html` | Cramer's V vs TARGET | MISSING |
 | MP5-04 | MP5 README | `05_mega_project_5_liquidity_cashflow/README.md` | Cramer's V vs TARGET | MISSING |
+| MP5-04 | MP5 pack Word | `docs/reports/MP5/word/MP5_Executive_Report.docx` | Cramer's V vs TARGET | MATCH |
+| MP5-04 | MP5 pack Excel | `docs/reports/MP5/excel/MP5_Executive_Report.xlsx` | Cramer's V vs TARGET | MATCH |
+| MP5-04 | MP5 pack PowerPoint | `docs/reports/MP5/powerpoint/MP5_Executive_Report.pptx` | Cramer's V vs TARGET | MATCH |
+| MP5-04 | MP5 pack PDF | `docs/reports/MP5/pdf/MP5_Executive_Report.pdf` | Cramer's V vs TARGET | MATCH |
+| MP5-04 | MP5 pack HTML | `docs/reports/MP5/html/MP5_Executive_Report.html` | Cramer's V vs TARGET | MATCH |
 | MP5-04 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | Cramer's V vs TARGET | MISSING |
 | MP5-04 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | Cramer's V vs TARGET | MISSING |
 | MP5-04 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | Cramer's V vs TARGET | MISSING |
@@ -534,6 +771,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP5-04 | Suite README | `00_executive_rollup_report/README.md` | Cramer's V vs TARGET | MISSING |
 | MP5-04 | Root README | `README.md` | Cramer's V vs TARGET | MATCH |
 | MP5-04 | GitHub Pages site | `docs/index.html` | Cramer's V vs TARGET | MATCH |
+| MP5-04 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | Cramer's V vs TARGET | MATCH |
+| MP5-04 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | Cramer's V vs TARGET | MATCH |
+| MP5-04 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | Cramer's V vs TARGET | MATCH |
+| MP5-04 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | Cramer's V vs TARGET | MATCH |
+| MP5-04 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | Cramer's V vs TARGET | MATCH |
 | MP5-05 | Excel workbook | `05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_workbook.xlsx` | severely adverse 90-day coverage | MATCH |
 | MP5-05 | Word report | `05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_report.docx` | severely adverse 90-day coverage | MATCH |
 | MP5-05 | Excel (sample_reports) | `05_mega_project_5_liquidity_cashflow/sample_reports/notebook_05_workbook.xlsx` | severely adverse 90-day coverage | MATCH |
@@ -546,6 +788,11 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP5-05 | MP5 roll-up DOCX (sample_reports) | `05_mega_project_5_liquidity_cashflow/sample_reports/notebook_06_report.docx` | severely adverse 90-day coverage | MATCH |
 | MP5-05 | MP5 roll-up HTML dashboard | `docs/dashboards/mp5_executive_dashboard.html` | severely adverse 90-day coverage | MISSING |
 | MP5-05 | MP5 README | `05_mega_project_5_liquidity_cashflow/README.md` | severely adverse 90-day coverage | MISSING |
+| MP5-05 | MP5 pack Word | `docs/reports/MP5/word/MP5_Executive_Report.docx` | severely adverse 90-day coverage | MATCH |
+| MP5-05 | MP5 pack Excel | `docs/reports/MP5/excel/MP5_Executive_Report.xlsx` | severely adverse 90-day coverage | MATCH |
+| MP5-05 | MP5 pack PowerPoint | `docs/reports/MP5/powerpoint/MP5_Executive_Report.pptx` | severely adverse 90-day coverage | MATCH |
+| MP5-05 | MP5 pack PDF | `docs/reports/MP5/pdf/MP5_Executive_Report.pdf` | severely adverse 90-day coverage | MATCH |
+| MP5-05 | MP5 pack HTML | `docs/reports/MP5/html/MP5_Executive_Report.html` | severely adverse 90-day coverage | MATCH |
 | MP5-05 | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | severely adverse 90-day coverage | MISSING |
 | MP5-05 | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | severely adverse 90-day coverage | MISSING |
 | MP5-05 | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | severely adverse 90-day coverage | MISSING |
@@ -553,17 +800,32 @@ Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):
 | MP5-05 | Suite README | `00_executive_rollup_report/README.md` | severely adverse 90-day coverage | MISSING |
 | MP5-05 | Root README | `README.md` | severely adverse 90-day coverage | MATCH |
 | MP5-05 | GitHub Pages site | `docs/index.html` | severely adverse 90-day coverage | MATCH |
+| MP5-05 | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | severely adverse 90-day coverage | MATCH |
+| MP5-05 | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | severely adverse 90-day coverage | MATCH |
+| MP5-05 | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | severely adverse 90-day coverage | MATCH |
+| MP5-05 | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | severely adverse 90-day coverage | MATCH |
+| MP5-05 | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | severely adverse 90-day coverage | MATCH |
 | SUITE | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | problems recommended (of 25) | MATCH |
 | SUITE | Suite roll-up XLSX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx` | annual illustrative benefit ($) | MATCH |
 | SUITE | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | problems recommended (of 25) | MATCH |
 | SUITE | Suite roll-up DOCX | `00_executive_rollup_report/decision_engine/reports/00_suite_executive_report.docx` | annual illustrative benefit ($) | MATCH |
-| SUITE | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | problems recommended (of 25) | CONFLICT (22) |
-| SUITE | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | annual illustrative benefit ($) | CONFLICT (952,138,853, 952,138,853.40) |
+| SUITE | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | problems recommended (of 25) | MISSING |
+| SUITE | Suite roll-up HTML dashboard | `docs/dashboards/00_suite_executive_dashboard.html` | annual illustrative benefit ($) | MISSING |
 | SUITE | Mega dashboard | `docs/dashboards/00_mega_dashboard.html` | problems recommended (of 25) | MISSING |
 | SUITE | Mega dashboard | `docs/dashboards/00_mega_dashboard.html` | annual illustrative benefit ($) | MISSING |
-| SUITE | Suite README | `00_executive_rollup_report/README.md` | problems recommended (of 25) | MISSING |
+| SUITE | Suite README | `00_executive_rollup_report/README.md` | problems recommended (of 25) | MATCH |
 | SUITE | Suite README | `00_executive_rollup_report/README.md` | annual illustrative benefit ($) | MATCH |
 | SUITE | Root README | `README.md` | problems recommended (of 25) | MISSING |
 | SUITE | Root README | `README.md` | annual illustrative benefit ($) | MISSING |
 | SUITE | GitHub Pages site | `docs/index.html` | problems recommended (of 25) | MATCH |
 | SUITE | GitHub Pages site | `docs/index.html` | annual illustrative benefit ($) | MISSING |
+| SUITE | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | problems recommended (of 25) | MATCH |
+| SUITE | SUITE pack Word | `docs/reports/SUITE/word/SUITE_Executive_Report.docx` | annual illustrative benefit ($) | MATCH |
+| SUITE | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | problems recommended (of 25) | MATCH |
+| SUITE | SUITE pack Excel | `docs/reports/SUITE/excel/SUITE_Executive_Report.xlsx` | annual illustrative benefit ($) | MATCH |
+| SUITE | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | problems recommended (of 25) | MATCH |
+| SUITE | SUITE pack PowerPoint | `docs/reports/SUITE/powerpoint/SUITE_Executive_Report.pptx` | annual illustrative benefit ($) | MATCH |
+| SUITE | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | problems recommended (of 25) | MATCH |
+| SUITE | SUITE pack PDF | `docs/reports/SUITE/pdf/SUITE_Executive_Report.pdf` | annual illustrative benefit ($) | MATCH |
+| SUITE | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | problems recommended (of 25) | MATCH |
+| SUITE | SUITE pack HTML | `docs/reports/SUITE/html/SUITE_Executive_Report.html` | annual illustrative benefit ($) | MATCH |

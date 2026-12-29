@@ -1,0 +1,6 @@
+problem_id,unit,problem,met,total,all_met,source
+MP1-01,MP1,Problem 1 - Credit Default Prediction,13,13,True,01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks
+MP1-02,MP1,Problem 2 - Loan Application Approval,18,18,True,01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks
+MP1-03,MP1,Problem 3 - Credit Score Estimation,11,11,True,01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks
+MP1-04,MP1,Problem 4 - Repayment Capacity Analysis,13,13,True,01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks
+MP1-05,MP1,Problem 5 - Previous Application Outcomes,13,13,True,01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks

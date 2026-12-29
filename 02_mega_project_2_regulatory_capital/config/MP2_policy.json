@@ -1,0 +1,148 @@
+{
+ "unit": "MP2",
+ "status": "documented thresholds and checks - not a frozen pre-registration",
+ "documented_checks": [
+  {
+   "problem_id": "MP2-01",
+   "check": "Problem 1 - Expected Loss & Capital Requirement",
+   "met": 15,
+   "total": 15,
+   "source": "02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup"
+  },
+  {
+   "problem_id": "MP2-02",
+   "check": "Problem 2 - Basel RWA Portfolio Analytics",
+   "met": 8,
+   "total": 8,
+   "source": "02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup"
+  },
+  {
+   "problem_id": "MP2-03",
+   "check": "Problem 3 - Economic Capital & Unexpected Loss",
+   "met": 7,
+   "total": 7,
+   "source": "02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup"
+  },
+  {
+   "problem_id": "MP2-04",
+   "check": "Problem 4 - Macro Stress Testing",
+   "met": 7,
+   "total": 7,
+   "source": "02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup"
+  },
+  {
+   "problem_id": "MP2-05",
+   "check": "Problem 5 - Capital Concentration by Segment",
+   "met": 5,
+   "total": 5,
+   "source": "02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup"
+  },
+  {
+   "problem_id": "MP2 cross",
+   "check": "Cross-notebook: notebook_01_capital_matches_notebook_04_baseline",
+   "met": 1,
+   "total": 1,
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+  },
+  {
+   "problem_id": "MP2 cross",
+   "check": "Cross-notebook: notebook_01_capital_matches_notebook_03_closed_form_reference",
+   "met": 1,
+   "total": 1,
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+  }
+ ],
+ "monitoring_thresholds": {},
+ "notebook_assumptions": [
+  {
+   "notebook": "01",
+   "label": "Secured — Real Estate",
+   "value": "LGD=20%",
+   "source_note": "Basel retail residential-mortgage LGD reference range (10-25%, EU CRR Art. 164 floor context [EBA-CRR]); 20% used as the disclosed mid-range assumption for this segment. Correlation: [BCBS06] para. 328 — residential mortgage retail: R fixed at 0.15."
+  },
+  {
+   "notebook": "01",
+   "label": "Secured — Other (Vehicle/Goods)",
+   "value": "LGD=35%",
+   "source_note": "Industry-typical secured-consumer-loan LGD reference point (30-40% range commonly cited for auto/goods-secured consumer credit); 35% used as the disclosed mid-range assumption for this segment. Correlation: [BCBS06] para. 330 — other retail: R computed via the PD-dependent formula (see other_retail_correlation())."
+  },
+  {
+   "notebook": "01",
+   "label": "Unsecured — Other Retail",
+   "value": "LGD=45%",
+   "source_note": "[BCBS06] para. 287 — 45% senior-unsecured supervisory LGD reference point (Foundation-IRB), used here as the disclosed conservative proxy for unsecured retail cash lending in the absence of Home Credit's own realized-recovery data. Correlation: [BCBS06] para. 330 — other retail: R computed via the PD-dependent formula (see other_retail_correlation())."
+  },
+  {
+   "notebook": "01",
+   "label": "Revolving (QRRE)",
+   "value": "LGD=65%",
+   "source_note": "Industry-typical unsecured-revolving/credit-card LGD reference point (50-85% range commonly cited in Basel QIS / retail-card loss studies); 65% used as the disclosed mid-range assumption for this segment. Correlation: [BCBS06] para. 329 — Qualifying Revolving Retail Exposure (QRRE): R fixed at 0.04."
+  },
+  {
+   "notebook": "01",
+   "label": "EAD proxy",
+   "value": "AMT_CREDIT (real column)",
+   "source_note": "Real disbursed/approved credit amount used as a disclosed EAD proxy for term/installment exposures -- see src/features/regulatory_capital_features.py."
+  },
+  {
+   "notebook": "01",
+   "label": "Pillar-1 minimum capital ratio",
+   "value": "0.08",
+   "source_note": "[BCBS06] Basel minimum total capital ratio -- RWA x 8% = the capital requirement reported throughout this notebook."
+  },
+  {
+   "notebook": "02",
+   "label": "RWA density definition",
+   "value": "Total RWA / Total EAD (Basel Pillar 3 comparability metric)",
+   "source_note": "[BCBS06] Pillar 3 disclosure convention -- RWA density lets portfolios of different size be compared on a like-for-like basis; not itself a regulatory limit."
+  },
+  {
+   "notebook": "03",
+   "label": "Simulation model",
+   "value": "Single-factor Vasicek/ASRF (same model as Notebook 01's closed-form K())",
+   "source_note": "[BCBS05] the same Vasicek/ASRF single-systematic-factor derivation underlying Basel's own closed-form retail-IRB capital function; see also Vasicek, O. (2002), \"The Distribution of Loan Portfolio Value,\" Risk, for the original single-factor portfolio credit loss model. No new LGD/PD/correlation assumption is introduced -- every input is Notebook 01's real, already-disclosed per-applicant value, unchanged."
+  },
+  {
+   "notebook": "03",
+   "label": "Monte Carlo draws (main run)",
+   "value": "50,000",
+   "source_note": "A real, disclosed, user-overridable performance knob (project_config.json \"mc_draws\") -- not tuned per-run."
+  },
+  {
+   "notebook": "03",
+   "label": "Cross-check tolerance vs. closed form (99.9%)",
+   "value": "10%",
+   "source_note": "A documented allowance for real Monte Carlo sampling error at an extreme quantile with a finite number of draws -- not a threshold chosen to force a pass."
+  },
+  {
+   "notebook": "04",
+   "label": "Baseline",
+   "value": "Z=0.0000, LGD multiplier=1.00",
+   "source_note": "No shock -- reuses Notebook 01's real per-applicant PD/LGD directly, unmodified (z_shock=0.0 is a display label only; see module docstring for why Z=0 is deliberately NOT run through the conditional-PD formula -- it would not reproduce the real unconditional PD)."
+  },
+  {
+   "notebook": "04",
+   "label": "Adverse",
+   "value": "Z=-1.6449, LGD multiplier=1.00",
+   "source_note": "Systematic factor at the standard-normal 95th-percentile adverse value (Phi^-1(0.05) = -1.645, a documented '1-in-20' downturn severity convention). PD-only shock via the real single-factor Vasicek conditional-PD formula (same model as Notebook 01/03); LGD unchanged."
+  },
+  {
+   "notebook": "04",
+   "label": "Severely Adverse",
+   "value": "Z=-3.0902, LGD multiplier=1.25",
+   "source_note": "Systematic factor at Phi^-1(0.001) = -3.09 -- the SAME 99.9th-percentile severity Basel's own closed-form retail-IRB capital function is calibrated to [BCBS05] -- plus a documented 25% relative LGD downturn add-on (capped at 100%), reflecting the Basel II 'downturn LGD' concept [BCBS06]."
+  },
+  {
+   "notebook": "05",
+   "label": "HHI definition",
+   "value": "Sum of squared real capital shares per segment, x10,000 (conventional points scale)",
+   "source_note": "Standard concentration metric; here applied to real Basel capital requirement shares rather than market shares -- Notebook 01's Pillar-1 closed form assumes infinite granularity (zero name-concentration capital charge) [BCBS05], so this is a genuine Pillar-2-style addition, not a duplicate of Notebook 01."
+  },
+  {
+   "notebook": "05",
+   "label": "Interpretive bands (borrowed convention)",
+   "value": "Unconcentrated < 1500; Moderately Concentrated 1500-2500; Highly Concentrated > 2500",
+   "source_note": "U.S. DOJ/FTC Horizontal Merger Guidelines HHI bands, widely borrowed in credit-portfolio concentration-risk practice -- a disclosed interpretive convention, not a Basel-mandated portfolio threshold."
+  }
+ ]
+}

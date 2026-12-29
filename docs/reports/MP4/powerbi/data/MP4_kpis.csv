@@ -1,0 +1,9 @@
+indicator,value,note
+Problems recommended,5 of 5 problems,deployment / analysis verdicts
+Documented checks met,5 of 5,integrity + cross-notebook checks
+Annual illustrative benefit,$859.9M,"$859,859,330.05 - ASSUMPTION-based unit costs"
+P01 Early Delinquency Risk Scoring,ROC-AUC 0.6032,STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION
+P02 Installment Payment Behavior Detection,silhouette=0.5181,STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION
+P03 Revolving/Credit-Card Distress Early Warning,ROC-AUC 0.6570,STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION
+P04 POS/Cash Loan Delinquency Trajectory,ROC-AUC 0.5809,STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION
+P05 Early-Warning Intervention Ranking,lift 2.07x,COMPOSITE RANKING MATERIALLY OUTPERFORMS NAIVE BASELINE

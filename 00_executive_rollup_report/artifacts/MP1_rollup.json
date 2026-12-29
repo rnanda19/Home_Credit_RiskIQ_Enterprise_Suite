@@ -1,0 +1,91 @@
+{
+ "unit": "MP1",
+ "title": "Mega Project 1 - Underwriting & Approval",
+ "content_sha256": "cae3d41f257c5d0f44327564e71fa546749fae354c483a7977e56ac619cebac7",
+ "n_problems": 5,
+ "n_recommended": 5,
+ "annual_benefit_usd": 37421672.0,
+ "documented_checks_met": 68,
+ "documented_checks_total": 68,
+ "kpis": [
+  {
+   "label": "Problems recommended",
+   "value": "5 of 5 problems"
+  },
+  {
+   "label": "Documented checks met",
+   "value": "68 of 68"
+  },
+  {
+   "label": "Annual illustrative benefit",
+   "value": "$37.4M"
+  },
+  {
+   "label": "P01 Credit Default Prediction",
+   "value": "ROC-AUC 0.7795"
+  },
+  {
+   "label": "P02 Loan Application Approval",
+   "value": "ROC-AUC 0.9523"
+  },
+  {
+   "label": "P03 Credit Score Estimation",
+   "value": "score-AUC 0.8167"
+  },
+  {
+   "label": "P04 Repayment Capacity Analysis",
+   "value": "Cramér's V=0.020"
+  },
+  {
+   "label": "P05 Previous Application Outcomes",
+   "value": "utilization rate 97.5%"
+  }
+ ],
+ "problems": [
+  {
+   "problem_id": "MP1-01",
+   "problem": "Problem 1 - Credit Default Prediction",
+   "verdict": "RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "13/13 PASS",
+   "headline": "Champion LightGBM, real holdout ROC-AUC 0.7795",
+   "key_result": "ROC-AUC 0.7795"
+  },
+  {
+   "problem_id": "MP1-02",
+   "problem": "Problem 2 - Loan Application Approval",
+   "verdict": "RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "18/18 PASS",
+   "headline": "Champion LightGBM, real holdout ROC-AUC 0.9523 (95% CI [0.9514, 0.9532])",
+   "key_result": "ROC-AUC 0.9523"
+  },
+  {
+   "problem_id": "MP1-03",
+   "problem": "Problem 3 - Credit Score Estimation",
+   "verdict": "RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "11/11 PASS",
+   "headline": "Real score-AUC 0.8167 (95% CI [0.8141, 0.8193]), real median score 572",
+   "key_result": "score-AUC 0.8167"
+  },
+  {
+   "problem_id": "MP1-04",
+   "problem": "Problem 4 - Repayment Capacity Analysis",
+   "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "13/13 PASS",
+   "headline": "Real Cramér's V=0.020 (95% CI [0.017, 0.023]), tier/PD-band monotonicity HOLDS",
+   "key_result": "Cramér's V=0.020"
+  },
+  {
+   "problem_id": "MP1-05",
+   "problem": "Problem 5 - Previous Application Outcomes",
+   "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "13/13 PASS",
+   "headline": "Real offer utilization rate 97.5% across 1,036,781 real approved previous applications, client-type/outcome Cramér's V=0.187",
+   "key_result": "utilization rate 97.5%"
+  }
+ ]
+}

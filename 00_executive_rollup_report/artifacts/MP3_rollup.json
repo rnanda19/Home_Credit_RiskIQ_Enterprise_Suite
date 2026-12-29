@@ -1,0 +1,91 @@
+{
+ "unit": "MP3",
+ "title": "Mega Project 3 - Risk Segmentation",
+ "content_sha256": "c524891273a1e7d6297abf536c940f9277d2783586fff02aac53832290345bc9",
+ "n_problems": 5,
+ "n_recommended": 4,
+ "annual_benefit_usd": 52803356.03,
+ "documented_checks_met": 48,
+ "documented_checks_total": 48,
+ "kpis": [
+  {
+   "label": "Problems recommended",
+   "value": "4 of 5 problems"
+  },
+  {
+   "label": "Documented checks met",
+   "value": "48 of 48"
+  },
+  {
+   "label": "Annual illustrative benefit",
+   "value": "$52.8M"
+  },
+  {
+   "label": "P01 Data-Driven Risk Tier Construction",
+   "value": "default rate 1.67%-50.59%"
+  },
+  {
+   "label": "P02 Credit Bureau Behavioral Segmentation",
+   "value": "default rate 7.00%-12.37%"
+  },
+  {
+   "label": "P03 Repayment Behavior Segmentation",
+   "value": "default rate 5.98%-8.40%"
+  },
+  {
+   "label": "P04 Revolving Credit Utilization Segmentation",
+   "value": "default rate 5.42%-15.94%"
+  },
+  {
+   "label": "P05 Cross-Axis Risk-Return Synthesis",
+   "value": "48.92% spread"
+  }
+ ],
+ "problems": [
+  {
+   "problem_id": "MP3-01",
+   "problem": "Problem 1 - Data-Driven Risk Tier Construction",
+   "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "10/10 PASS",
+   "headline": "6 real data-driven risk tiers, real default rate 1.67%-50.59%",
+   "key_result": "default rate 1.67%-50.59%"
+  },
+  {
+   "problem_id": "MP3-02",
+   "problem": "Problem 2 - Credit Bureau Behavioral Segmentation",
+   "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "9/9 PASS",
+   "headline": "4 real bureau segment segments, real default rate 7.00%-12.37%",
+   "key_result": "default rate 7.00%-12.37%"
+  },
+  {
+   "problem_id": "MP3-03",
+   "problem": "Problem 3 - Repayment Behavior Segmentation",
+   "verdict": "NOT YET STATISTICALLY ROBUST — failed: cramers_v_ci_excludes_zero (a separate, stricter statistical-significance gate, distinct from the structural pipeline integrity checks reported elsewhere in this notebook's output)",
+   "verdict_group": "Needs review",
+   "checks": "9/9 PASS",
+   "headline": "2 real repayment segment segments, real default rate 5.98%-8.40%",
+   "key_result": "default rate 5.98%-8.40%"
+  },
+  {
+   "problem_id": "MP3-04",
+   "problem": "Problem 4 - Revolving Credit Utilization Segmentation",
+   "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "9/9 PASS",
+   "headline": "8 real utilization segment segments, real default rate 5.42%-15.94%",
+   "key_result": "default rate 5.42%-15.94%"
+  },
+  {
+   "problem_id": "MP3-05",
+   "problem": "Problem 5 - Cross-Axis Risk-Return Synthesis",
+   "verdict": "SYNTHESIS VALIDATED — CAPITAL TRACKS RISK AS EXPECTED",
+   "verdict_group": "Recommended",
+   "checks": "6/6 PASS",
+   "headline": "Widest real risk differentiation: Risk Tier (48.92% spread across 6 real segments). Real capital-rate monotonicity by Risk Tier: HOLDS.",
+   "key_result": "48.92% spread"
+  }
+ ]
+}

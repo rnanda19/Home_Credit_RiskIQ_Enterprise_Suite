@@ -1,0 +1,1355 @@
+{
+ "code": "MP1",
+ "title": "Mega Project 1 - Underwriting & Approval",
+ "subtitle": "Who should be approved, at what score, and with how much repayment capacity?",
+ "verdict": "5 of 5 problems recommended - 68 of 68 documented checks met",
+ "verdict_tone": "good",
+ "meta": [
+  "Home Credit RiskIQ Enterprise Suite",
+  "Source: saved notebook workbooks",
+  "5 problems"
+ ],
+ "headline": "Mega Project 1 - Underwriting & Approval: 5 of 5 problems recommended, 68 of 68 documented checks met, annual illustrative benefit $37.4M.",
+ "kpis": [
+  {
+   "label": "Problems recommended",
+   "value": "5 of 5 problems",
+   "note": "deployment / analysis verdicts",
+   "tone": "good"
+  },
+  {
+   "label": "Documented checks met",
+   "value": "68 of 68",
+   "note": "integrity + cross-notebook checks",
+   "tone": "good"
+  },
+  {
+   "label": "Annual illustrative benefit",
+   "value": "$37.4M",
+   "note": "$37,421,672.00 - ASSUMPTION-based unit costs"
+  },
+  {
+   "label": "P01 Credit Default Prediction",
+   "value": "ROC-AUC 0.7795",
+   "note": "RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P02 Loan Application Approval",
+   "value": "ROC-AUC 0.9523",
+   "note": "RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P03 Credit Score Estimation",
+   "value": "score-AUC 0.8167",
+   "note": "RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P04 Repayment Capacity Analysis",
+   "value": "Cramér's V=0.020",
+   "note": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P05 Previous Application Outcomes",
+   "value": "utilization rate 97.5%",
+   "note": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  }
+ ],
+ "sections": [
+  {
+   "title": "MP1 summary",
+   "bullets": [
+    "Question: Who should be approved, at what score, and with how much repayment capacity?",
+    "5 of 5 problems recommended; documented checks met: 68 of 68.",
+    "Annual illustrative benefit run-rate $37.4M ($37,421,672.00), from documented ASSUMPTION unit costs (suite workbook, Mega Project Rollup)."
+   ],
+   "charts": [],
+   "tables": [
+    "problems"
+   ]
+  },
+  {
+   "title": "Problem 1 - Credit Default Prediction",
+   "bullets": [
+    "Problem 1 - Credit Default Prediction: Champion LightGBM, real holdout ROC-AUC 0.7795",
+    "Method: LightGBM",
+    "Verdict: RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 13/13 PASS (01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks)",
+    "Benefit: Real default losses prevented - $33,300,864.00 ($33.3M)",
+    "SMART action: LightGBM meets the deployment-readiness bar",
+    "SMART action: Close the data-quality gap on COMMONAREA_AVG",
+    "SMART action: Correct the DAYS_EMPLOYED sentinel-value anomaly upstream",
+    "SMART action: Monitor false-alarm exposure against the review queue"
+   ],
+   "charts": [
+    "docs/reports/MP1/charts/MP1_p01_calibration.png",
+    "docs/reports/MP1/charts/MP1_p01_screening.png",
+    "docs/reports/MP1/charts/MP1_p01_shap.png"
+   ],
+   "tables": [
+    "c_p01_calibration",
+    "c_p01_screening",
+    "c_p01_shap"
+   ]
+  },
+  {
+   "title": "Problem 2 - Loan Application Approval",
+   "bullets": [
+    "Problem 2 - Loan Application Approval: Champion LightGBM, real holdout ROC-AUC 0.9523 (95% CI [0.9514, 0.9532])",
+    "Method: LightGBM",
+    "Verdict: RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 18/18 PASS (01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks)",
+    "Benefit: Manual review cost avoided - $3,198,275.00 ($3.2M)",
+    "SMART action: LightGBM meets the deployment-readiness bar",
+    "SMART action: 18 new credit-history features materially deepen this model",
+    "SMART action: Close the data-quality gap on RATE_INTEREST_PRIMARY",
+    "SMART action: Monitor wrongly-flagged-approve volume against manual review capacity",
+    "SMART action: This model now genuinely consumes Notebook 01's real default-risk signal"
+   ],
+   "charts": [],
+   "tables": []
+  },
+  {
+   "title": "Problem 3 - Credit Score Estimation",
+   "bullets": [
+    "Problem 3 - Credit Score Estimation: Real score-AUC 0.8167 (95% CI [0.8141, 0.8193]), real median score 572",
+    "Method: Statistical/tiering analysis (no model trained)",
+    "Verdict: RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 11/11 PASS (01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks)",
+    "Benefit: Manual credit-scoring cost avoided - $922,533.00 ($922.5K)",
+    "SMART action: Problem 1's LightGBM model meets the scorecard deployment bar",
+    "SMART action: Reduce the 14.3% thin-file population's reliance on application-only signal",
+    "SMART action: 'Very Poor' band concentrates the real default risk"
+   ],
+   "charts": [
+    "docs/reports/MP1/charts/MP1_p03_bands.png"
+   ],
+   "tables": [
+    "c_p03_bands"
+   ]
+  },
+  {
+   "title": "Problem 4 - Repayment Capacity Analysis",
+   "bullets": [
+    "Problem 4 - Repayment Capacity Analysis: Real Cramér's V=0.020 (95% CI [0.017, 0.023]), tier/PD-band monotonicity HOLDS",
+    "Method: Statistical/tiering analysis (no model trained)",
+    "Verdict: STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 13/13 PASS (01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks)",
+    "Cost context: Recommended investment: enhanced manual review for the weakest repayment-capacity tier (a proactive spend this analysis recommends, not a savings it produced) - $922,500.00 ($922.5K)",
+    "SMART action: Repayment-capacity tiering meets the statistical-robustness bar",
+    "SMART action: 'Weak' tier concentrates real repayment risk",
+    "SMART action: 1.8% of applicants exceed the CFPB 43% DTI benchmark",
+    "SMART action: Repayment-capacity tiers partially agree with Notebook 01's independent PD model"
+   ],
+   "charts": [],
+   "tables": []
+  },
+  {
+   "title": "Problem 5 - Previous Application Outcomes",
+   "bullets": [
+    "Problem 5 - Previous Application Outcomes: Real offer utilization rate 97.5% across 1,036,781 real approved previous applications, client-type/outcome Cramér's V=0.187",
+    "Method: Statistical/tiering analysis (no model trained)",
+    "Verdict: STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 13/13 PASS (01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks)",
+    "Cost context: Existing real operational cost of processing historical refused applications (informational context on today's process, not a cost this notebook avoided) - $2,906,780.00 ($2.9M)",
+    "SMART action: The client-type-vs-outcome association meets the statistical-robustness bar",
+    "SMART action: 'HC' dominates real refusals",
+    "SMART action: 2.5% of positive decisions go unused",
+    "SMART action: Historical outcomes read consistently with Notebook 01's independent, current PD model"
+   ],
+   "charts": [
+    "docs/reports/MP1/charts/MP1_p05_funnel.png"
+   ],
+   "tables": [
+    "c_p05_funnel"
+   ]
+  },
+  {
+   "title": "Documented checks scorecard",
+   "bullets": [
+    "68 of 68 documented checks met.",
+    "documented checks - each notebook's own integrity checks and the roll-ups' cross-notebook and suite consistency checks, as saved in the workbooks. The suite never pre-registered (froze) acceptance criteria, so this is a set of documented checks, not a frozen-criteria set."
+   ],
+   "charts": [],
+   "tables": [
+    "scorecard",
+    "named_checks"
+   ]
+  }
+ ],
+ "assumptions": [
+  "Benefit figures are ILLUSTRATIVE run-rates built from documented ASSUMPTION unit costs in each notebook; they are not booked savings.",
+  "BENEFIT, COST CONTEXT and PORTFOLIO SCALE are different kinds of number and are never added together.",
+  "Multi-year figures hold the run-rate flat (no growth, no compounding) - ASSUMPTION, as the roll-up workbooks state.",
+  "Charts are drawn only from tables the notebooks saved; anything that would need the raw Kaggle data is not drawn."
+ ],
+ "footer": [
+  "Mega Project 1 - Underwriting & Approval - generated by scripts/build_report_packs.py from the saved workbooks (one feed for every format).",
+  "Repository: https://github.com/rnanda19/Home_Credit_RiskIQ_Enterprise_Suite",
+  "Same truth: every format of this report comes from one feed, content SHA-256 cae3d41f257c5d0f"
+ ],
+ "capital_note": "",
+ "recommendations": [
+  {
+   "id": "MP1-01.1",
+   "priority": "Not ranked",
+   "title": "LightGBM meets the deployment-readiness bar",
+   "specific": "Holdout ROC-AUC 0.7795 with a 95% bootstrap CI of [0.7717, 0.7865]; deployment checks 3/3 PASS.",
+   "measurable": "Calibration gap 0.0043 vs. <0.1 threshold; split-half PSI 0.0008 vs. <0.1 threshold.",
+   "achievable": "No further tuning required this cycle.",
+   "relevant": "Directly supports the underwriting-automation goal of Mega Project 1.",
+   "time_bound": "Verdict computed fresh on every run — re-check before each deployment cycle.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-01.2",
+   "priority": "Not ranked",
+   "title": "Close the data-quality gap on COMMONAREA_AVG",
+   "specific": "COMMONAREA_AVG is missing in 69.9% of 307,511 real applications, the single worst column in this run.",
+   "measurable": "Track missingness on this column at each future run; 69 columns currently have at least one missing value.",
+   "achievable": "Add or enforce a required capture field at intake, or source it from bureau data.",
+   "relevant": "It is one of the correlation-with-TARGET columns tracked in this notebook's EDA (top-3 |r|: {'EXT_SOURCE_3': 0.1789, 'EXT_SOURCE_2': 0.1605, 'EXT_SOURCE_1': 0.1553}).",
+   "time_bound": "Target: before the next underwriting policy review cycle.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-01.3",
+   "priority": "Not ranked",
+   "title": "Correct the DAYS_EMPLOYED sentinel-value anomaly upstream",
+   "specific": "55,374 / 307,511 rows (18.01%) carry the 365243 sentinel meaning 'not currently employed', currently patched to null in this notebook.",
+   "measurable": "Reduce reliance on the in-notebook patch by fixing the value at its source system.",
+   "achievable": "Coordinate with the data-intake team to flag unemployment explicitly rather than with a magic-number placeholder.",
+   "relevant": "DAYS_EMPLOYED-derived features feed the champion model; a source-level fix improves every downstream notebook that reuses this feature set (HYPER).",
+   "time_bound": "Target: next data-pipeline maintenance window.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-01.4",
+   "priority": "Not ranked",
+   "title": "Monitor false-alarm exposure against the review queue",
+   "specific": "$55,433,776 ($55.4M) of real holdout exposure is on applications the model flags as high-risk but that did not default (false positives).",
+   "measurable": "False-alarm exposure is 0.75x the real captured exposure — track this ratio on every run.",
+   "achievable": "Route false-alarm-adjacent decisions to manual review rather than auto-decline, using the 0.5 classification threshold documented in Assumptions.",
+   "relevant": "Balances the underwriting-automation goal against applicant experience.",
+   "time_bound": "Target: reassess after the next full-data run confirms this ratio at scale.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-02.1",
+   "priority": "Not ranked",
+   "title": "LightGBM meets the deployment-readiness bar",
+   "specific": "Holdout ROC-AUC 0.9523 with a 95% bootstrap CI of [0.9514, 0.9532]; deployment checks 3/3 PASS.",
+   "measurable": "Calibration gap 0.0111 vs. <0.1 threshold; split-half PSI 0.0001 vs. <0.1 threshold.",
+   "achievable": "No further tuning required this cycle.",
+   "relevant": "Directly supports the underwriting-automation goal of Mega Project 1.",
+   "time_bound": "Verdict computed fresh on every run — re-check before each deployment cycle.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-02.2",
+   "priority": "Not ranked",
+   "title": "18 new credit-history features materially deepen this model",
+   "specific": "Integrated 7 external-bureau features and 11 leave-one-out-safe servicing features from 5 additional real Home Credit tables — total feature count is now 48 (vs. the 30 used in the prior version of this notebook).",
+   "measurable": "Champion mean CV ROC-AUC: 0.9522.",
+   "achievable": "Track this metric on the next full-data run to confirm the real accuracy lift.",
+   "relevant": "Directly answers the standing instruction to integrate the relevant supplementary datasets for higher real model accuracy.",
+   "time_bound": "Confirm on next full real-data run.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-02.3",
+   "priority": "Not ranked",
+   "title": "Close the data-quality gap on RATE_INTEREST_PRIMARY",
+   "specific": "RATE_INTEREST_PRIMARY is missing in 99.7% of 1,413,701 real in-scope rows, the single worst column in this run.",
+   "measurable": "Track missingness on this column at each future run; 28 columns currently have at least one missing value.",
+   "achievable": "Add or enforce a required capture field at intake, or source it from another real table.",
+   "relevant": "It is one of the correlation-with-TARGET columns tracked in this notebook's EDA (top-3 |r|: {'DAYS_DECISION': 0.3607, 'CNT_PAYMENT': 0.2617, 'AMT_GOODS_PRICE': 0.2295}).",
+   "time_bound": "Target: before the next underwriting policy review cycle.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-02.4",
+   "priority": "Not ranked",
+   "title": "Monitor wrongly-flagged-approve volume against manual review capacity",
+   "specific": "$4,470,666,752 ($4.47B) of real holdout volume is on applications the model flags as approvable but that were really declined (false positives).",
+   "measurable": "Wrongly-flagged volume is 0.19x the real correctly-approved volume — track this ratio on every run.",
+   "achievable": "Route borderline-probability decisions to manual review rather than auto-approve, using the 0.5 classification threshold documented in Assumptions.",
+   "relevant": "Balances the underwriting-automation goal against real credit-risk exposure.",
+   "time_bound": "Target: reassess after the next full-data run confirms this ratio at scale.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-02.5",
+   "priority": "Not ranked",
+   "title": "This model now genuinely consumes Notebook 01's real default-risk signal",
+   "specific": "UPSTREAM_PD_FROM_NB01 (from Notebook 01's champion, LightGBM) matched 1,413,701 / 1,413,701 real in-scope rows (100.00%) and ranks #4 of 48 real features by mean |SHAP|.",
+   "measurable": "Champion mean CV ROC-AUC with this feature included: 0.9522.",
+   "achievable": "Compare against a re-run with this feature excluded on the next full-data run to quantify its real incremental lift.",
+   "relevant": "A genuine, real cross-problem interdependency between Problem 1 (default prediction) and Problem 2 (approval) -- subject to the explicit temporal-snapshot caveat above, which must stay disclosed alongside this feature wherever it is used.",
+   "time_bound": "Target: re-verify after either notebook's underlying model or feature set changes.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-03.1",
+   "priority": "Not ranked",
+   "title": "Problem 1's LightGBM model meets the scorecard deployment bar",
+   "specific": "Score AUC 0.8167 (95% bootstrap CI [0.8141, 0.8193]); deployment checks 4/4 PASS.",
+   "measurable": "Calibration gap 0.0118 vs. <0.1 threshold; split-half PSI 0.0000 vs. <0.1 threshold.",
+   "achievable": "No further tuning required this cycle.",
+   "relevant": "Directly supports real-time credit-score display in the underwriting-automation workflow.",
+   "time_bound": "Verdict computed fresh on every run — re-check before each deployment cycle.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-03.2",
+   "priority": "Not ranked",
+   "title": "Reduce the 14.3% thin-file population's reliance on application-only signal",
+   "specific": "44,020 of 307,511 real customers have zero bureau credit records and are scored on application fields alone.",
+   "measurable": "Track the thin-file share and its mean score gap vs. bureau-scored customers on every run.",
+   "achievable": "Consider Notebook 02's broader servicing-history feature set (POS_CASH/installments/credit_card) as an alternative-data signal for this specific population in a future cycle.",
+   "relevant": "Directly extends the standing instruction to integrate relevant supplementary datasets for accuracy, applied here to the thin-file sub-population specifically.",
+   "time_bound": "Target: evaluate alongside the next Mega Project 1 feature-harmonization pass.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-03.3",
+   "priority": "Not ranked",
+   "title": "'Very Poor' band concentrates the real default risk",
+   "specific": "Real default rate 25.00% in the 'Very Poor' band vs. 0.80% in 'Excellent'.",
+   "measurable": "$32,399,409,152 ($32.40B) of real portfolio volume sits in this highest-risk band.",
+   "achievable": "Route this band to enhanced manual review or tighter approval terms in the underwriting policy.",
+   "relevant": "Directly supports risk-tiered decisioning across the underwriting-automation workflow.",
+   "time_bound": "Target: incorporate into the next underwriting policy review cycle.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-04.1",
+   "priority": "Not ranked",
+   "title": "Repayment-capacity tiering meets the statistical-robustness bar",
+   "specific": "Chi-square p=2.132e-24, Cramer's V 0.0195 (95% bootstrap CI [0.0166, 0.0232]); 4/4 validation checks PASS.",
+   "measurable": "Split-half PSI 0.0001 vs. <0.1 threshold; tier monotonicity holds: True.",
+   "achievable": "No further tuning required this cycle.",
+   "relevant": "Directly supports risk-tiered underwriting decisions across Mega Project 1.",
+   "time_bound": "Verdict computed fresh on every run — re-check before each policy cycle.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-04.2",
+   "priority": "Not ranked",
+   "title": "'Weak' tier concentrates real repayment risk",
+   "specific": "Real default rate 8.70% in the 'Weak' tier (61,500 real applicants) vs. 7.20% in 'Strongest'.",
+   "measurable": "$43,589,067,232 ($43.59B) of real portfolio volume sits in this weakest tier.",
+   "achievable": "Route this tier to enhanced manual review or tighter approval terms.",
+   "relevant": "Directly supports risk-tiered decisioning in the underwriting-automation workflow.",
+   "time_bound": "Target: incorporate into the next underwriting policy review cycle.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-04.3",
+   "priority": "Not ranked",
+   "title": "1.8% of applicants exceed the CFPB 43% DTI benchmark",
+   "specific": "5,550 / 307,499 real applicants exceed the external CFPB QM DTI reference threshold; real default rate above this line is 8.34% vs. 8.07% below it.",
+   "measurable": "Track this rate and the default-rate gap on every future run.",
+   "achievable": "Consider this benchmark as a secondary, informational flag alongside (never replacing) the real data-driven repayment tiers above.",
+   "relevant": "Grounds this notebook's real internal segmentation against a widely-used external regulatory reference point.",
+   "time_bound": "Target: review alongside the next regulatory-compliance cycle.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-04.4",
+   "priority": "Not ranked",
+   "title": "Repayment-capacity tiers partially agree with Notebook 01's independent PD model",
+   "specific": "Cramer's V=0.0267 between REPAYMENT_TIER and Notebook 01's PD-risk band (chi2=875.00, p=6.142e-176); r(capacity ratio, PD)=-0.0217.",
+   "measurable": "Track this cross-model agreement metric on every run where both notebooks have been executed.",
+   "achievable": "Where the two measures diverge for a specific applicant, flag for manual underwriter review rather than trusting either measure alone.",
+   "relevant": "A genuine, real convergent-validity check between this notebook's statistical segmentation and Notebook 01's independently-trained ML model — directly answers whether these two real, separately-derived risk views of the same applicants actually agree.",
+   "time_bound": "Target: re-verify after either notebook's underlying model or feature set changes.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-05.1",
+   "priority": "Not ranked",
+   "title": "The client-type-vs-outcome association meets the statistical-robustness bar",
+   "specific": "Chi-square p=0, Cramer's V 0.1874 (95% bootstrap CI [0.1868, 0.1880]); 3/3 validation checks PASS.",
+   "measurable": "Split-half PSI 0.0000 vs. <0.1 threshold on the real funnel distribution.",
+   "achievable": "No further tuning required this cycle.",
+   "relevant": "Directly supports real cohort-aware underwriting policy across Mega Project 1.",
+   "time_bound": "Verdict computed fresh on every run — re-check before each policy cycle.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-05.2",
+   "priority": "Not ranked",
+   "title": "'HC' dominates real refusals",
+   "specific": "175,231 of 290,678 real Refused applications (60.3%) cite this real reason.",
+   "measurable": "Track this share and the overall refusal rate (17.40% of all applications) on every future run.",
+   "achievable": "Route this reject reason to a targeted underwriting-policy or intake-form review.",
+   "relevant": "Directly informs where policy or process changes would have the largest real effect.",
+   "time_bound": "Target: incorporate into the next underwriting policy review cycle.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-05.3",
+   "priority": "Not ranked",
+   "title": "2.5% of positive decisions go unused",
+   "specific": "Of 1,063,217 real positive decisions (Approved + Unused offer), 26,436 were never drawn down (real offer-utilization rate 97.51%).",
+   "measurable": "Track the offer-utilization rate on every future run as a real customer-experience signal.",
+   "achievable": "Investigate friction in the disbursement step for approved-but-unused offers.",
+   "relevant": "Directly supports the underwriting-automation goal of converting real approvals into real disbursed volume.",
+   "time_bound": "Target: review alongside the next customer-experience audit.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  },
+  {
+   "id": "MP1-05.4",
+   "priority": "Not ranked",
+   "title": "Historical outcomes read consistently with Notebook 01's independent, current PD model",
+   "specific": "Cramer's V=0.1002 between PD_RISK_BAND and historical NAME_CONTRACT_STATUS (chi2=42552.29, p=0) across 1,413,701 matched real rows.",
+   "measurable": "Track this real retrospective-consistency metric on every run where both notebooks have been executed.",
+   "achievable": "Where a real customer's current PD-risk band and their real historical refusal pattern diverge sharply, flag for manual underwriter review rather than trusting either signal alone.",
+   "relevant": "A genuine, real cross-model check between this notebook's real historical decision outcomes and Notebook 01's independently-trained ML model -- subject to the explicit temporal-snapshot caveat above.",
+   "time_bound": "Target: re-verify after either notebook's underlying model or feature set changes.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP1"
+  }
+ ],
+ "content_sha256": "cae3d41f257c5d0f44327564e71fa546749fae354c483a7977e56ac619cebac7",
+ "tables": {
+  "problems": {
+   "title": "Problems",
+   "source": "results_feed.problems + All-Problem Financial Impact",
+   "cols": [
+    "problem_id",
+    "unit",
+    "problem",
+    "method",
+    "verdict",
+    "verdict_group",
+    "checks",
+    "headline",
+    "financial_kind",
+    "financial_label",
+    "financial_usd"
+   ],
+   "rows": [
+    {
+     "problem_id": "MP1-01",
+     "unit": "MP1",
+     "problem": "Problem 1 - Credit Default Prediction",
+     "method": "LightGBM",
+     "verdict": "RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "13/13 PASS",
+     "headline": "Champion LightGBM, real holdout ROC-AUC 0.7795",
+     "financial_kind": "benefit",
+     "financial_label": "Real default losses prevented",
+     "financial_usd": 33300864.0
+    },
+    {
+     "problem_id": "MP1-02",
+     "unit": "MP1",
+     "problem": "Problem 2 - Loan Application Approval",
+     "method": "LightGBM",
+     "verdict": "RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "18/18 PASS",
+     "headline": "Champion LightGBM, real holdout ROC-AUC 0.9523 (95% CI [0.9514, 0.9532])",
+     "financial_kind": "benefit",
+     "financial_label": "Manual review cost avoided",
+     "financial_usd": 3198275.0
+    },
+    {
+     "problem_id": "MP1-03",
+     "unit": "MP1",
+     "problem": "Problem 3 - Credit Score Estimation",
+     "method": "Statistical/tiering analysis (no model trained)",
+     "verdict": "RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "11/11 PASS",
+     "headline": "Real score-AUC 0.8167 (95% CI [0.8141, 0.8193]), real median score 572",
+     "financial_kind": "benefit",
+     "financial_label": "Manual credit-scoring cost avoided",
+     "financial_usd": 922533.0
+    },
+    {
+     "problem_id": "MP1-04",
+     "unit": "MP1",
+     "problem": "Problem 4 - Repayment Capacity Analysis",
+     "method": "Statistical/tiering analysis (no model trained)",
+     "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "13/13 PASS",
+     "headline": "Real Cramér's V=0.020 (95% CI [0.017, 0.023]), tier/PD-band monotonicity HOLDS",
+     "financial_kind": "cost_context",
+     "financial_label": "Recommended investment: enhanced manual review for the weakest repayment-capacity tier (a proactive spend this analysis recommends, not a savings it produced)",
+     "financial_usd": 922500.0
+    },
+    {
+     "problem_id": "MP1-05",
+     "unit": "MP1",
+     "problem": "Problem 5 - Previous Application Outcomes",
+     "method": "Statistical/tiering analysis (no model trained)",
+     "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "13/13 PASS",
+     "headline": "Real offer utilization rate 97.5% across 1,036,781 real approved previous applications, client-type/outcome Cramér's V=0.187",
+     "financial_kind": "cost_context",
+     "financial_label": "Existing real operational cost of processing historical refused applications (informational context on today's process, not a cost this notebook avoided)",
+     "financial_usd": 2906780.0
+    }
+   ]
+  },
+  "scorecard": {
+   "title": "Documented checks scorecard",
+   "source": "saved workbooks",
+   "cols": [
+    "problem_id",
+    "unit",
+    "problem",
+    "met",
+    "total",
+    "all_met",
+    "source"
+   ],
+   "rows": [
+    {
+     "problem_id": "MP1-01",
+     "unit": "MP1",
+     "problem": "Problem 1 - Credit Default Prediction",
+     "met": 13,
+     "total": 13,
+     "all_met": true,
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "unit": "MP1",
+     "problem": "Problem 2 - Loan Application Approval",
+     "met": 18,
+     "total": 18,
+     "all_met": true,
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-03",
+     "unit": "MP1",
+     "problem": "Problem 3 - Credit Score Estimation",
+     "met": 11,
+     "total": 11,
+     "all_met": true,
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-04",
+     "unit": "MP1",
+     "problem": "Problem 4 - Repayment Capacity Analysis",
+     "met": 13,
+     "total": 13,
+     "all_met": true,
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-05",
+     "unit": "MP1",
+     "problem": "Problem 5 - Previous Application Outcomes",
+     "met": 13,
+     "total": 13,
+     "all_met": true,
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    }
+   ]
+  },
+  "named_checks": {
+   "title": "Named integrity checks",
+   "source": "notebook workbooks - sheet Integrity Checks",
+   "cols": [
+    "problem_id",
+    "check",
+    "result",
+    "source"
+   ],
+   "rows": [
+    {
+     "problem_id": "MP1-01",
+     "check": "target_is_binary",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-01",
+     "check": "no_leakage_columns",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-01",
+     "check": "holdout_size_matches_split",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-01",
+     "check": "champion_auc_above_random",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-01",
+     "check": "cv_fold_count_correct",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-01",
+     "check": "no_null_features_after_impute",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-01",
+     "check": "candidate_screen_is_top4",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-01",
+     "check": "cv_computed_for_top2_only",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-01",
+     "check": "champion_in_screened_top2",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-01",
+     "check": "shap_values_finite",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-01",
+     "check": "shap_feature_count_matches",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-01",
+     "check": "lime_explanations_computed",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-01",
+     "check": "cpu_thread_ceiling_applied_before_import",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "target_is_binary",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "no_leakage_columns",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "holdout_size_matches_split",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "champion_auc_above_random",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "cv_fold_count_correct",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "no_null_features_after_impute",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "join_scope_reported",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "credit_history_features_integrated",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "servicing_features_leave_one_out_nonnegative",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "candidate_screen_is_top4",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "cv_computed_for_top2_only",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "champion_in_screened_top2",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "shap_values_finite",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "shap_feature_count_matches",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "lime_explanations_computed",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "cpu_thread_ceiling_applied_before_import",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "upstream_pd_feature_integrated",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-02",
+     "check": "upstream_pd_matched_rows_positive",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-03",
+     "check": "upstream_model_loaded",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-03",
+     "check": "feature_set_matches_upstream",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-03",
+     "check": "all_customers_scored",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-03",
+     "check": "score_within_declared_range",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-03",
+     "check": "no_pd_out_of_bounds",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-03",
+     "check": "band_count_correct",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-03",
+     "check": "score_auc_above_random",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-03",
+     "check": "shap_values_finite",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-03",
+     "check": "shap_feature_count_matches",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-03",
+     "check": "lime_explanations_computed",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-03",
+     "check": "cpu_thread_ceiling_applied_before_import",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-04",
+     "check": "real_data_loaded",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-04",
+     "check": "required_columns_present",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-04",
+     "check": "tier_count_correct",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-04",
+     "check": "contingency_row_count_matches",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-04",
+     "check": "chi2_pvalue_in_bounds",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-04",
+     "check": "no_infinite_ratios",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-04",
+     "check": "ratio_undefined_population_excluded_not_silently_kept",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-04",
+     "check": "target_not_used_as_feature",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-04",
+     "check": "bootstrap_ci_computed",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-04",
+     "check": "cpu_thread_ceiling_applied_before_import",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-04",
+     "check": "pd_from_nb01_in_bounds",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-04",
+     "check": "pd_risk_band_count_correct",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-04",
+     "check": "pd_cross_chi2_pvalue_in_bounds",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-05",
+     "check": "real_data_loaded",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-05",
+     "check": "funnel_percentages_sum_to_one",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-05",
+     "check": "reject_reasons_within_refused_only",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-05",
+     "check": "offer_utilization_rate_in_bounds",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-05",
+     "check": "chi2_pvalue_in_bounds",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-05",
+     "check": "contingency_row_count_matches",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-05",
+     "check": "cohort_rates_in_bounds",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-05",
+     "check": "bootstrap_ci_computed",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-05",
+     "check": "psi_finite",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-05",
+     "check": "cpu_thread_ceiling_applied_before_import",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-05",
+     "check": "pd_from_nb01_in_bounds",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-05",
+     "check": "pd_risk_band_count_correct",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP1-05",
+     "check": "pd_cross_chi2_pvalue_in_bounds",
+     "result": "PASS",
+     "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    }
+   ]
+  },
+  "c_p01_calibration": {
+   "title": "P01 calibration by score decile",
+   "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Calibration by Decile",
+   "cols": [
+    "Score Decile",
+    "Mean Predicted",
+    "Actual Rate",
+    "N"
+   ],
+   "rows": [
+    {
+     "Score Decile": 0,
+     "Mean Predicted": 0.0117892418,
+     "Actual Rate": 0.0099718188,
+     "N": 4613
+    },
+    {
+     "Score Decile": 1,
+     "Mean Predicted": 0.0196095522,
+     "Actual Rate": 0.0164751788,
+     "N": 4613
+    },
+    {
+     "Score Decile": 2,
+     "Mean Predicted": 0.0266883122,
+     "Actual Rate": 0.0236339983,
+     "N": 4612
+    },
+    {
+     "Score Decile": 3,
+     "Mean Predicted": 0.0345161853,
+     "Actual Rate": 0.0325168003,
+     "N": 4613
+    },
+    {
+     "Score Decile": 4,
+     "Mean Predicted": 0.0440560458,
+     "Actual Rate": 0.0427053978,
+     "N": 4613
+    },
+    {
+     "Score Decile": 5,
+     "Mean Predicted": 0.056288499,
+     "Actual Rate": 0.053555941,
+     "N": 4612
+    },
+    {
+     "Score Decile": 6,
+     "Mean Predicted": 0.0736123782,
+     "Actual Rate": 0.0724040754,
+     "N": 4613
+    },
+    {
+     "Score Decile": 7,
+     "Mean Predicted": 0.0995283769,
+     "Actual Rate": 0.1014744146,
+     "N": 4612
+    },
+    {
+     "Score Decile": 8,
+     "Mean Predicted": 0.1465194597,
+     "Actual Rate": 0.1667027964,
+     "N": 4613
+    },
+    {
+     "Score Decile": 9,
+     "Mean Predicted": 0.2931512418,
+     "Actual Rate": 0.2878820724,
+     "N": 4613
+    }
+   ]
+  },
+  "c_p01_screening": {
+   "title": "P01 model screening ROC-AUC",
+   "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Model Screening (Top 4)",
+   "cols": [
+    "Model",
+    "Screen ROC-AUC",
+    "Fit Seconds",
+    "Advanced to CV"
+   ],
+   "rows": [
+    {
+     "Model": "RandomForest",
+     "Screen ROC-AUC": 0.7567723833,
+     "Fit Seconds": 12.52,
+     "Advanced to CV": "No"
+    },
+    {
+     "Model": "XGBoost",
+     "Screen ROC-AUC": 0.7797733601,
+     "Fit Seconds": 3.98,
+     "Advanced to CV": "Yes"
+    },
+    {
+     "Model": "CatBoost",
+     "Screen ROC-AUC": 0.7749942382,
+     "Fit Seconds": 6.78,
+     "Advanced to CV": "No"
+    },
+    {
+     "Model": "LightGBM",
+     "Screen ROC-AUC": 0.7791056424,
+     "Fit Seconds": 2.61,
+     "Advanced to CV": "Yes"
+    }
+   ]
+  },
+  "c_p01_shap": {
+   "title": "P01 top 12 features by mean |SH",
+   "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet SHAP Feature Importance",
+   "cols": [
+    "Feature",
+    "Mean |SHAP|"
+   ],
+   "rows": [
+    {
+     "Feature": "EXT_SOURCE_2",
+     "Mean |SHAP|": 0.3167877192
+    },
+    {
+     "Feature": "EXT_SOURCE_3",
+     "Mean |SHAP|": 0.2776638417
+    },
+    {
+     "Feature": "EXT_SOURCE_1",
+     "Mean |SHAP|": 0.1624109365
+    },
+    {
+     "Feature": "ANNUITY_TO_CREDIT_RATIO",
+     "Mean |SHAP|": 0.123352484
+    },
+    {
+     "Feature": "YEARS_EMPLOYED",
+     "Mean |SHAP|": 0.1139267121
+    },
+    {
+     "Feature": "INSTAL_PCT_LATE",
+     "Mean |SHAP|": 0.1110968411
+    },
+    {
+     "Feature": "CODE_GENDER",
+     "Mean |SHAP|": 0.1050020031
+    },
+    {
+     "Feature": "PREVAPP_MEAN_AMT_CREDIT",
+     "Mean |SHAP|": 0.0991688879
+    },
+    {
+     "Feature": "AMT_GOODS_PRICE",
+     "Mean |SHAP|": 0.0961684185
+    },
+    {
+     "Feature": "NAME_EDUCATION_TYPE",
+     "Mean |SHAP|": 0.095048815
+    },
+    {
+     "Feature": "BUREAU_AMT_CREDIT_SUM_TOTAL",
+     "Mean |SHAP|": 0.0808321689
+    },
+    {
+     "Feature": "PREVAPP_MEAN_AMT_ANNUITY",
+     "Mean |SHAP|": 0.0805434128
+    }
+   ]
+  },
+  "c_p03_bands": {
+   "title": "P03 real default rate by score ",
+   "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Band Validation",
+   "cols": [
+    "Score Band",
+    "Customers",
+    "Real Default Rate",
+    "Mean Score",
+    "Portfolio AMT_CREDIT"
+   ],
+   "rows": [
+    {
+     "Score Band": "Excellent",
+     "Customers": 61502,
+     "Real Default Rate": 0.0080485187,
+     "Mean Score": 608.1044457081,
+     "Portfolio AMT_CREDIT": 39059177472
+    },
+    {
+     "Score Band": "Fair",
+     "Customers": 61502,
+     "Real Default Rate": 0.0415921433,
+     "Mean Score": 572.3148619982,
+     "Portfolio AMT_CREDIT": 37869363200
+    },
+    {
+     "Score Band": "Good",
+     "Customers": 61502,
+     "Real Default Rate": 0.020779812,
+     "Mean Score": 587.3133054951,
+     "Portfolio AMT_CREDIT": 39152082944
+    },
+    {
+     "Score Band": "Poor",
+     "Customers": 61502,
+     "Real Default Rate": 0.083216806,
+     "Mean Score": 555.4823564581,
+     "Portfolio AMT_CREDIT": 35727056896
+    },
+    {
+     "Score Band": "Very Poor",
+     "Customers": 61503,
+     "Real Default Rate": 0.2500040648,
+     "Mean Score": 525.7817935979,
+     "Portfolio AMT_CREDIT": 32399409152
+    }
+   ]
+  },
+  "c_p05_funnel": {
+   "title": "P05 previous-application decisi",
+   "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Decision Funnel",
+   "cols": [
+    "Status",
+    "Count",
+    "Total AMT_Application",
+    "Total AMT_Credit",
+    "% of Total"
+   ],
+   "rows": [
+    {
+     "Status": "Approved",
+     "Count": 1036781,
+     "Total AMT_Application": 187208435811.0587,
+     "Total AMT_Credit": 210014492749.47,
+     "% of Total": 0.6207474012
+    },
+    {
+     "Status": "Canceled",
+     "Count": 316319,
+     "Total AMT_Application": 7189934501.744999,
+     "Total AMT_Credit": 7650825723.495,
+     "% of Total": 0.1893883059
+    },
+    {
+     "Status": "Refused",
+     "Count": 290678,
+     "Total AMT_Application": 96435481798.43999,
+     "Total AMT_Credit": 108042059666.79,
+     "% of Total": 0.174036381
+    },
+    {
+     "Status": "Unused offer",
+     "Count": 26436,
+     "Total AMT_Application": 1844194736.79,
+     "Total AMT_Credit": 1844809580.79,
+     "% of Total": 0.0158279119
+    }
+   ]
+  }
+ },
+ "data_source": {
+  "footer": "Data: Home Credit Default Risk (Kaggle) - figures read from the notebooks' saved workbooks | Same truth: every format of this report comes from one feed, content SHA-256 cae3d41f257c5d0f",
+  "about_title": "About the data",
+  "about": "Home Credit Default Risk (Kaggle competition data, Home Credit Group). The notebooks ran on the full data on the owner's laptop and saved their results as Excel workbooks; this report reads only those saved workbooks. The raw Kaggle files are not in the repository (competition terms) and nothing here is recomputed from them.",
+  "facts": [
+   {
+    "label": "Applications",
+    "value": "307,511"
+   },
+   {
+    "label": "Mega Projects",
+    "value": "5"
+   },
+   {
+    "label": "Problems",
+    "value": "25"
+   },
+   {
+    "label": "Saved workbooks read",
+    "value": "7"
+   }
+  ],
+  "table": {
+   "cols": [
+    "item",
+    "detail"
+   ],
+   "rows": [
+    {
+     "item": "Dataset",
+     "detail": "Home Credit Default Risk - Kaggle competition (https://www.kaggle.com/c/home-credit-default-risk)"
+    },
+    {
+     "item": "Scope",
+     "detail": "307,511 applications (application_train) and their bureau, previous-application and instalment history"
+    },
+    {
+     "item": "Source of truth",
+     "detail": "The notebooks' saved workbooks: 00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx; 01_mega_project_1_underwriting_approval/decision_engine/reports/mp1_executive_report.xlsx; 01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx; 01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx; 01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx; 01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx; 01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx"
+    },
+    {
+     "item": "Money",
+     "detail": "US dollars as the notebooks label them, shown in B/M/K shorthand next to the full figure"
+    },
+    {
+     "item": "Benefit figures",
+     "detail": "Illustrative run-rates from documented ASSUMPTION unit costs in each notebook - never added to cost context or portfolio scale"
+    },
+    {
+     "item": "Limitations",
+     "detail": "Historical competition data, one snapshot; Mega Project 4 notebooks did not save named integrity checks"
+    }
+   ]
+  }
+ }
+}

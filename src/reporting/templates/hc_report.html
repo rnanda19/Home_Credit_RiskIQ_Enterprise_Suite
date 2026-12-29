@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<!-- Interactive executive report template for the Home Credit RiskIQ Enterprise Suite (Emerald identity).
+     Layout and behaviour follow the Corporate Credit Risk IQ report templates (src/reporting/templates in
+     rnanda19/Corporate_Credit_RiskIQ_Enterprise_Platform); every number comes from the feed embedded below. -->
+<style>
+:root{
+  color-scheme: light;
+  --page:#f3f7f5; --surface:#ffffff; --surface-2:#f6faf8; --ink:#14201b; --ink-2:#55625c; --grid:#e3ebe7; --axis:#b9c6c0;
+  --border:rgba(6,40,28,.10); --shadow:0 1px 2px rgba(16,40,30,.06),0 8px 24px rgba(16,40,30,.06);
+  --s1:#0f9f6e; --s2:#65a30d; --s3:#0e7490; --s4:#b45309; --s5:#7c3aed; --muted:#94a3a0;
+  --good:#0a8f3c; --warning:#c98a04; --critical:#c62828;
+  --hero-a:#04291f; --hero-b:#064e3b; --hero-c:#0b7a57; --accent:#0f9f6e; --radius:14px;
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:#07110d; --surface:#0f1c17; --surface-2:#14241e; --ink:#e8f3ee; --ink-2:#9fb3aa; --grid:#21332c; --axis:#3a4f46;
+  --border:rgba(255,255,255,.10); --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.35);
+  --s1:#10b981; --s2:#a3e635; --s3:#22d3ee; --s4:#fbbf24; --s5:#c4b5fd; --muted:#6b7f77;
+  --good:#34d399; --warning:#fbbf24; --critical:#f87171; --accent:#10b981;
+  --hero-a:#020d09; --hero-b:#053b2c; --hero-c:#087453;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--ink);line-height:1.45;padding-bottom:34px}
+a{color:var(--accent)}
+.hero{position:relative;overflow:hidden;color:#fff;padding:34px 40px 30px;
+  background:linear-gradient(120deg,var(--hero-a),var(--hero-b),var(--hero-c),var(--hero-b));background-size:300% 300%;animation:flow 18s ease infinite}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(163,230,53,.18),transparent 45%);pointer-events:none}
+.hero h1{margin:0 0 6px;font-size:30px;font-weight:700;letter-spacing:-.01em;max-width:1000px}
+.hero p{margin:0;opacity:.9;max-width:980px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12.5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24)}
+.verdict{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 14px;border-radius:10px;font-weight:650;font-size:14px;background:#fff;color:#111;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.verdict .dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px}
+.topbtns{position:absolute;right:28px;top:24px;display:flex;gap:8px;z-index:2}
+.btn{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:9px;font:inherit;font-size:13px}
+.hero .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:2px;padding:0 28px;overflow-x:auto}
+nav.tabs a{padding:13px 14px;color:var(--ink-2);text-decoration:none;font-size:14px;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.filters{position:sticky;top:46px;z-index:19;background:color-mix(in srgb,var(--page) 88%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);padding:10px 28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.fgroup{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+label.t{font-size:12px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
+.pill{cursor:pointer;user-select:none;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink-2)}
+.pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+select.sel,input.q{font:inherit;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+input.q{min-width:240px}
+.inview{margin-left:auto;font-size:13px;color:var(--ink-2)}
+main{padding:22px 28px 60px;max-width:1500px;margin:0 auto}
+section{scroll-margin-top:110px;margin-bottom:34px}
+section>h2{font-size:19px;margin:0 0 4px}
+section>p.lead{margin:0 0 14px;color:var(--ink-2);max-width:1100px}
+.grid{display:grid;gap:14px}
+.k4{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.c2{grid-template-columns:repeat(auto-fit,minmax(480px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+.card h3{margin:0 0 2px;font-size:14.5px}
+.card .sub{font-size:12.5px;color:var(--ink-2);margin-bottom:8px}
+.kpi .lab{font-size:12.5px;color:var(--ink-2)}
+.kpi .val{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:4px 0 2px;word-break:break-word}
+.kpi .note{font-size:12px;color:var(--ink-2)}
+.status{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600}
+.status i{font-style:normal;width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:10px}
+.chart{width:100%;height:340px}
+table.dt{width:100%;border-collapse:collapse;font-size:13px}
+table.dt th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-weight:600;color:var(--ink-2);padding:8px 10px;border-bottom:1px solid var(--border);cursor:pointer;white-space:nowrap}
+table.dt td{padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:top;font-variant-numeric:tabular-nums}
+table.dt tr:hover td{background:var(--surface-2)}
+.tablewrap{max-height:460px;overflow:auto;border-radius:10px;border:1px solid var(--border)}
+.tools{display:flex;gap:8px;align-items:center;margin:0 0 8px;flex-wrap:wrap}
+.tag{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);color:var(--ink-2)}
+.recgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(480px,1fr))}
+.rec{position:relative;overflow:hidden}
+.rec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+.rec h4{margin:0 0 8px;font-size:15px}
+.smart{display:grid;grid-template-columns:30px 104px 1fr;gap:6px 10px;align-items:start;font-size:13px}
+.smart .ltr{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--hero-c)}
+.smart .nm{font-weight:600;padding-top:3px}.smart .tx{padding-top:3px}
+.callout{border-left:5px solid var(--s2)}
+.facts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.fact{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:9px 12px}
+.fact .l{font-size:11.5px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.03em}
+.fact .v{font-size:15px;font-weight:650;margin-top:2px}
+footer{padding:22px 28px;color:var(--ink-2);font-size:12.5px;border-top:1px solid var(--border);background:var(--surface)}
+.srcbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:6px 28px;font-size:12px;color:var(--ink-2);
+  background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--border);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:700px){.c2,.recgrid{grid-template-columns:1fr}.hero{padding:24px}.topbtns{position:static;margin-bottom:12px}}
+@media print{nav.tabs,.filters,.topbtns,.srcbar{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="topbtns"><button class="btn" id="themeBtn">Dark theme</button><button class="btn" onclick="window.print()">Print / PDF</button></div>
+  <h1 id="title"></h1>
+  <p id="subtitle"></p>
+  <div class="verdict" id="verdict"></div>
+  <div class="meta" id="meta"></div>
+</header>
+<nav class="tabs">
+  <a href="#overview">Overview</a><a href="#problems">Problems</a><a href="#scorecard">Checks scorecard</a><a href="#charts">Charts</a>
+  <a href="#recommendations">SMART actions</a><a href="#tables">Tables</a><a href="#source">Data source</a>
+</nav>
+<div class="filters">
+  <div class="fgroup"><label class="t">Unit</label><span id="fUnit"></span></div>
+  <div class="fgroup"><label class="t">Verdict</label><span id="fVerdict"></span></div>
+  <input class="q" id="q" placeholder="Search problems, checks, actions...">
+  <button class="btn" id="resetBtn">Reset filters</button>
+  <span class="inview" id="inview"></span>
+</div>
+<main>
+  <section id="overview"><h2>Overview</h2><p class="lead" id="headline"></p>
+    <div class="card callout" id="aboutCard" hidden></div>
+    <div class="grid k4" id="kpis" style="margin-top:14px"></div></section>
+  <section id="problems"><h2>Business problems</h2><p class="lead">Every problem with its method, verdict, documented checks and saved headline result. The filters above apply.</p>
+    <div class="card"><div id="tProblems"></div></div></section>
+  <section id="scorecard"><h2>Documented-checks scorecard</h2><p class="lead" id="scoreLead"></p>
+    <div class="grid c2"><div class="card"><h3>Checks met per problem</h3><div class="sub">Grey: documented checks; green: met (from the saved workbooks)</div><div class="chart" id="chScore"></div></div>
+    <div class="card"><h3>Checks</h3><div id="tScore"></div></div></div></section>
+  <section id="charts"><h2>Charts from the saved results</h2><p class="lead">Each chart is drawn from a table the notebooks saved; the source sheet is named under the title.</p>
+    <div class="grid c2" id="chartGrid"></div></section>
+  <section id="recommendations"><h2>SMART actions</h2><p class="lead">The Specific, Measurable, Achievable, Relevant and Time-bound actions the notebooks wrote, unchanged.</p>
+    <div class="tools"><span class="tag" id="recCount"></span></div><div class="recgrid" id="recGrid"></div></section>
+  <section id="tables"><h2>Tables</h2><div class="tools"><select class="sel" id="tblSel"></select><span class="tag" id="tblNote"></span></div><div class="card"><div id="tTable"></div></div></section>
+  <section id="source"><h2>Data source, definitions and limitations</h2><p class="lead" id="srcLead"></p><div class="card"><div id="tSource"></div></div></section>
+</main>
+<footer id="footer"></footer>
+<div class="srcbar" id="srcBar" hidden></div>
+<script>/*__ECHARTS__*/</script>
+<script>
+const D = /*__DATA__*/;
+const $ = s => document.querySelector(s);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = t => String(t??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const charts = {};
+const state = {unit:new Set(D.domains.unit), verdict:new Set(D.domains.verdict), q:""};
+function statusTag(t){ const m={good:["var(--good)","✓","Met"],warning:["var(--warning)","!","Watch"],critical:["var(--critical)","✕","Not met"]}[t]; return m?`<span class="status"><i style="background:${m[0]}">${m[1]}</i>${m[2]}</span>`:""; }
+function table(el, cols, rows, limit){ let sortK=null, asc=true;
+  const render=()=>{ let rs=rows; if(sortK!=null) rs=[...rs].sort((a,b)=>{const x=a[sortK],y=b[sortK]; return (x>y?1:x<y?-1:0)*(asc?1:-1);}); if(limit) rs=rs.slice(0,limit);
+    el.innerHTML=`<div class="tablewrap"><table class="dt"><thead><tr>${cols.map(c=>`<th data-k="${esc(c)}">${esc(c)}${sortK===c?(asc?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>${
+      rs.map(r=>`<tr>${cols.map(c=>`<td>${fmtCell(c,r[c])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    el.querySelectorAll("th").forEach(th=>th.onclick=()=>{ const k=th.dataset.k; asc = sortK===k ? !asc : true; sortK=k; render(); }); };
+  render(); }
+function fmtCell(c,v){ if(v===true||v==="PASS"||v==="Met") return statusTag("good"); if(v===false||v==="FAIL"||v==="Not met") return statusTag("critical");
+  if(typeof v==="number" && !Number.isInteger(v)) return Math.abs(v)<10? v.toFixed(4) : v.toLocaleString(undefined,{maximumFractionDigits:1});
+  if(typeof v==="number") return v.toLocaleString(); return esc(v); }
+function match(r){ const u=r.unit??r.Unit, v=r.verdict_group??r["Verdict group"];
+  if(u!=null && !state.unit.has(u)) return false; if(v!=null && !state.verdict.has(v)) return false;
+  return !state.q || Object.values(r).some(x=>String(x??"").toLowerCase().includes(state.q)); }
+function pills(el, key, vals){ el.innerHTML=vals.map(v=>`<span class="pill on" data-v="${esc(v)}">${esc(v)}</span>`).join("");
+  el.querySelectorAll(".pill").forEach(p=>p.onclick=()=>{ const s=state[key], v=p.dataset.v; if(s.has(v)&&s.size>1){s.delete(v);p.classList.remove("on");} else {s.add(v);p.classList.add("on");} update(); }); }
+function base(){ return {animationDuration:900, textStyle:{fontFamily:'system-ui,-apple-system,"Segoe UI",sans-serif', color:css("--ink")},
+  grid:{left:70, right:30, top:44, bottom:70, containLabel:false}, tooltip:{trigger:"axis", backgroundColor:css("--surface"), borderColor:css("--border"), textStyle:{color:css("--ink")}},
+  legend:{top:6, textStyle:{color:css("--ink-2")}}}; }
+function ax(extra){ return Object.assign({axisLine:{lineStyle:{color:css("--axis")}}, axisLabel:{color:css("--ink-2")}, splitLine:{lineStyle:{color:css("--grid")}}, nameTextStyle:{color:css("--ink-2")}}, extra); }
+function mk(id){ const el=document.getElementById(id); if(charts[id]) charts[id].dispose(); charts[id]=echarts.init(el); return charts[id]; }
+const PAL = () => ["--s1","--s2","--s3","--s4","--s5"].map(css);
+function drawCharts(){ const g=$("#chartGrid"); if(!g.dataset.built){ g.innerHTML=D.charts.map(c=>`<div class="card"><h3>${esc(c.title)}</h3><div class="sub">${esc(c.source)}</div><div class="chart" id="${c.id}"></div></div>`).join(""); g.dataset.built=1; }
+  D.charts.forEach(c=>{ const pal=PAL(); const pct=c.pct, f=v=>v==null?"n/a":pct?(100*v).toFixed(2)+"%":c.money?moneyFmt(v):(+v).toLocaleString(undefined,{maximumFractionDigits:4});
+    mk(c.id).setOption(Object.assign(base(),{color:pal, tooltip:Object.assign(base().tooltip,{valueFormatter:f}),
+      xAxis:ax({type:"category", data:c.x, axisLabel:{color:css("--ink-2"), rotate:c.x.length>5?30:0, interval:0, formatter:v=>String(v).length>18?String(v).slice(0,17)+"…":v}}),
+      yAxis:ax({type:"value", name:c.y_name||"", axisLabel:{color:css("--ink-2"), formatter:f}}),
+      series:c.series.map((s,i)=>({name:s.name, type:c.type==="line"?"line":"bar", data:s.data, smooth:true, barMaxWidth:34, itemStyle:{borderRadius:c.type==="line"?0:[4,4,0,0]}}))})); }); }
+function moneyFmt(v){ const a=Math.abs(v), s=v<0?"-":""; return a>=1e9? s+"$"+(a/1e9).toFixed(2)+"B" : a>=1e6? s+"$"+(a/1e6).toFixed(1)+"M" : a>=1e3? s+"$"+(a/1e3).toFixed(1)+"K" : s+"$"+a.toFixed(0); }
+function update(){
+  const P=D.problems.rows.filter(match), S=D.scorecard.rows.filter(match), R=(D.recommendations||[]).filter(match);
+  $("#inview").textContent=`${P.length} problem(s) · ${S.reduce((a,r)=>a+(r.met||0),0)} of ${S.reduce((a,r)=>a+(r.total||0),0)} checks · ${R.length} actions`;
+  const rec=P.filter(r=>r.verdict_group==="Recommended").length, cm=S.reduce((a,r)=>a+(r.met||0),0), ct=S.reduce((a,r)=>a+(r.total||0),0);
+  $("#kpis").innerHTML=[["Problems in view",P.length,"after the filters above"],["Recommended",`${rec} of ${P.length}`,"verdicts of the problems in view"],
+    ["Documented checks met",`${cm} of ${ct}`,"checks of the rows in view"],["SMART actions",R.length,"actions in view"]]
+    .map(([l,v,n])=>`<div class="card kpi"><div class="lab">${esc(l)}</div><div class="val">${esc(v)}</div><div class="note">${esc(n)}</div></div>`).join("");
+  table($("#tProblems"), D.problems.cols, P);
+  table($("#tScore"), D.scorecard.cols, S);
+  mk("chScore").setOption(Object.assign(base(),{legend:{show:false}, xAxis:ax({type:"category", data:S.map(r=>r.problem_id), axisLabel:{color:css("--ink-2"), rotate:S.length>8?45:0}}), yAxis:ax({type:"value", minInterval:1}),
+    series:[{type:"bar", data:S.map(r=>r.total), barGap:"-100%", barMaxWidth:30, itemStyle:{color:css("--grid")}},
+            {type:"bar", data:S.map(r=>({value:r.met, itemStyle:{color:r.met===r.total?css("--good"):css("--warning")}})), barMaxWidth:30, label:{show:true, position:"top", color:css("--ink-2"), formatter:p=>`${p.value}/${S[p.dataIndex].total}`}}]}));
+  const SM=[["specific","S","Specific"],["measurable","M","Measurable"],["achievable","A","Achievable"],["relevant","R","Relevant"],["time_bound","T","Time-bound"]];
+  $("#recCount").textContent=`${R.length} of ${(D.recommendations||[]).length} shown`;
+  $("#recGrid").innerHTML=R.map((r,i)=>`<div class="card rec" style="animation:rise .5s ease ${Math.min(i,10)*0.05}s both"><h4>${esc(r.id)} · ${esc(r.title)}</h4>
+    <div class="smart">${SM.map(([k,l,n])=>`<span class="ltr">${l}</span><span class="nm">${n}</span><span class="tx">${esc(r[k])}</span>`).join("")}</div>
+    ${r.evidence?`<div class="sub" style="margin-top:8px">Source: ${esc(r.evidence)}</div>`:""}</div>`).join("");
+}
+function header(){ $("#title").textContent=D.title; $("#subtitle").textContent=D.subtitle;
+  const t=D.verdict_tone, col={good:"var(--good)",warning:"var(--warning)",critical:"var(--critical)"}[t]||"var(--muted)";
+  $("#verdict").innerHTML=`<span class="dot" style="background:${col}">${t==="good"?"✓":t==="critical"?"✕":"!"}</span>${esc(D.verdict)}`;
+  $("#meta").innerHTML=D.meta.map(m=>`<span class="chip">${esc(m)}</span>`).join(""); $("#headline").textContent=D.headline;
+  $("#scoreLead").textContent=D.scorecard.note;
+  $("#footer").innerHTML=D.footer.map(x=>`<div>${esc(x)}</div>`).join("");
+  const S=D.data_source; if(S){ $("#srcBar").hidden=false; $("#srcBar").textContent=S.footer; $("#srcLead").textContent=S.about;
+    const ac=$("#aboutCard"); ac.hidden=false; ac.innerHTML=`<h3>${esc(S.about_title)}</h3><p>${esc(S.about)}</p><div class="facts">${S.facts.map(f=>`<div class="fact"><div class="l">${esc(f.label)}</div><div class="v">${esc(f.value)}</div></div>`).join("")}</div>`;
+    table($("#tSource"), S.table.cols, S.table.rows); }
+  pills($("#fUnit"),"unit",D.domains.unit); pills($("#fVerdict"),"verdict",D.domains.verdict);
+  const sel=$("#tblSel"); D.tables.forEach((t,i)=>sel.insertAdjacentHTML("beforeend",`<option value="${i}">${esc(t.title)}</option>`));
+  const showT=()=>{ const t=D.tables[+sel.value]; $("#tblNote").textContent=`${t.rows.length} rows · ${t.source}`; table($("#tTable"), t.cols, t.rows); };
+  sel.onchange=showT; if(D.tables.length) showT();
+  $("#q").oninput=e=>{ state.q=e.target.value.toLowerCase(); update(); };
+  $("#resetBtn").onclick=()=>{ state.unit=new Set(D.domains.unit); state.verdict=new Set(D.domains.verdict); state.q=""; $("#q").value=""; document.querySelectorAll(".pill").forEach(p=>p.classList.add("on")); update(); };
+  const tb=$("#themeBtn"); const setTheme=d=>{ document.documentElement.dataset.theme=d?"dark":"light"; tb.textContent=d?"Light theme":"Dark theme"; drawCharts(); update(); };
+  tb.onclick=()=>setTheme(document.documentElement.dataset.theme!=="dark");
+  if(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme="dark", tb.textContent="Light theme";
+}
+header(); drawCharts(); update();
+window.addEventListener("resize",()=>Object.values(charts).forEach(c=>c.resize()));
+</script>
+</body>
+</html>

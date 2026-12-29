@@ -36,10 +36,9 @@ OUT = ROOT / "docs" / "reports" / "consistency_report.md"
 # Generated reports that disagree with the saved results and cannot be regenerated here: their notebook reads the
 # Mega Projects' JSON summaries, which are git-ignored and exist only on the machine that ran the notebooks. Each is
 # listed with the notebook to re-run. Their conflicts are still reported; any conflict NOT listed here fails.
-REGENERATE_ON_LAPTOP = {
-    "docs/dashboards/mp4_executive_dashboard.html": "04_mega_project_4_delinquency_prevention/notebooks/06_mp4_executive_report.ipynb",
-    "docs/dashboards/00_suite_executive_dashboard.html": "00_executive_rollup_report/00_suite_executive_rollup.ipynb",
-}
+REGENERATE_ON_LAPTOP: dict[str, str] = {}
+# Resolved 2026-12-30: the Mega Project 4 and suite roll-up dashboards (an older run's figures) now forward to the
+# one-feed reports built from the saved results (scripts/build_report_packs.py SUPERSEDED; correction_register.csv).
 NUM = r"(-?\d[\d,]*\.?\d*)"
 
 
@@ -111,6 +110,8 @@ def kpis() -> list[KPI]:
             h("MP1", "04", r"V=(0\.\d+)"),
             3,
             r"Cram[ée]r's V\s?=?\s?(0\.\d+) \(95%",
+            # documents covering several problems also quote other problems' Cramer's V - anchor on the problem
+            r"Repayment Capacity Analysis.{0,160}?Cram[ée]r's V\s?=?\s?(0\.\d+) \(95%",
         ),
         KPI(
             "MP1-05",
@@ -315,18 +316,54 @@ def text_of(path: Path) -> str:
         parts = [p.text for p in d.paragraphs]
         parts += [c.text for t in d.tables for row in t.rows for c in row.cells]
         return "\n".join(parts)
+    if suf == ".pdf":
+        from pypdf import PdfReader
+
+        # line wraps inside a sentence become spaces so a KPI phrase split over two lines is still found
+        return re.sub(r"\s+", " ", " ".join(pg.extract_text() or "" for pg in PdfReader(str(path)).pages))
+    if suf == ".pptx":
+        from pptx import Presentation
+
+        parts = []
+        for slide in Presentation(str(path)).slides:
+            for shape in slide.shapes:
+                if shape.has_text_frame:
+                    parts.append(shape.text_frame.text)
+                if getattr(shape, "has_table", False) and shape.has_table:
+                    parts += [c.text for row in shape.table.rows for c in row.cells]
+        return re.sub(r"\s+", " ", "\n".join(parts))
     raw = path.read_text(encoding="utf-8", errors="replace")
     if suf == ".html":
+        # one-feed report packs render their text from the embedded "same truth" block - read that block too
+        rendered = ""
+        m = re.search(r"<script>\(function\(\)\{const S=(\{.*?\});const e=", raw, re.S)
+        if m:
+            import json
+
+            blk = json.loads(m.group(1).replace("<\\/", "</"))
+            rendered = "\n".join(
+                [f"{k['label']}: {k['value']} {k['note']}" for k in blk["kpis"]]
+                + [b for sec in blk["sections"] for b in [sec["title"], *sec["bullets"]]]
+                + blk["assumptions"]
+            )
+            foot = re.search(r'"footer":(\[[^\]]*\])', raw)
+            if foot:
+                rendered += "\n" + "\n".join(json.loads(foot.group(1)))
         raw = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", raw)
         raw = re.sub(r"(?s)<[^>]+>", " ", raw)
-        raw = htmllib.unescape(raw)
+        raw = htmllib.unescape(raw) + "\n" + rendered
     raw = raw.replace("**", "").replace("`", "")
     return re.sub(r"[ \t\u00a0]+", " ", raw)
 
 
 def check(text: str, kpi: KPI, multi: bool = False) -> tuple[str, list[str]]:
     pattern = (kpi.rollup or kpi.pattern) if multi else kpi.pattern
-    found = [next(g for g in m.groups() if g) for m in re.finditer(pattern, text) if any(m.groups())]
+    # a number cut short by a narrow table cell ("0.816...") is not a statement of the KPI
+    found = [
+        next(g for g in m.groups() if g)
+        for m in re.finditer(pattern, text)
+        if any(m.groups()) and not text[m.end() : m.end() + 3].startswith(("...", "\u2026"))
+    ]
     if not found:
         return "MISSING", []
     saved = kpi.value * kpi.scale
@@ -365,7 +402,24 @@ def _rollup_files(mp: str) -> list[tuple[str, Path]]:
     files = [(f"{mp} roll-up {n.split('.')[-1].upper()}", d / "decision_engine/reports" / n) for n in names]
     files += [(f"{mp} roll-up {n.split('.')[-1].upper()} (sample_reports)", d / "sample_reports" / n) for n in names]
     files += [(f"{mp} roll-up HTML dashboard", ROOT / "docs/dashboards" / dash), (f"{mp} README", d / "README.md")]
+    files += _pack_files(mp)
     return [(f, p) for f, p in files if p.exists()]
+
+
+def _pack_files(unit: str) -> list[tuple[str, Path]]:
+    """The unit's one-feed report pack (scripts/build_report_packs.py): every format from the same feed."""
+    d = ROOT / "docs" / "reports" / unit
+    name = f"{unit}_Executive_Report"
+    return [
+        (f"{unit} pack {label}", d / sub / f"{name}.{ext}")
+        for label, sub, ext in (
+            ("Word", "word", "docx"),
+            ("Excel", "excel", "xlsx"),
+            ("PowerPoint", "powerpoint", "pptx"),
+            ("PDF", "pdf", "pdf"),
+            ("HTML", "html", "html"),
+        )
+    ]
 
 
 def _suite_files() -> list[tuple[str, Path]]:
@@ -378,7 +432,7 @@ def _suite_files() -> list[tuple[str, Path]]:
         ("Suite README", base / "README.md"),
         ("Root README", ROOT / "README.md"),
         ("GitHub Pages site", ROOT / "docs/index.html"),
-    ]
+    ] + _pack_files("SUITE")
     return [(f, p) for f, p in files if p.exists()]
 
 
@@ -439,7 +493,7 @@ def markdown(rows: list[Result]) -> str:
         "Mega Projects' JSON summaries exist (copy the new HTML to `docs/dashboards/`):",
         "",
     ]
-    lines += [f"- `{rep}` - re-run `{nb}`" for rep, nb in REGENERATE_ON_LAPTOP.items()]
+    lines += [f"- `{rep}` - re-run `{nb}`" for rep, nb in REGENERATE_ON_LAPTOP.items()] or ["None."]
     lines += ["", "## Conflicts", ""]
     conflicts = [(r, n, s) for r in rows for n, s in r.status.items() if s[0] == "CONFLICT"]
     if not conflicts:

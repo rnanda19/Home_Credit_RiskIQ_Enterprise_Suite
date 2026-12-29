@@ -1,0 +1,9 @@
+version,date,change,source
+2.3.0,2026-10-14,"Monitoring onboarding, full 15/15 load-test coverage, acceptance thresholds, resilience fix",CHANGELOG.md
+2.2.0,2026-10-14,"Dependency reproducibility, python-jose CVE fix, automated validation gate, monitoring automation, 2nd load-test service",CHANGELOG.md
+2.1.4,2026-09-08,Real MP2 Docker build fix + real production drift monitoring,CHANGELOG.md
+1.9.5,2026-09-01,"Mega Project 4 Notebook 6 built (no synthetic fixture, per 1.9.3's policy) — Mega Project 4 notebooks now complete (6/6)",CHANGELOG.md
+1.9.4,2026-09-01,"Mega Project 4 Problems 4-5 built (no synthetic fixture, per 1.9.3's policy) — all 5 problems now built",CHANGELOG.md
+1.9.3,2026-09-01,"Policy change: no more synthetic fixtures from Mega Project 4 Problem 3 onward, and Mega Project 4 Problem 3 built under it",CHANGELOG.md
+1.4.3,2026-09-01,"Fixed — two real bugs behind Mega Project 2's ""NOT YET STATISTICALLY ROBUST"" verdict, found while investigating the user's real 307,511-applicant run of Notebook 01",CHANGELOG.md
+1.0.1,2026-08-31,Fixed — misleading (not incorrect) executive-report verdict text,CHANGELOG.md

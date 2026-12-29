@@ -1,0 +1,138 @@
+{
+ "unit": "MP5",
+ "status": "documented thresholds and checks - not a frozen pre-registration",
+ "documented_checks": [
+  {
+   "problem_id": "MP5-01",
+   "check": "Problem 1 - Portfolio Cashflow Timing & Reliability",
+   "met": 8,
+   "total": 8,
+   "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+  },
+  {
+   "problem_id": "MP5-02",
+   "check": "Problem 2 - Cash-Flow-at-Risk (CFaR) Rolling Forecast",
+   "met": 8,
+   "total": 8,
+   "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+  },
+  {
+   "problem_id": "MP5-03",
+   "check": "Problem 3 - Retail Liquidity Coverage Proxy (RLCP)",
+   "met": 9,
+   "total": 9,
+   "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+  },
+  {
+   "problem_id": "MP5-04",
+   "check": "Problem 4 - Prepayment / Early-Repayment Behavior Segmentation",
+   "met": 7,
+   "total": 7,
+   "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+  },
+  {
+   "problem_id": "MP5-05",
+   "check": "Problem 5 - Macro Cashflow Stress Test",
+   "met": 6,
+   "total": 6,
+   "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+  },
+  {
+   "problem_id": "MP5 cross",
+   "check": "Cross-notebook: nb02_nb03_90d_cfar_identity",
+   "met": 1,
+   "total": 1,
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+  },
+  {
+   "problem_id": "MP5 cross",
+   "check": "Cross-notebook: nb02_nb05_relative_diff_recomputation_consistency",
+   "met": 1,
+   "total": 1,
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+  },
+  {
+   "problem_id": "MP5 cross",
+   "check": "Cross-notebook: nb01_nb05_collection_rate_reasonableness",
+   "met": 1,
+   "total": 1,
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+  },
+  {
+   "problem_id": "MP5 cross",
+   "check": "Cross-notebook: roi_timeline_cumulative_benefit_non_decreasing",
+   "met": 1,
+   "total": 1,
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+  }
+ ],
+ "monitoring_thresholds": {},
+ "notebook_assumptions": [
+  {
+   "notebook": "01",
+   "label": "TREASURY_MIN_ACCEPTABLE_DOLLAR_COLLECTION_RATE",
+   "value": "0.9",
+   "source_note": "Illustrative treasury/ALM planning benchmark (documented assumption, not measured, not a Home Credit-published figure): a portfolio collecting less than 90 cents on every real dollar scheduled is flagged for closer review."
+  },
+  {
+   "notebook": "02",
+   "label": "NEAR_TERM_SCHEDULED_CASH_PER_PERIOD",
+   "value": "5105013023.865",
+   "source_note": "Documented assumption, not measured: real Kaggle installments_payments.csv is a static historical extract with no row for a not-yet-scheduled installment, so near-term scheduled cash is assumed to continue at the mean of the most recent 3 real historical 30-day periods."
+  },
+  {
+   "notebook": "02",
+   "label": "N_MONTE_CARLO_DRAWS",
+   "value": "20000",
+   "source_note": "Real simulation size -- higher = a smoother real percentile estimate, no change to the underlying real historical distribution being resampled."
+  },
+  {
+   "notebook": "03",
+   "label": "MIN_REQUIRED_COVERAGE_RATIO",
+   "value": "0.85",
+   "source_note": "Illustrative treasury planning assumption (documented, not measured, not a Home Credit-published or regulatory figure): even in the stressed worst-case-5% scenario (Notebook 02's real CFaR), at least this fraction of real contractually scheduled cash must still be realized to avoid needing emergency funding. Distinct from Notebook 01's 0.90 benchmark, which applies to the REALIZED (actual, not stressed) collection rate."
+  },
+  {
+   "notebook": "04",
+   "label": "WINSORIZE_PERCENTILE",
+   "value": "0.01",
+   "source_note": "Real preprocessing choice (not a business assumption): the 1st/99th percentile clip applied to unbounded features before K-Means, computed only over applicants with real payment history."
+  },
+  {
+   "notebook": "04",
+   "label": "K_RANGE_MIN",
+   "value": "2",
+   "source_note": "Lower bound of the real, documented candidate range searched for the number of clusters."
+  },
+  {
+   "notebook": "04",
+   "label": "K_RANGE_MAX",
+   "value": "8",
+   "source_note": "Upper bound of the real, documented candidate range searched for the number of clusters."
+  },
+  {
+   "notebook": "04",
+   "label": "MIN_CLUSTER_FRACTION",
+   "value": "0.01",
+   "source_note": "Minimum real cluster size, as a fraction of the real with-history population, required for a candidate K to be considered stable enough to keep."
+  },
+  {
+   "notebook": "05",
+   "label": "Z_ADVERSE",
+   "value": "-1.644853626951473",
+   "source_note": "Standard-normal 95th-percentile value (a real mathematical fact, not fitted) -- same convention cited in Mega Project 2 / Notebook 04."
+  },
+  {
+   "notebook": "05",
+   "label": "Z_SEVERELY_ADVERSE",
+   "value": "-3.090232306167813",
+   "source_note": "Standard-normal 99.9th-percentile value (a real mathematical fact, not fitted) -- the same severity Basel's retail-IRB capital function is calibrated to [BCBS05]; same convention cited in Mega Project 2 / Notebook 04."
+  },
+  {
+   "notebook": "05",
+   "label": "MIN_REQUIRED_COVERAGE_RATIO",
+   "value": "0.85",
+   "source_note": "REUSED, unchanged, from Notebook 03 -- not a new assumption introduced by this notebook."
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "unit": "MP2",
+ "title": "Mega Project 2 - Regulatory Capital",
+ "content_sha256": "c63562d1c622b777730d1eaa8237565b2308cd388e995e2b8d7a867802968521",
+ "n_problems": 5,
+ "n_recommended": 5,
+ "annual_benefit_usd": 1076288.5,
+ "documented_checks_met": 44,
+ "documented_checks_total": 44,
+ "kpis": [
+  {
+   "label": "Problems recommended",
+   "value": "5 of 5 problems"
+  },
+  {
+   "label": "Documented checks met",
+   "value": "44 of 44"
+  },
+  {
+   "label": "Annual illustrative benefit",
+   "value": "$1.1M"
+  },
+  {
+   "label": "P01 Expected Loss & Capital Requirement",
+   "value": "$9.76B"
+  },
+  {
+   "label": "P02 Basel RWA Portfolio Analytics",
+   "value": "66.2%"
+  },
+  {
+   "label": "P03 Economic Capital & Unexpected Loss",
+   "value": "$9.92B"
+  },
+  {
+   "label": "P04 Macro Stress Testing",
+   "value": "$20.54B"
+  },
+  {
+   "label": "P05 Capital Concentration by Segment",
+   "value": "HHI=9031"
+  }
+ ],
+ "problems": [
+  {
+   "problem_id": "MP2-01",
+   "problem": "Problem 1 - Expected Loss & Capital Requirement",
+   "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "15/15 PASS",
+   "headline": "$9,756,908,313 ($9.76B) real Pillar-1 capital requirement",
+   "key_result": "$9.76B"
+  },
+  {
+   "problem_id": "MP2-02",
+   "problem": "Problem 2 - Basel RWA Portfolio Analytics",
+   "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "8/8 PASS",
+   "headline": "66.2% real portfolio RWA density",
+   "key_result": "66.2%"
+  },
+  {
+   "problem_id": "MP2-03",
+   "problem": "Problem 3 - Economic Capital & Unexpected Loss",
+   "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "7/7 PASS",
+   "headline": "$9,915,102,034 ($9.92B) real 99.9% Economic Capital (Monte Carlo)",
+   "key_result": "$9.92B"
+  },
+  {
+   "problem_id": "MP2-04",
+   "problem": "Problem 4 - Macro Stress Testing",
+   "verdict": "SCENARIO MECHANICS VALIDATED — RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "7/7 PASS",
+   "headline": "$20,536,046,971 ($20.54B) real Severely Adverse capital (+110.5% vs. baseline)",
+   "key_result": "$20.54B"
+  },
+  {
+   "problem_id": "MP2-05",
+   "problem": "Problem 5 - Capital Concentration by Segment",
+   "verdict": "CONCENTRATION METRICS VALIDATED — RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "5/5 PASS",
+   "headline": "HHI=9031 (Highly Concentrated) by NAME_CONTRACT_TYPE",
+   "key_result": "HHI=9031"
+  }
+ ]
+}

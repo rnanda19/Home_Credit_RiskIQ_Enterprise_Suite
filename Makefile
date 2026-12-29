@@ -2,7 +2,7 @@
 CODE = src tests scripts agents mlops orchestration docs/architecture demo $(wildcard 0*_mega_project_*/services) $(wildcard 0*_mega_project_*/tests)
 SERVICE ?= mp1-credit-default
 URL ?= http://127.0.0.1:8001
-.PHONY: help install dev lint format test check fixtures fingerprints up down smoke load k8s-validate register pipeline-plan pipeline monitor agent site platform clean
+.PHONY: help install dev lint format test check fixtures fingerprints up down smoke load k8s-validate register pipeline-plan pipeline monitor agent site reports governance platform clean
 
 help:            ## list the commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk 'BEGIN {FS=":.*## "}; {printf "  \033[32m%-15s\033[0m %s\n", $$1, $$2}'
@@ -31,6 +31,9 @@ check: lint test ## everything CI runs on Python code
 	python scripts/check_notebook_syntax.py
 	python scripts/build_site.py --check
 	python scripts/generate_platform.py --check
+	python scripts/build_report_packs.py --check
+	python scripts/build_governance.py --check
+	python scripts/check_report_consistency.py --no-write
 
 fixtures:        ## synthetic CI fixture bundles (NOT real models) for local container runs
 	python scripts/generate_ci_fixture_bundles.py
@@ -67,6 +70,15 @@ monitor:         ## schedule the monthly monitoring job with Prefect - keeps run
 
 agent:           ## start the MCP server for AI agents (stdio)
 	python agents/mcp_server.py
+
+reports:         ## one feed per unit -> Word, Excel, PowerPoint, PDF, HTML, Power BI pack (docs/reports/<unit>/)
+	python scripts/build_report_packs.py
+	python scripts/build_governance.py
+	python scripts/build_site.py
+	python scripts/check_report_consistency.py
+
+governance:      ## governance pack and platform config from what the repository holds
+	python scripts/build_governance.py
 
 site:            ## refresh the website, the README results and the architecture diagram
 	python docs/architecture/build_architecture.py

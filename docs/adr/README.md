@@ -9,3 +9,4 @@
 | [0005](0005-registry-alias-follows-verdict.md) | The MLflow alias follows each problem's saved governance verdict |
 | [0006](0006-one-worker-per-container.md) | One Uvicorn worker per container; scale with replicas |
 | [0007](0007-vectorised-reason-codes.md) | Score the request and all reason-code variants in one vectorised call |
+| [0008](0008-one-feed-every-format.md) | One feed per unit renders Word, Excel, PowerPoint, PDF, HTML and Power BI with one content hash |

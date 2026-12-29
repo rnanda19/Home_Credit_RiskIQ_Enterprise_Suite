@@ -1,0 +1,9 @@
+indicator,value,note
+Problems recommended,5 of 5 problems,deployment / analysis verdicts
+Documented checks met,44 of 44,integrity + cross-notebook checks
+Annual illustrative benefit,$1.1M,"$1,076,288.50 - ASSUMPTION-based unit costs"
+P01 Expected Loss & Capital Requirement,$9.76B,STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION
+P02 Basel RWA Portfolio Analytics,66.2%,STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION
+P03 Economic Capital & Unexpected Loss,$9.92B,STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION
+P04 Macro Stress Testing,$20.54B,SCENARIO MECHANICS VALIDATED — RECOMMENDED FOR PRODUCTION
+P05 Capital Concentration by Segment,HHI=9031,CONCENTRATION METRICS VALIDATED — RECOMMENDED FOR PRODUCTION

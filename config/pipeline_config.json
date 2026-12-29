@@ -1,0 +1,74 @@
+{
+ "description": "Run order of the 31 notebooks (orchestration/pipeline_flow.py) and where their results are saved.",
+ "notebook_order": [
+  "01_mega_project_1_underwriting_approval/notebooks/01_credit_default_prediction.ipynb",
+  "01_mega_project_1_underwriting_approval/notebooks/02_loan_application_approval.ipynb",
+  "01_mega_project_1_underwriting_approval/notebooks/03_credit_score_estimation.ipynb",
+  "01_mega_project_1_underwriting_approval/notebooks/04_repayment_capacity_analysis.ipynb",
+  "01_mega_project_1_underwriting_approval/notebooks/05_previous_application_outcomes.ipynb",
+  "01_mega_project_1_underwriting_approval/notebooks/06_mp1_executive_report.ipynb",
+  "02_mega_project_2_regulatory_capital/notebooks/01_expected_loss_capital_requirement.ipynb",
+  "02_mega_project_2_regulatory_capital/notebooks/02_basel_rwa_portfolio_analytics.ipynb",
+  "02_mega_project_2_regulatory_capital/notebooks/03_economic_capital_unexpected_loss.ipynb",
+  "02_mega_project_2_regulatory_capital/notebooks/04_macro_stress_testing.ipynb",
+  "02_mega_project_2_regulatory_capital/notebooks/05_capital_concentration_by_segment.ipynb",
+  "02_mega_project_2_regulatory_capital/notebooks/06_mp2_executive_report.ipynb",
+  "03_mega_project_3_risk_segmentation/notebooks/01_data_driven_risk_tier_construction.ipynb",
+  "03_mega_project_3_risk_segmentation/notebooks/02_credit_bureau_behavioral_segmentation.ipynb",
+  "03_mega_project_3_risk_segmentation/notebooks/03_repayment_behavior_segmentation.ipynb",
+  "03_mega_project_3_risk_segmentation/notebooks/04_revolving_credit_utilization_segmentation.ipynb",
+  "03_mega_project_3_risk_segmentation/notebooks/05_cross_axis_risk_return_synthesis.ipynb",
+  "03_mega_project_3_risk_segmentation/notebooks/06_mp3_executive_report.ipynb",
+  "04_mega_project_4_delinquency_prevention/notebooks/01_early_delinquency_risk_scoring.ipynb",
+  "04_mega_project_4_delinquency_prevention/notebooks/02_installment_payment_behavior_detection.ipynb",
+  "04_mega_project_4_delinquency_prevention/notebooks/03_revolving_credit_card_distress_early_warning.ipynb",
+  "04_mega_project_4_delinquency_prevention/notebooks/04_pos_cash_delinquency_trajectory.ipynb",
+  "04_mega_project_4_delinquency_prevention/notebooks/05_early_warning_intervention_ranking.ipynb",
+  "04_mega_project_4_delinquency_prevention/notebooks/06_mp4_executive_report.ipynb",
+  "05_mega_project_5_liquidity_cashflow/notebooks/01_portfolio_cashflow_timing_reliability.ipynb",
+  "05_mega_project_5_liquidity_cashflow/notebooks/02_cash_flow_at_risk_rolling_forecast.ipynb",
+  "05_mega_project_5_liquidity_cashflow/notebooks/03_retail_liquidity_coverage_proxy.ipynb",
+  "05_mega_project_5_liquidity_cashflow/notebooks/04_prepayment_early_repayment_segmentation.ipynb",
+  "05_mega_project_5_liquidity_cashflow/notebooks/05_macro_cashflow_stress_test.ipynb",
+  "05_mega_project_5_liquidity_cashflow/notebooks/06_mp5_executive_rollup.ipynb",
+  "00_executive_rollup_report/00_suite_executive_rollup.ipynb"
+ ],
+ "results": {
+  "MP1": "01_mega_project_1_underwriting_approval/decision_engine/reports/",
+  "MP2": "02_mega_project_2_regulatory_capital/decision_engine/reports/",
+  "MP3": "03_mega_project_3_risk_segmentation/decision_engine/reports/",
+  "MP4": "04_mega_project_4_delinquency_prevention/decision_engine/reports/",
+  "MP5": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/",
+  "SUITE": "00_executive_rollup_report/decision_engine/reports/"
+ },
+ "report_packs": "python scripts/build_report_packs.py -> docs/reports/<unit>/",
+ "consistency_check": "python scripts/check_report_consistency.py",
+ "runtime": "src/runtime/nb_runtime.py (WARP limits: thread caps, 92% CPU/RAM, 10-minute / 20 s thermal hold at 50 C)",
+ "mega_projects": {
+  "MP1": {
+   "folder": "01_mega_project_1_underwriting_approval",
+   "name": "Underwriting & Approval",
+   "question": "Who should be approved, at what score, and with how much repayment capacity?"
+  },
+  "MP2": {
+   "folder": "02_mega_project_2_regulatory_capital",
+   "name": "Regulatory Capital",
+   "question": "How much capital does the portfolio need under Basel Pillar 1, economic capital and stress?"
+  },
+  "MP3": {
+   "folder": "03_mega_project_3_risk_segmentation",
+   "name": "Risk Segmentation",
+   "question": "Which customer segments carry materially different default risk and capital?"
+  },
+  "MP4": {
+   "folder": "04_mega_project_4_delinquency_prevention",
+   "name": "Delinquency Prevention",
+   "question": "Which customers are drifting toward delinquency early enough to intervene?"
+  },
+  "MP5": {
+   "folder": "05_mega_project_5_liquidity_cashflow",
+   "name": "Liquidity & Cash Flow",
+   "question": "How reliable and how stressed are the portfolio's cash inflows?"
+  }
+ }
+}

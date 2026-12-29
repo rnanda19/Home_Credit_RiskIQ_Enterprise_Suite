@@ -1,0 +1,7 @@
+item,detail
+Dataset,Home Credit Default Risk - Kaggle competition (https://www.kaggle.com/c/home-credit-default-risk)
+Scope,"307,511 applications (application_train) and their bureau, previous-application and instalment history"
+Source of truth,The notebooks' saved workbooks: 00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx; 03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx; 03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_01_workbook.xlsx; 03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_02_workbook.xlsx; 03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_03_workbook.xlsx; 03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_04_workbook.xlsx; 03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_05_workbook.xlsx
+Money,"US dollars as the notebooks label them, shown in B/M/K shorthand next to the full figure"
+Benefit figures,Illustrative run-rates from documented ASSUMPTION unit costs in each notebook - never added to cost context or portfolio scale
+Limitations,"Historical competition data, one snapshot; Mega Project 4 notebooks did not save named integrity checks"

@@ -3,6 +3,41 @@
 All notable changes to this repository are documented here. Format loosely
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.5.0] - 2026-12-30
+
+### Corporate Credit Risk IQ features: one feed -> every format, unit layout, governance pack, roll-up
+
+- **One feed per unit, every format** (ADR 0008, from Corporate Credit Risk IQ ADR 0002): `scripts/build_report_packs.py`
+  builds one feed per Mega Project (MP1-MP5) and the suite roll-up from the saved workbooks only, and the vendored
+  `src/reporting/exec_report.py` (Emerald identity, content hash, >12-recommendation PowerPoint fix) renders Word,
+  Excel (tables + native charts), PowerPoint, PDF, an offline interactive HTML report (ECharts embedded, filters,
+  light/dark; template `src/reporting/templates/hc_report.html`) and a Power BI pack (EMPTY placeholder .pbix +
+  star-schema CSVs + build guide) into `docs/reports/<unit>/`, live on Pages. Every format prints the feed's content
+  SHA-256. Charts only from saved tables.
+- **Executive roll-up:** `00_executive_rollup_report/artifacts/` holds `MP1_rollup.json` ... `MP5_rollup.json` and
+  `SUITE_rollup_summary.json`; the roll-up's problem, recommendation, benefit and check totals equal the units
+  (checked by the generator and tested).
+- **Documented-checks scorecard:** 211 of 211 documented checks met (each notebook's saved integrity checks + 16
+  cross-notebook + 4 suite checks). The suite never froze acceptance criteria, so the set is labelled "documented
+  checks" in the README, site, reports and roll-up. Mega Project 4's notebooks saved no named integrity checks
+  (finding F02-F06).
+- **Unit layout:** every unit folder gained `config/<unit>_policy.json`, `artifacts/`, `docs/` and `models/` pointers
+  and `reports/README.md` (every format, live link); mapping in `PROJECT_STRUCTURE.md`.
+- **Governance pack** (`scripts/build_governance.py`, `--check` in CI): model inventory, findings register, evidence
+  ledger, data dictionary (service request schemas), provenance log, policy change log, correction register,
+  integrity-check results and DQ scorecard (raw-data baselines: pending laptop run), environment packages; platform
+  `config/pipeline_config.json`, `data_contract.json`, `dq_rules.json`.
+- **Runtime:** `src/runtime/` (nb_runtime WARP limits, temperature monitor and sources) copied unchanged; notebooks
+  were not re-executed, so none imports it yet (optional snippet in its README).
+- **Consistency:** the checker now reads PDF and PowerPoint and the packs (27 formats per problem, 12 for the suite):
+  0 conflicts. The Mega Project 4 and suite roll-up notebook dashboards, which showed an older run's figures
+  (silhouette 0.5190, ROC-AUC 0.6571, lift 2.06x; 22/25 and $952.1M), now forward to the one-feed reports
+  (0.5181, 0.6570, 2.07x; 24/25 and $951.5M) - `governance/correction_register.csv` C03, C04.
+- **README / site:** "The 5 business problems" table, end-to-end workflow diagram, live-reports table (every unit x
+  every format), data and citation; site cards and reports page link every pack format.
+- **CI / tests:** report-pack and governance `--check`, a render of MP2 and the roll-up in every format, and
+  `tests/test_report_packs.py` (formats written, one hash across formats, roll-up equals units, offline HTML).
+
 ## [2.4.0] - 2026-12-29
 
 ### FraudShield v1.2.0 standard: hardened services, generated platform, signed releases, Emerald site

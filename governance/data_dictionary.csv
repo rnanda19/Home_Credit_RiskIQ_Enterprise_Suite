@@ -1,0 +1,16 @@
+field,type,rule,description,used_by
+AMT_INCOME_TOTAL,float,,"Real applicant annual income (required, > 0).",01_mega_project_1_underwriting_approval/services/repayment_capacity_service.py::RepaymentCapacityRequest
+AMT_ANNUITY,Optional[float],,Real requested loan annuity.,01_mega_project_1_underwriting_approval/services/repayment_capacity_service.py::RepaymentCapacityRequest
+AMT_CREDIT,Optional[float],,Real requested loan principal.,01_mega_project_1_underwriting_approval/services/repayment_capacity_service.py::RepaymentCapacityRequest
+BUREAU_AMT_CREDIT_SUM_DEBT_TOTAL,Optional[float],,Real existing bureau-reported debt total (0 if none on file).,01_mega_project_1_underwriting_approval/services/repayment_capacity_service.py::RepaymentCapacityRequest
+PD,float,ge=0.0 le=1.0,Real probability of default (0-1) -- from Mega Project 1's real champion model.,02_mega_project_2_regulatory_capital/services/capital_requirement_service.py::CapitalRequest
+AMT_CREDIT,float,gt=0.0,Real disbursed/approved credit amount -- used as this suite's disclosed EAD proxy (EAD_PROXY).,02_mega_project_2_regulatory_capital/services/capital_requirement_service.py::CapitalRequest
+NAME_CONTRACT_TYPE,str,,Real Home Credit field: 'Cash loans' or 'Revolving loans'.,02_mega_project_2_regulatory_capital/services/capital_requirement_service.py::CapitalRequest
+FLAG_OWN_REALTY,Optional[str],,Real Home Credit field: 'Y' or 'N'.,02_mega_project_2_regulatory_capital/services/capital_requirement_service.py::CapitalRequest
+FLAG_OWN_CAR,Optional[str],,Real Home Credit field: 'Y' or 'N'.,02_mega_project_2_regulatory_capital/services/capital_requirement_service.py::CapitalRequest
+PD,float,ge=0.0 le=1.0,"Real, unstressed probability of default (0-1).",02_mega_project_2_regulatory_capital/services/stress_testing_service.py::StressRequest
+AMT_CREDIT,float,gt=0.0,Real disbursed/approved credit amount (EAD proxy).,02_mega_project_2_regulatory_capital/services/stress_testing_service.py::StressRequest
+NAME_CONTRACT_TYPE,str,,Real Home Credit field: 'Cash loans' or 'Revolving loans'.,02_mega_project_2_regulatory_capital/services/stress_testing_service.py::StressRequest
+FLAG_OWN_REALTY,Optional[str],,,02_mega_project_2_regulatory_capital/services/stress_testing_service.py::StressRequest
+FLAG_OWN_CAR,Optional[str],,,02_mega_project_2_regulatory_capital/services/stress_testing_service.py::StressRequest
+PD,float,ge=0.0 le=1.0,Real probability of default (0-1) -- from Mega Project 1's real champion model.,03_mega_project_3_risk_segmentation/services/risk_tier_assignment_service.py::RiskTierRequest
