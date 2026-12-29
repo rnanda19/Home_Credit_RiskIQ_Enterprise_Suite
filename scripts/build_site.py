@@ -280,7 +280,8 @@ honest production verdicts and secured scoring services. Every number on this pa
 <a class="btn big" href="architecture.html">Architecture</a><a class="btn big" href="reports/">All reports</a>
 <a class="btn big" href="dashboards/00_suite_executive_dashboard.html">Suite dashboard</a></div></div></header>
 <section id="kpis"><div class="wrap"><h2>Headline results</h2>
-<p class="sub">From the saved workbooks - the same figures as the Word, Excel and HTML reports.</p>
+<p class="sub">From the saved workbooks - checked against every Word, Excel and HTML report
+(<a href="{repo}/blob/main/docs/reports/consistency_report.md">consistency report</a>).</p>
 <div class="kpis">{kpis}</div></div></section>
 <section id="projects"><div class="wrap"><h2>The five Mega Projects</h2>
 <p class="sub">Problem titles open each notebook's interactive dashboard; the Word and Excel files download from the repository.</p>

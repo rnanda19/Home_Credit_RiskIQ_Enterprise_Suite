@@ -58,11 +58,11 @@ Every figure below is read from the notebooks' saved workbooks; nothing here is 
 | MP3 | Problem 3 - Repayment Behavior Segmentation | **Not yet robust** | 9/9 PASS | 2 repayment segments, default rate 5.98%-8.40% |
 | MP3 | Problem 4 - Revolving Credit Utilization Segmentation | Recommended | 9/9 PASS | 8 utilization segments, default rate 5.42%-15.94% |
 | MP3 | Problem 5 - Cross-Axis Risk-Return Synthesis | Recommended | 6/6 PASS | Widest risk differentiation: Risk Tier (48.92% spread across 6 segments). capital-rate monotonicity by Risk Tier: HOLDS. |
-| MP4 | Problem 1 - Early Delinquency Risk Scoring | Recommended | 6/6 PASS | Champion random_forest, holdout ROC-AUC 0.6032 (95% CI [0.5952, 0.6113]), n_scope=291,643 |
-| MP4 | Problem 2 - Installment Payment Behavior Detection | Recommended | 5/5 PASS | k=4, silhouette=0.5181, 4 payment patterns, n_scope=291,643 |
-| MP4 | Problem 3 - Revolving/Credit-Card Distress Early Warning | Recommended | 6/6 PASS | Champion random_forest, holdout ROC-AUC 0.6570 (95% CI [0.6442, 0.6707]), n_scope=86,905 |
-| MP4 | Problem 4 - POS/Cash Loan Delinquency Trajectory | Recommended | 6/6 PASS | Champion random_forest, holdout ROC-AUC 0.5809 (95% CI [0.5728, 0.5883]), n_scope=289,444 |
-| MP4 | Problem 5 - Early-Warning Intervention Ranking | Recommended | 5/5 PASS | 4/4 signals combined, composite top-decile lift 2.07x vs. naive lift 1.05x, n_eval=289,444 |
+| MP4 | Problem 1 - Early Delinquency Risk Scoring | Recommended |  | Champion random_forest, holdout ROC-AUC 0.6032 (95% CI [0.5952, 0.6113]), n_scope=291,643 |
+| MP4 | Problem 2 - Installment Payment Behavior Detection | Recommended |  | k=4, silhouette=0.5181, 4 payment patterns, n_scope=291,643 |
+| MP4 | Problem 3 - Revolving/Credit-Card Distress Early Warning | Recommended |  | Champion random_forest, holdout ROC-AUC 0.6570 (95% CI [0.6442, 0.6707]), n_scope=86,905 |
+| MP4 | Problem 4 - POS/Cash Loan Delinquency Trajectory | Recommended |  | Champion random_forest, holdout ROC-AUC 0.5809 (95% CI [0.5728, 0.5883]), n_scope=289,444 |
+| MP4 | Problem 5 - Early-Warning Intervention Ranking | Recommended |  | 4/4 signals combined, composite top-decile lift 2.07x vs. naive lift 1.05x, n_eval=289,444 |
 | MP5 | Problem 1 - Portfolio Cashflow Timing & Reliability | Recommended | 8/8 PASS | 101.1% portfolio dollar collection rate (339,587 applicants) |
 | MP5 | Problem 2 - Cash-Flow-at-Risk (CFaR) Rolling Forecast | Recommended | 8/8 PASS | $14,324,059,698 ($14.32B) 90-day CFaR (5th pct) |
 | MP5 | Problem 3 - Retail Liquidity Coverage Proxy (RLCP) | Recommended | 9/9 PASS | 90-day RLCP = 1.10 (PASS) |
@@ -79,10 +79,12 @@ Notes on the figures:
 - **Mega Project 3, Problem 3** (repayment behaviour segmentation) is reported as *not yet statistically robust*:
   it fails its `cramers_v_ci_excludes_zero` significance gate, a separate, stricter check from its structural
   pipeline checks (which pass).
-- Mega Project 4's own executive workbook (`mp4_executive_report.xlsx`) carries headline figures from an earlier
-  run that differ in the fourth decimal (silhouette 0.5190 vs 0.5181, ROC-AUC 0.6571 vs 0.6570, lift 2.06x vs 2.07x);
-  the per-notebook workbooks and the suite rollup agree with each other and are used everywhere else. Re-running
-  Mega Project 4 notebook 06 refreshes it.
+- **Cross-format consistency** is checked by `scripts/check_report_consistency.py` (CI): every headline KPI of the
+  25 problems and the roll-ups is compared across the Excel workbooks, Word reports, HTML dashboards, model cards,
+  READMEs and the site ([consistency report](docs/reports/consistency_report.md)). Two generated dashboards predate
+  the saved results and need their notebook re-run on the machine that holds the notebooks' JSON summaries: the
+  Mega Project 4 roll-up dashboard (re-run `04_mega_project_4_delinquency_prevention/notebooks/06_mp4_executive_report.ipynb`)
+  and the suite roll-up dashboard (re-run `00_executive_rollup_report/00_suite_executive_rollup.ipynb`).
 
 ## Architecture
 

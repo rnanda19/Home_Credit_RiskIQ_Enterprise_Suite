@@ -144,3 +144,18 @@ def test_agent_tools_are_read_only_and_serve_saved_results():
     assert mcp_server.problem_result("mp1", "1")["checks"] == "13/13 PASS"
     assert "unreachable" in mcp_server.service_health("mp1-credit-default").get("error", "unreachable")
     assert "unknown service" in mcp_server.score("nope", {})["error"]
+
+
+def test_reports_agree_with_saved_results_across_formats():
+    """Every headline KPI matches the saved results in every format; only listed pending regenerations may differ."""
+    r = _run("scripts/check_report_consistency.py", "--no-write", "--quiet")
+    assert r.returncode == 0, r.stdout + r.stderr
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import check_report_consistency as crc
+
+    rows = crc.run()
+    assert len({row.bp for row in rows}) == 26
+    for row in rows:
+        for status, _ in row.status.values():
+            if status == "CONFLICT":
+                assert row.path in crc.REGENERATE_ON_LAPTOP

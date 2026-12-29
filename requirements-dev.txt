@@ -17,6 +17,7 @@ httpx
 requests
 pytest
 openpyxl
+python-docx
 pyyaml
 nbformat
 mcp>=2.4,<3
