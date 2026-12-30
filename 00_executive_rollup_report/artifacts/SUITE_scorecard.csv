@@ -1,0 +1,46 @@
+problem_id,unit,problem,met,total,all_met,source
+MP1-01,MP1,Problem 1 - Credit Default Prediction,13,13,True,01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks
+MP1-02,MP1,Problem 2 - Loan Application Approval,18,18,True,01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks
+MP1-03,MP1,Problem 3 - Credit Score Estimation,11,11,True,01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks
+MP1-04,MP1,Problem 4 - Repayment Capacity Analysis,13,13,True,01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks
+MP1-05,MP1,Problem 5 - Previous Application Outcomes,13,13,True,01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks
+MP2-01,MP2,Problem 1 - Expected Loss & Capital Requirement,15,15,True,02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup
+MP2-02,MP2,Problem 2 - Basel RWA Portfolio Analytics,8,8,True,02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup
+MP2-03,MP2,Problem 3 - Economic Capital & Unexpected Loss,7,7,True,02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup
+MP2-04,MP2,Problem 4 - Macro Stress Testing,7,7,True,02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup
+MP2-05,MP2,Problem 5 - Capital Concentration by Segment,5,5,True,02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup
+MP3-01,MP3,Problem 1 - Data-Driven Risk Tier Construction,10,10,True,03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup
+MP3-02,MP3,Problem 2 - Credit Bureau Behavioral Segmentation,9,9,True,03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup
+MP3-03,MP3,Problem 3 - Repayment Behavior Segmentation,9,9,True,03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup
+MP3-04,MP3,Problem 4 - Revolving Credit Utilization Segmentation,9,9,True,03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup
+MP3-05,MP3,Problem 5 - Cross-Axis Risk-Return Synthesis,6,6,True,03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup
+MP4-01,MP4,Problem 1 - Early Delinquency Risk Scoring,0,0,False,not recorded in the saved workbooks
+MP4-02,MP4,Problem 2 - Installment Payment Behavior Detection,0,0,False,not recorded in the saved workbooks
+MP4-03,MP4,Problem 3 - Revolving/Credit-Card Distress Early Warning,0,0,False,not recorded in the saved workbooks
+MP4-04,MP4,Problem 4 - POS/Cash Loan Delinquency Trajectory,0,0,False,not recorded in the saved workbooks
+MP4-05,MP4,Problem 5 - Early-Warning Intervention Ranking,0,0,False,not recorded in the saved workbooks
+MP5-01,MP5,Problem 1 - Portfolio Cashflow Timing & Reliability,8,8,True,05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks
+MP5-02,MP5,Problem 2 - Cash-Flow-at-Risk (CFaR) Rolling Forecast,8,8,True,05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks
+MP5-03,MP5,Problem 3 - Retail Liquidity Coverage Proxy (RLCP),9,9,True,05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks
+MP5-04,MP5,Problem 4 - Prepayment / Early-Repayment Behavior Segmentation,7,7,True,05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks
+MP5-05,MP5,Problem 5 - Macro Cashflow Stress Test,6,6,True,05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks
+MP2 cross,MP2,Cross-notebook: notebook_01_capital_matches_notebook_04_baseline,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP2 cross,MP2,Cross-notebook: notebook_01_capital_matches_notebook_03_closed_form_reference,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP3 cross,MP3,Cross-notebook: n_applicants_identical_across_all_available_notebooks,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP3 cross,MP3,Cross-notebook: notebook_01_default_rate_matches_notebook_05_synthesis_for_risk_tier,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP3 cross,MP3,Cross-notebook: notebook_02_default_rate_matches_notebook_05_synthesis_for_bureau_segment,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP3 cross,MP3,Cross-notebook: notebook_03_default_rate_matches_notebook_05_synthesis_for_repayment_segment,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP3 cross,MP3,Cross-notebook: notebook_04_default_rate_matches_notebook_05_synthesis_for_utilization_segment,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP4 cross,MP4,Cross-notebook: n_app_total_identical_across_available_notebooks_01_02_03_04,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP4 cross,MP4,Cross-notebook: nb05_signal_availability_matches_notebook_01_summary_presence_(nb01_installment_behavior),1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP4 cross,MP4,Cross-notebook: nb05_signal_availability_matches_notebook_02_summary_presence_(nb02_payment_pattern),1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP4 cross,MP4,Cross-notebook: nb05_signal_availability_matches_notebook_03_summary_presence_(nb03_revolving_distress),1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP4 cross,MP4,Cross-notebook: nb05_signal_availability_matches_notebook_04_summary_presence_(nb04_pos_cash_trajectory),1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP5 cross,MP5,Cross-notebook: nb02_nb03_90d_cfar_identity,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP5 cross,MP5,Cross-notebook: nb02_nb05_relative_diff_recomputation_consistency,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP5 cross,MP5,Cross-notebook: nb01_nb05_collection_rate_reasonableness,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP5 cross,MP5,Cross-notebook: roi_timeline_cumulative_benefit_non_decreasing,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+SUITE,SUITE,Suite consistency: suite_annual_benefit_matches_sum_of_each_mp_1yr_roi_entry,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Suite Consistency Checks
+SUITE,SUITE,Suite consistency: suite_roi_timeline_cumulative_benefit_non_decreasing,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Suite Consistency Checks
+SUITE,SUITE,Suite consistency: suite_problem_counts_sum_correctly,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Suite Consistency Checks
+SUITE,SUITE,Suite consistency: suite_financial_row_count_matches_problem_count,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Suite Consistency Checks

@@ -1,0 +1,91 @@
+{
+ "unit": "MP5",
+ "title": "Mega Project 5 - Liquidity & Cash Flow",
+ "content_sha256": "ee1c243e52323883cf6234d5fe0b44d6c3c5de26aa383784f284bb60aaf16dc2",
+ "n_problems": 5,
+ "n_recommended": 5,
+ "annual_benefit_usd": 339587.0,
+ "documented_checks_met": 42,
+ "documented_checks_total": 42,
+ "kpis": [
+  {
+   "label": "Problems recommended",
+   "value": "5 of 5 problems"
+  },
+  {
+   "label": "Documented checks met",
+   "value": "42 of 42"
+  },
+  {
+   "label": "Annual illustrative benefit",
+   "value": "$339.6K"
+  },
+  {
+   "label": "P01 Portfolio Cashflow Timing & Reliability",
+   "value": "101.1%"
+  },
+  {
+   "label": "P02 Cash-Flow-at-Risk (CFaR) Rolling Forecast",
+   "value": "$14.32B"
+  },
+  {
+   "label": "P03 Retail Liquidity Coverage Proxy (RLCP)",
+   "value": "RLCP = 1.10"
+  },
+  {
+   "label": "P04 Prepayment / Early-Repayment Behavior Segmentation",
+   "value": "Cramer's V=0.0312"
+  },
+  {
+   "label": "P05 Macro Cashflow Stress Test",
+   "value": "coverage = 0.98"
+  }
+ ],
+ "problems": [
+  {
+   "problem_id": "MP5-01",
+   "problem": "Problem 1 - Portfolio Cashflow Timing & Reliability",
+   "verdict": "RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "8/8 PASS",
+   "headline": "101.1% real portfolio dollar collection rate (339,587 applicants)",
+   "key_result": "101.1%"
+  },
+  {
+   "problem_id": "MP5-02",
+   "problem": "Problem 2 - Cash-Flow-at-Risk (CFaR) Rolling Forecast",
+   "verdict": "RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "8/8 PASS",
+   "headline": "$14,324,059,698 ($14.32B) real 90-day CFaR (5th pct)",
+   "key_result": "$14.32B"
+  },
+  {
+   "problem_id": "MP5-03",
+   "problem": "Problem 3 - Retail Liquidity Coverage Proxy (RLCP)",
+   "verdict": "RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "9/9 PASS",
+   "headline": "90-day RLCP = 1.10 (PASS)",
+   "key_result": "RLCP = 1.10"
+  },
+  {
+   "problem_id": "MP5-04",
+   "problem": "Problem 4 - Prepayment / Early-Repayment Behavior Segmentation",
+   "verdict": "RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "7/7 PASS",
+   "headline": "k=3 real prepayment segments, Cramer's V=0.0312 vs. TARGET",
+   "key_result": "Cramer's V=0.0312"
+  },
+  {
+   "problem_id": "MP5-05",
+   "problem": "Problem 5 - Macro Cashflow Stress Test",
+   "verdict": "RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "6/6 PASS",
+   "headline": "Severely Adverse 90-day coverage = 0.98 (REVIEW)",
+   "key_result": "coverage = 0.98"
+  }
+ ]
+}

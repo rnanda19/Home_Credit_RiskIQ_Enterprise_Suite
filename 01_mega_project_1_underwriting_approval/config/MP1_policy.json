@@ -1,0 +1,92 @@
+{
+ "unit": "MP1",
+ "status": "documented thresholds and checks - not a frozen pre-registration",
+ "documented_checks": [
+  {
+   "problem_id": "MP1-01",
+   "check": "Problem 1 - Credit Default Prediction",
+   "met": 13,
+   "total": 13,
+   "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+  },
+  {
+   "problem_id": "MP1-02",
+   "check": "Problem 2 - Loan Application Approval",
+   "met": 18,
+   "total": 18,
+   "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+  },
+  {
+   "problem_id": "MP1-03",
+   "check": "Problem 3 - Credit Score Estimation",
+   "met": 11,
+   "total": 11,
+   "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+  },
+  {
+   "problem_id": "MP1-04",
+   "check": "Problem 4 - Repayment Capacity Analysis",
+   "met": 13,
+   "total": 13,
+   "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+  },
+  {
+   "problem_id": "MP1-05",
+   "check": "Problem 5 - Previous Application Outcomes",
+   "met": 13,
+   "total": 13,
+   "source": "01_mega_project_1_underwriting_approval/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+  }
+ ],
+ "monitoring_thresholds": {
+  "mp1_01_config.json": {
+   "default_rate_swing_pp": 3.0,
+   "psi_watch": 0.1,
+   "psi_alert": 0.25
+  }
+ },
+ "notebook_assumptions": [
+  {
+   "notebook": "01",
+   "label": "CLASSIFICATION_THRESHOLD",
+   "value": "0.5",
+   "source_note": "Standard 0.5 decision boundary — same threshold used for precision/recall in Section 9"
+  },
+  {
+   "notebook": "01",
+   "label": "LGD_ASSUMPTION",
+   "value": "0.45",
+   "source_note": "Basel III Foundation IRB standardized Loss-Given-Default convention for unsecured retail exposure — applied only to CAPTURED (true-positive) exposure, never blended into the real exposure figures above"
+  },
+  {
+   "notebook": "02",
+   "label": "CLASSIFICATION_THRESHOLD",
+   "value": "0.5",
+   "source_note": "Standard 0.5 decision boundary — same threshold used for precision/recall above"
+  },
+  {
+   "notebook": "02",
+   "label": "AVG_PROCESSING_COST_PER_MANUAL_REVIEW",
+   "value": "25",
+   "source_note": "Illustrative operations-cost convention for a manual underwriting review — applied only to the false-alarm (FP) count, never blended into the real volume figures above"
+  },
+  {
+   "notebook": "03",
+   "label": "AVG_MANUAL_SCORING_COST_PER_CUSTOMER",
+   "value": "3",
+   "source_note": "Illustrative operations-cost convention for a manual credit-scoring review, applied only to the automated-scoring count, never blended into the real portfolio volume figures above"
+  },
+  {
+   "notebook": "04",
+   "label": "AVG_ENHANCED_REVIEW_COST_PER_APPLICANT",
+   "value": "15",
+   "source_note": "Illustrative operations-cost convention for an enhanced manual review of a weakest-tier applicant, applied only to that tier's count, never blended into the real portfolio volume figures above"
+  },
+  {
+   "notebook": "05",
+   "label": "AVG_REVIEW_COST_PER_REFUSED_APPLICATION",
+   "value": "10",
+   "source_note": "Illustrative operations-cost convention for processing a real refused application through to a final decision, applied only to the real refused count, never blended into the real volume figures above"
+  }
+ ]
+}

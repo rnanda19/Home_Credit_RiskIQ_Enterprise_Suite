@@ -1,0 +1,5 @@
+id,date,unit,where,old,new,why,pr
+C01,2026-12-29,MP4,README.md problems table (checks column),"6/6 PASS, 5/5 PASS, 6/6 PASS, 6/6 PASS, 5/5 PASS",blank (not recorded),Mega Project 4's saved workbooks hold no integrity-check counts (suite Full Problem Detail: N/A),#34
+C02,2026-12-29,MP4,04_.../decision_engine/reports/mp4_executive_report.docx and .xlsx,"silhouette 0.5190, ROC-AUC 0.6571, lift 2.06x (earlier run)","0.5181, 0.6570, 2.07x",Restored the consistent notebook output from sample_reports; notebook workbooks are the source of truth,#34
+C03,2026-12-30,MP4,docs/dashboards/mp4_executive_dashboard.html,"silhouette 0.5190, ROC-AUC 0.6571, lift 2.06x vs naive 1.04x","forwards to docs/reports/MP4 report: 0.5181, 0.6570, 2.07x vs 1.05x",Dashboard predated the saved results; replaced by the one-feed report built from the saved workbooks,section 12
+C04,2026-12-30,SUITE,docs/dashboards/00_suite_executive_dashboard.html,"22/25 recommended, $952,138,853 ($952.1M)","forwards to docs/reports/SUITE report: 24/25, $951,500,234 ($951.5M)",Dashboard predated the saved results; replaced by the one-feed report built from the saved workbooks,section 12

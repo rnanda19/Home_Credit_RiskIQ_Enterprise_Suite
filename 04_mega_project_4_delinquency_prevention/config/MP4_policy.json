@@ -1,0 +1,204 @@
+{
+ "unit": "MP4",
+ "status": "documented thresholds and checks - not a frozen pre-registration",
+ "documented_checks": [
+  {
+   "problem_id": "MP4-01",
+   "check": "Problem 1 - Early Delinquency Risk Scoring",
+   "met": 0,
+   "total": 0,
+   "source": "not recorded in the saved workbooks"
+  },
+  {
+   "problem_id": "MP4-02",
+   "check": "Problem 2 - Installment Payment Behavior Detection",
+   "met": 0,
+   "total": 0,
+   "source": "not recorded in the saved workbooks"
+  },
+  {
+   "problem_id": "MP4-03",
+   "check": "Problem 3 - Revolving/Credit-Card Distress Early Warning",
+   "met": 0,
+   "total": 0,
+   "source": "not recorded in the saved workbooks"
+  },
+  {
+   "problem_id": "MP4-04",
+   "check": "Problem 4 - POS/Cash Loan Delinquency Trajectory",
+   "met": 0,
+   "total": 0,
+   "source": "not recorded in the saved workbooks"
+  },
+  {
+   "problem_id": "MP4-05",
+   "check": "Problem 5 - Early-Warning Intervention Ranking",
+   "met": 0,
+   "total": 0,
+   "source": "not recorded in the saved workbooks"
+  },
+  {
+   "problem_id": "MP4 cross",
+   "check": "Cross-notebook: n_app_total_identical_across_available_notebooks_01_02_03_04",
+   "met": 1,
+   "total": 1,
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+  },
+  {
+   "problem_id": "MP4 cross",
+   "check": "Cross-notebook: nb05_signal_availability_matches_notebook_01_summary_presence_(nb01_installment_behavior)",
+   "met": 1,
+   "total": 1,
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+  },
+  {
+   "problem_id": "MP4 cross",
+   "check": "Cross-notebook: nb05_signal_availability_matches_notebook_02_summary_presence_(nb02_payment_pattern)",
+   "met": 1,
+   "total": 1,
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+  },
+  {
+   "problem_id": "MP4 cross",
+   "check": "Cross-notebook: nb05_signal_availability_matches_notebook_03_summary_presence_(nb03_revolving_distress)",
+   "met": 1,
+   "total": 1,
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+  },
+  {
+   "problem_id": "MP4 cross",
+   "check": "Cross-notebook: nb05_signal_availability_matches_notebook_04_summary_presence_(nb04_pos_cash_trajectory)",
+   "met": 1,
+   "total": 1,
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+  }
+ ],
+ "monitoring_thresholds": {
+  "mp4_03_config.json": {
+   "psi_watch": 0.1,
+   "psi_alert": 0.25,
+   "default_rate_swing_pp": 5.0
+  },
+  "mp4_04_config.json": {
+   "psi_watch": 0.1,
+   "psi_alert": 0.25,
+   "default_rate_swing_pp": 5.0
+  }
+ },
+ "notebook_assumptions": [
+  {
+   "notebook": "01",
+   "label": "random_seed",
+   "value": "42",
+   "source_note": "Fixed seed for reproducibility across every train/test split and model fit."
+  },
+  {
+   "notebook": "01",
+   "label": "test_size",
+   "value": "0.25",
+   "source_note": "Fraction of in-scope applicants held out for real, unbiased evaluation."
+  },
+  {
+   "notebook": "01",
+   "label": "n_bootstrap",
+   "value": "500",
+   "source_note": "Real resamples used for the holdout ROC-AUC 95% confidence interval."
+  },
+  {
+   "notebook": "01",
+   "label": "champion_model",
+   "value": "random_forest",
+   "source_note": "Selected by highest real mean 5-fold CV ROC-AUC among the top-2 screened candidates."
+  },
+  {
+   "notebook": "02",
+   "label": "random_seed",
+   "value": "42",
+   "source_note": "Fixed seed for KMeans initialization and bootstrap reproducibility."
+  },
+  {
+   "notebook": "02",
+   "label": "k_range",
+   "value": "3-7",
+   "source_note": "Candidate cluster counts tried; the real winner is chosen by highest silhouette score."
+  },
+  {
+   "notebook": "02",
+   "label": "min_cluster_fraction",
+   "value": "0.03",
+   "source_note": "Minimum real cluster size (as a fraction of scope) for a candidate k to be valid."
+  },
+  {
+   "notebook": "02",
+   "label": "n_bootstrap",
+   "value": "500",
+   "source_note": "Real resamples used for the Cramer's V 95% confidence interval."
+  },
+  {
+   "notebook": "03",
+   "label": "random_seed",
+   "value": "42",
+   "source_note": "Fixed seed for reproducibility across every train/test split and model fit."
+  },
+  {
+   "notebook": "03",
+   "label": "test_size",
+   "value": "0.25",
+   "source_note": "Fraction of in-scope applicants held out for real, unbiased evaluation."
+  },
+  {
+   "notebook": "03",
+   "label": "n_bootstrap",
+   "value": "500",
+   "source_note": "Real resamples used for the holdout ROC-AUC 95% confidence interval."
+  },
+  {
+   "notebook": "03",
+   "label": "champion_model",
+   "value": "random_forest",
+   "source_note": "Selected by highest real mean 5-fold CV ROC-AUC among the top-2 screened candidates."
+  },
+  {
+   "notebook": "04",
+   "label": "random_seed",
+   "value": "42",
+   "source_note": "Fixed seed for reproducibility across every train/test split and model fit."
+  },
+  {
+   "notebook": "04",
+   "label": "test_size",
+   "value": "0.25",
+   "source_note": "Fraction of in-scope applicants held out for real, unbiased evaluation."
+  },
+  {
+   "notebook": "04",
+   "label": "n_bootstrap",
+   "value": "500",
+   "source_note": "Real resamples used for the holdout ROC-AUC 95% confidence interval."
+  },
+  {
+   "notebook": "04",
+   "label": "champion_model",
+   "value": "random_forest",
+   "source_note": "Selected by highest real mean 5-fold CV ROC-AUC among the top-2 screened candidates."
+  },
+  {
+   "notebook": "05",
+   "label": "random_seed",
+   "value": "42",
+   "source_note": "Fixed seed for reproducibility."
+  },
+  {
+   "notebook": "05",
+   "label": "top_decile_fraction",
+   "value": "0.1",
+   "source_note": "Real fraction of the evaluation population compared as each method's 'top' outreach priority."
+  },
+  {
+   "notebook": "05",
+   "label": "n_signals_available",
+   "value": "4",
+   "source_note": "Real count of Problems 1-4's signals present on disk for this run (soft dependencies)."
+  }
+ ]
+}

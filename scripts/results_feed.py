@@ -164,12 +164,11 @@ def results() -> dict[str, Any]:
         "mp4_naive_lift": float(top_decile["naive_current_dpd"]["lift"]),
         "mp4_coverage": [{"problem": r["Problem"], "coverage": float(r["Coverage Fraction"])} for r in cov],
         "known_discrepancies": [
-            "Two generated HTML dashboards predate the saved results and must be regenerated on the machine that holds "
-            "the notebooks' JSON summaries: the Mega Project 4 roll-up dashboard (silhouette 0.5190, ROC-AUC 0.6571, "
-            "lift 2.06x vs 0.5181, 0.6570, 2.07x in the saved results) - re-run Mega Project 4 notebook 06; and the "
-            "suite roll-up dashboard (22/25 recommended, $952.1M vs 24/25, $951.5M) - "
-            "re-run the suite rollup notebook. "
-            "See docs/reports/consistency_report.md."
+            "Mega Project 4's own executive workbook (mp4_executive_report.xlsx) carries headline figures from an "
+            "earlier run that differ in the fourth decimal from its notebook workbooks and the suite roll-up; the "
+            "notebook workbooks win. Re-running Mega Project 4 notebook 06 on the laptop refreshes it. The two stale "
+            "HTML dashboards (MP4 and suite roll-up) were resolved on 2026-12-30: they forward to the one-feed reports "
+            "built from the saved results (governance/correction_register.csv)."
         ],
     }
 

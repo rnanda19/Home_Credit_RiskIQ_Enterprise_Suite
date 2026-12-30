@@ -1,0 +1,180 @@
+{
+ "unit": "MP3",
+ "status": "documented thresholds and checks - not a frozen pre-registration",
+ "documented_checks": [
+  {
+   "problem_id": "MP3-01",
+   "check": "Problem 1 - Data-Driven Risk Tier Construction",
+   "met": 10,
+   "total": 10,
+   "source": "03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup"
+  },
+  {
+   "problem_id": "MP3-02",
+   "check": "Problem 2 - Credit Bureau Behavioral Segmentation",
+   "met": 9,
+   "total": 9,
+   "source": "03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup"
+  },
+  {
+   "problem_id": "MP3-03",
+   "check": "Problem 3 - Repayment Behavior Segmentation",
+   "met": 9,
+   "total": 9,
+   "source": "03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup"
+  },
+  {
+   "problem_id": "MP3-04",
+   "check": "Problem 4 - Revolving Credit Utilization Segmentation",
+   "met": 9,
+   "total": 9,
+   "source": "03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup"
+  },
+  {
+   "problem_id": "MP3-05",
+   "check": "Problem 5 - Cross-Axis Risk-Return Synthesis",
+   "met": 6,
+   "total": 6,
+   "source": "03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup"
+  },
+  {
+   "problem_id": "MP3 cross",
+   "check": "Cross-notebook: n_applicants_identical_across_all_available_notebooks",
+   "met": 1,
+   "total": 1,
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+  },
+  {
+   "problem_id": "MP3 cross",
+   "check": "Cross-notebook: notebook_01_default_rate_matches_notebook_05_synthesis_for_risk_tier",
+   "met": 1,
+   "total": 1,
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+  },
+  {
+   "problem_id": "MP3 cross",
+   "check": "Cross-notebook: notebook_02_default_rate_matches_notebook_05_synthesis_for_bureau_segment",
+   "met": 1,
+   "total": 1,
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+  },
+  {
+   "problem_id": "MP3 cross",
+   "check": "Cross-notebook: notebook_03_default_rate_matches_notebook_05_synthesis_for_repayment_segment",
+   "met": 1,
+   "total": 1,
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+  },
+  {
+   "problem_id": "MP3 cross",
+   "check": "Cross-notebook: notebook_04_default_rate_matches_notebook_05_synthesis_for_utilization_segment",
+   "met": 1,
+   "total": 1,
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+  }
+ ],
+ "monitoring_thresholds": {
+  "mp3_02_config.json": {
+   "psi_watch": 0.1,
+   "psi_alert": 0.25,
+   "default_rate_swing_pp": 5.0
+  },
+  "mp3_04_config.json": {
+   "psi_watch": 0.1,
+   "psi_alert": 0.25,
+   "default_rate_swing_pp": 5.0
+  }
+ },
+ "notebook_assumptions": [
+  {
+   "notebook": "01",
+   "label": "N_TIERS_REQUESTED",
+   "value": "6",
+   "source_note": "Maximum real tiers the decision tree may produce (max_leaf_nodes) -- the ACHIEVED tier count can be fewer if the real data does not support more statistically useful splits; never forced."
+  },
+  {
+   "notebook": "01",
+   "label": "MIN_LEAF_FRACTION",
+   "value": "0.03",
+   "source_note": "Minimum real population fraction per tier (min_samples_leaf) -- prevents tiny, unstable tiers driven by a handful of real applicants."
+  },
+  {
+   "notebook": "02",
+   "label": "K_CHOSEN",
+   "value": "4",
+   "source_note": "Real number of behavioral clusters, chosen by the highest real silhouette score among candidates k=[3, 4, 5, 6, 7, 8] -- never fixed by hand."
+  },
+  {
+   "notebook": "02",
+   "label": "MIN_CLUSTER_FRACTION",
+   "value": "0.01",
+   "source_note": "Minimum real population fraction per cluster -- candidate k values producing a smaller real cluster are rejected before silhouette scoring."
+  },
+  {
+   "notebook": "02",
+   "label": "SILHOUETTE_SAMPLE_SIZE",
+   "value": "10000",
+   "source_note": "Real applicants sampled for the O(n^2) silhouette computation -- a real, standard scikit-learn mitigation for computational tractability at scale, not a change to the real clustering itself (KMeans still fits on all real applicants with bureau history)."
+  },
+  {
+   "notebook": "03",
+   "label": "K_CHOSEN",
+   "value": "2",
+   "source_note": "Real number of repayment-behavior clusters, chosen by the highest real silhouette score among candidates k=[2, 3, 4, 5, 6, 7, 8] -- never fixed by hand."
+  },
+  {
+   "notebook": "03",
+   "label": "MIN_CLUSTER_FRACTION",
+   "value": "0.01",
+   "source_note": "Minimum real population fraction per cluster -- candidate k values producing a smaller real cluster are rejected before silhouette scoring."
+  },
+  {
+   "notebook": "03",
+   "label": "SILHOUETTE_SAMPLE_SIZE",
+   "value": "10000",
+   "source_note": "Real applicants sampled for the O(n^2) silhouette computation -- a real, standard scikit-learn mitigation for computational tractability at scale, not a change to the real clustering itself (KMeans still fits on all real applicants with repayment history)."
+  },
+  {
+   "notebook": "03",
+   "label": "WINSORIZE_PERCENTILE",
+   "value": "0.01",
+   "source_note": "10 unbounded real features clipped to the 1st/99th percentile (computed over applicants with real repayment history only) before RobustScaler, so a small number of extreme real values cannot dominate the distance K-Means clusters on -- bounds, never invents, real values. See src/features/risk_segmentation_features.py."
+  },
+  {
+   "notebook": "04",
+   "label": "K_CHOSEN",
+   "value": "8",
+   "source_note": "Real number of revolving-credit-utilization clusters, chosen by the highest real silhouette score among candidates k=[2, 3, 4, 5, 6, 7, 8] -- never fixed by hand."
+  },
+  {
+   "notebook": "04",
+   "label": "MIN_CLUSTER_FRACTION",
+   "value": "0.01",
+   "source_note": "Minimum real population fraction per cluster (defaults to 1%, not 3%, per Notebook 03's real-data lesson) -- candidate k values producing a smaller real cluster are rejected before silhouette scoring."
+  },
+  {
+   "notebook": "04",
+   "label": "SILHOUETTE_SAMPLE_SIZE",
+   "value": "10000",
+   "source_note": "Real applicants sampled for the O(n^2) silhouette computation -- a real, standard scikit-learn mitigation for computational tractability at scale, not a change to the real clustering itself (KMeans still fits on all real applicants with revolving-credit history)."
+  },
+  {
+   "notebook": "04",
+   "label": "WINSORIZE_PERCENTILE",
+   "value": "0.01",
+   "source_note": "9 unbounded real features clipped to the 1st/99th percentile (computed over applicants with real revolving-credit history only) before StandardScaler, applied from the start per Notebook 03's real-data lesson -- bounds, never invents, real values. See src/features/risk_segmentation_features.py."
+  },
+  {
+   "notebook": "05",
+   "label": "AXES_AVAILABLE",
+   "value": "4",
+   "source_note": "Real segmentation axes actually joined into this synthesis (Risk Tier is always present; Bureau/Repayment/Utilization Segment are each an independent soft dependency on the corresponding earlier notebook's real output)."
+  },
+  {
+   "notebook": "05",
+   "label": "CAPITAL_AVAILABLE",
+   "value": "True",
+   "source_note": "Whether Mega Project 2 / Notebook 01's real capital output was found -- when False, this notebook still produces a complete real risk-only synthesis; the capital ('return') side of the risk-return view is simply omitted."
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+pattern,n_applicants,real_default_rate,pct_currently_late_streak,mean_current_streak_len
+Payment Pattern D,14118,0.129338,1.0,1.6388
+Payment Pattern B,53781,0.101783,0.001171,9.8898
+Payment Pattern A,197926,0.076993,0.0,14.9526
+Payment Pattern C,25818,0.051786,0.000155,77.6283

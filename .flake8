@@ -1,7 +1,7 @@
 [flake8]
 max-line-length = 120
 extend-ignore = E203, W503, E731
-exclude = .git, __pycache__, .ipynb_checkpoints, data, docs/reports, scripts/build_ipynb_mp4_06.py, scripts/pipeline_mp4_nb06.py
+exclude = .git, __pycache__, .ipynb_checkpoints, data, docs/reports, scripts/build_ipynb_mp4_06.py, scripts/pipeline_mp4_nb06.py, src/runtime
 per-file-ignores =
     # the HTML/CSS page templates keep long lines intact
     scripts/build_site.py: E501
@@ -9,6 +9,8 @@ per-file-ignores =
     scripts/generate_platform.py: E501
     scripts/service_registry.py: E501
     scripts/check_report_consistency.py: E501
+    scripts/build_report_packs.py: E501
+    scripts/build_governance.py: E501
     # services and tests put src/ on sys.path before importing the shared package
     */services/*.py: E402
     */tests/*.py: E402

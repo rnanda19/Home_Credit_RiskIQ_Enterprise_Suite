@@ -1,0 +1,9 @@
+indicator,value,note
+Problems recommended,4 of 5 problems,deployment / analysis verdicts
+Documented checks met,48 of 48,integrity + cross-notebook checks
+Annual illustrative benefit,$52.8M,"$52,803,356.03 - ASSUMPTION-based unit costs"
+P01 Data-Driven Risk Tier Construction,default rate 1.67%-50.59%,STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION
+P02 Credit Bureau Behavioral Segmentation,default rate 7.00%-12.37%,STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION
+P03 Repayment Behavior Segmentation,default rate 5.98%-8.40%,"NOT YET STATISTICALLY ROBUST — failed: cramers_v_ci_excludes_zero (a separate, stricter statistical-significance gate, distinct from the structural pipeline integrity checks reported elsewhere in this notebook's output)"
+P04 Revolving Credit Utilization Segmentation,default rate 5.42%-15.94%,STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION
+P05 Cross-Axis Risk-Return Synthesis,48.92% spread,SYNTHESIS VALIDATED — CAPITAL TRACKS RISK AS EXPECTED

@@ -1,0 +1,11 @@
+problem_id,unit,problem,met,total,all_met,source
+MP3-01,MP3,Problem 1 - Data-Driven Risk Tier Construction,10,10,True,03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup
+MP3-02,MP3,Problem 2 - Credit Bureau Behavioral Segmentation,9,9,True,03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup
+MP3-03,MP3,Problem 3 - Repayment Behavior Segmentation,9,9,True,03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup
+MP3-04,MP3,Problem 4 - Revolving Credit Utilization Segmentation,9,9,True,03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup
+MP3-05,MP3,Problem 5 - Cross-Axis Risk-Return Synthesis,6,6,True,03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup
+MP3 cross,MP3,Cross-notebook: n_applicants_identical_across_all_available_notebooks,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP3 cross,MP3,Cross-notebook: notebook_01_default_rate_matches_notebook_05_synthesis_for_risk_tier,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP3 cross,MP3,Cross-notebook: notebook_02_default_rate_matches_notebook_05_synthesis_for_bureau_segment,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP3 cross,MP3,Cross-notebook: notebook_03_default_rate_matches_notebook_05_synthesis_for_repayment_segment,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP3 cross,MP3,Cross-notebook: notebook_04_default_rate_matches_notebook_05_synthesis_for_utilization_segment,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP

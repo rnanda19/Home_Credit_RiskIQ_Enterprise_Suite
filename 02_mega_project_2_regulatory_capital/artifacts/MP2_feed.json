@@ -1,0 +1,680 @@
+{
+ "code": "MP2",
+ "title": "Mega Project 2 - Regulatory Capital",
+ "subtitle": "How much capital does the portfolio need under Basel Pillar 1, economic capital and stress?",
+ "verdict": "5 of 5 problems recommended - 44 of 44 documented checks met",
+ "verdict_tone": "good",
+ "meta": [
+  "Home Credit RiskIQ Enterprise Suite",
+  "Source: saved notebook workbooks",
+  "5 problems"
+ ],
+ "headline": "Mega Project 2 - Regulatory Capital: 5 of 5 problems recommended, 44 of 44 documented checks met, annual illustrative benefit $1.1M.",
+ "kpis": [
+  {
+   "label": "Problems recommended",
+   "value": "5 of 5 problems",
+   "note": "deployment / analysis verdicts",
+   "tone": "good"
+  },
+  {
+   "label": "Documented checks met",
+   "value": "44 of 44",
+   "note": "integrity + cross-notebook checks",
+   "tone": "good"
+  },
+  {
+   "label": "Annual illustrative benefit",
+   "value": "$1.1M",
+   "note": "$1,076,288.50 - ASSUMPTION-based unit costs"
+  },
+  {
+   "label": "P01 Expected Loss & Capital Requirement",
+   "value": "$9.76B",
+   "note": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P02 Basel RWA Portfolio Analytics",
+   "value": "66.2%",
+   "note": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P03 Economic Capital & Unexpected Loss",
+   "value": "$9.92B",
+   "note": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P04 Macro Stress Testing",
+   "value": "$20.54B",
+   "note": "SCENARIO MECHANICS VALIDATED — RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P05 Capital Concentration by Segment",
+   "value": "HHI=9031",
+   "note": "CONCENTRATION METRICS VALIDATED — RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  }
+ ],
+ "sections": [
+  {
+   "title": "MP2 summary",
+   "bullets": [
+    "Question: How much capital does the portfolio need under Basel Pillar 1, economic capital and stress?",
+    "5 of 5 problems recommended; documented checks met: 44 of 44.",
+    "Annual illustrative benefit run-rate $1.1M ($1,076,288.50), from documented ASSUMPTION unit costs (suite workbook, Mega Project Rollup).",
+    "Cross-notebook check notebook_01_capital_matches_notebook_04_baseline: PASS",
+    "Cross-notebook check notebook_01_capital_matches_notebook_03_closed_form_reference: PASS"
+   ],
+   "charts": [],
+   "tables": [
+    "problems"
+   ]
+  },
+  {
+   "title": "Problem 1 - Expected Loss & Capital Requirement",
+   "bullets": [
+    "Problem 1 - Expected Loss & Capital Requirement: $9,756,908,313 ($9.76B) real Pillar-1 capital requirement",
+    "Method: Basel retail-IRB Vasicek/ASRF closed-form capital function K(), applied to Mega Project 1's real champion PD",
+    "Verdict: STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 15/15 PASS (02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup)",
+    "Benefit: Avoided cost of manual/spreadsheet Basel capital-requirement calculation - $615,022.00 ($615.0K)",
+    "SMART action: Real-PD-based capital estimate meets the statistical-robustness bar"
+   ],
+   "charts": [],
+   "tables": []
+  },
+  {
+   "title": "Problem 2 - Basel RWA Portfolio Analytics",
+   "bullets": [
+    "Problem 2 - Basel RWA Portfolio Analytics: 66.2% real portfolio RWA density",
+    "Method: Real RWA density (RWA / EAD) analytics across real PD bands and real segment dimensions -- a pure analytical layer, trains no model",
+    "Verdict: STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 8/8 PASS (02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup)",
+    "Benefit: Avoided cost of manual segment-level RWA / Pillar-3 analytics - $307,511.00 ($307.5K)",
+    "SMART action: Portfolio RWA density meets the statistical-robustness bar"
+   ],
+   "charts": [
+    "docs/reports/MP2/charts/MP2_p02_band_density.png"
+   ],
+   "tables": [
+    "c_p02_band_density"
+   ]
+  },
+  {
+   "title": "Problem 3 - Economic Capital & Unexpected Loss",
+   "bullets": [
+    "Problem 3 - Economic Capital & Unexpected Loss: $9,915,102,034 ($9.92B) real 99.9% Economic Capital (Monte Carlo)",
+    "Method: Vectorized, batched Monte Carlo simulation of the same single-factor Vasicek model, cross-checked against the closed form",
+    "Verdict: STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 7/7 PASS (02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup)",
+    "Benefit: Avoided cost of periodic independent economic-capital (Monte Carlo) validation - $153,755.50 ($153.8K)",
+    "SMART action: Real Monte Carlo economic-capital estimate confirms Notebook 01's closed-form Basel capital requirement"
+   ],
+   "charts": [
+    "docs/reports/MP2/charts/MP2_three_lenses.png"
+   ],
+   "tables": [
+    "c_three_lenses"
+   ]
+  },
+  {
+   "title": "Problem 4 - Macro Stress Testing",
+   "bullets": [
+    "Problem 4 - Macro Stress Testing: $20,536,046,971 ($20.54B) real Severely Adverse capital (+110.5% vs. baseline)",
+    "Method: Same real Vasicek conditional-PD formula re-evaluated at documented adverse Z values (95th / 99.9th percentile)",
+    "Verdict: SCENARIO MECHANICS VALIDATED — RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 7/7 PASS (02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup)",
+    "Cost context: Real incremental capital required under Severely Adverse stress vs. Baseline (informational risk quantification, not a savings this notebook produced) - $10,779,138,657.86 ($10.78B)",
+    "SMART action: Real capital requirement under Severely Adverse stress is 110.5% above Baseline"
+   ],
+   "charts": [
+    "docs/reports/MP2/charts/MP2_p04_scenarios.png"
+   ],
+   "tables": [
+    "c_p04_scenarios"
+   ]
+  },
+  {
+   "title": "Problem 5 - Capital Concentration by Segment",
+   "bullets": [
+    "Problem 5 - Capital Concentration by Segment: HHI=9031 (Highly Concentrated) by NAME_CONTRACT_TYPE",
+    "Method: Herfindahl-Hirschman Index (HHI) of real capital shares across 5 real segment/geography dimensions",
+    "Verdict: CONCENTRATION METRICS VALIDATED — RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 5/5 PASS (02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup)",
+    "Cost context: Real capital exposure in the single most concentrated real dimension (NAME_CONTRACT_TYPE) -- informational, flags Pillar 2 concentration risk, not a savings - $9,756,908,312.96 ($9.76B)",
+    "SMART action: Real capital is highly concentrated by NAME_CONTRACT_TYPE"
+   ],
+   "charts": [
+    "docs/reports/MP2/charts/MP2_p05_hhi.png"
+   ],
+   "tables": [
+    "c_p05_hhi"
+   ]
+  },
+  {
+   "title": "Documented checks scorecard",
+   "bullets": [
+    "44 of 44 documented checks met.",
+    "documented checks - each notebook's own integrity checks and the roll-ups' cross-notebook and suite consistency checks, as saved in the workbooks. The suite never pre-registered (froze) acceptance criteria, so this is a set of documented checks, not a frozen-criteria set."
+   ],
+   "charts": [],
+   "tables": [
+    "scorecard"
+   ]
+  }
+ ],
+ "assumptions": [
+  "Benefit figures are ILLUSTRATIVE run-rates built from documented ASSUMPTION unit costs in each notebook; they are not booked savings.",
+  "BENEFIT, COST CONTEXT and PORTFOLIO SCALE are different kinds of number and are never added together.",
+  "Multi-year figures hold the run-rate flat (no growth, no compounding) - ASSUMPTION, as the roll-up workbooks state.",
+  "Charts are drawn only from tables the notebooks saved; anything that would need the raw Kaggle data is not drawn."
+ ],
+ "footer": [
+  "Mega Project 2 - Regulatory Capital - generated by scripts/build_report_packs.py from the saved workbooks (one feed for every format).",
+  "Repository: https://github.com/rnanda19/Home_Credit_RiskIQ_Enterprise_Suite",
+  "Same truth: every format of this report comes from one feed, content SHA-256 c63562d1c622b777"
+ ],
+ "capital_note": "",
+ "recommendations": [
+  {
+   "id": "MP2-01.1",
+   "priority": "Not ranked",
+   "title": "Real-PD-based capital estimate meets the statistical-robustness bar",
+   "specific": "Chi-square p=0, Cramer's V 0.3754 (95% bootstrap CI [0.3698, 0.3810]); 5/5 validation checks PASS.",
+   "measurable": "Total real EAD proxy $184,207,084,196 ($184.21B); Expected Loss $3,917,645,733 ($3.92B) (2.13%); Basel retail-IRB capital requirement $9,756,908,313 ($9.76B) (5.30%).",
+   "achievable": "No further tuning required this cycle.",
+   "relevant": "Directly informs Mega Project 2's downstream RWA analytics, economic-capital, stress-testing, and concentration notebooks, which all reuse this notebook's real per-applicant PD/EL/capital output rather than recomputing it.",
+   "time_bound": "Re-run after any Notebook 01 (MP1) retrain, or any LGD/correlation assumption update.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_01_workbook.xlsx - sheet SMART Insights",
+   "unit": "MP2"
+  },
+  {
+   "id": "MP2-02.1",
+   "priority": "Not ranked",
+   "title": "Portfolio RWA density meets the statistical-robustness bar",
+   "specific": "Chi-square p=0, Cramer's V 0.3754 (95% bootstrap CI [0.3698, 0.3810]); 3/3 validation checks PASS.",
+   "measurable": "Portfolio RWA density 66.21%; highest-density segment NAME_INCOME_TYPE=Unemployed (90.22%).",
+   "achievable": "No further tuning required this cycle.",
+   "relevant": "Identifies which real portfolio segments concentrate capital demand -- informs Problem 5 (Capital Concentration by Segment).",
+   "time_bound": "Re-run after any Notebook 01 (MP2) re-run or LGD/correlation assumption update.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_02_workbook.xlsx - sheet SMART Insights",
+   "unit": "MP2"
+  },
+  {
+   "id": "MP2-03.1",
+   "priority": "Not ranked",
+   "title": "Real Monte Carlo economic-capital estimate confirms Notebook 01's closed-form Basel capital requirement",
+   "specific": "99.9% Economic Capital (Monte Carlo): $9,915,102,034 ($9.92B) vs. closed-form capital requirement: $9,756,908,313 ($9.76B) (1.62% relative difference, tolerance 10%).",
+   "measurable": "Real VaR/Expected Shortfall/Economic Capital computed at 4 documented confidence levels from 50,000 real simulated draws.",
+   "achievable": "No further tuning required this cycle.",
+   "relevant": "Gives risk management a real loss DISTRIBUTION (VaR at multiple levels, Expected Shortfall) that Notebook 01's single closed-form number cannot provide, plus an independent numerical check on that closed-form number.",
+   "time_bound": "Re-run after any Notebook 01 (MP2) re-run or LGD/correlation assumption update.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_03_workbook.xlsx - sheet SMART Insights",
+   "unit": "MP2"
+  },
+  {
+   "id": "MP2-04.1",
+   "priority": "Not ranked",
+   "title": "Real capital requirement under Severely Adverse stress is 110.5% above Baseline",
+   "specific": "Baseline: $9,756,908,313 ($9.76B); Adverse: $13,811,041,323 ($13.81B) (+41.6%); Severely Adverse: $20,536,046,971 ($20.54B) (+110.5%).",
+   "measurable": "3 documented, cited macro scenarios evaluated over 307,511 real applicants in 0.12s.",
+   "achievable": "No further tuning required this cycle.",
+   "relevant": "Gives risk management a real, cited view of capital sensitivity to macro severity, using the exact same model and citations already established in Notebook 01/03 -- no new, unvalidated stress-testing methodology introduced.",
+   "time_bound": "Re-run after any Notebook 01 update or a documented revision to scenario severities.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_04_workbook.xlsx - sheet SMART Insights",
+   "unit": "MP2"
+  },
+  {
+   "id": "MP2-05.1",
+   "priority": "Not ranked",
+   "title": "Real capital is highly concentrated by NAME_CONTRACT_TYPE",
+   "specific": "HHI=9031 across 2 real segments (effective N=1.11); largest segment 'Cash loans' holds 94.9% of real capital.",
+   "measurable": "HHI computed for all 5 real dimensions available in this dataset in 0.58s.",
+   "achievable": "No further tuning required this cycle.",
+   "relevant": "Fills the concentration-risk gap Notebook 01's Pillar-1 closed form deliberately does not price (infinite-granularity assumption) -- a real Pillar-2-style view for risk management.",
+   "time_bound": "Re-run after any Notebook 01 update or a new real segment dimension becomes available.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_05_workbook.xlsx - sheet SMART Insights",
+   "unit": "MP2"
+  }
+ ],
+ "content_sha256": "c63562d1c622b777730d1eaa8237565b2308cd388e995e2b8d7a867802968521",
+ "tables": {
+  "problems": {
+   "title": "Problems",
+   "source": "results_feed.problems + All-Problem Financial Impact",
+   "cols": [
+    "problem_id",
+    "unit",
+    "problem",
+    "method",
+    "verdict",
+    "verdict_group",
+    "checks",
+    "headline",
+    "financial_kind",
+    "financial_label",
+    "financial_usd"
+   ],
+   "rows": [
+    {
+     "problem_id": "MP2-01",
+     "unit": "MP2",
+     "problem": "Problem 1 - Expected Loss & Capital Requirement",
+     "method": "Basel retail-IRB Vasicek/ASRF closed-form capital function K(), applied to Mega Project 1's real champion PD",
+     "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "15/15 PASS",
+     "headline": "$9,756,908,313 ($9.76B) real Pillar-1 capital requirement",
+     "financial_kind": "benefit",
+     "financial_label": "Avoided cost of manual/spreadsheet Basel capital-requirement calculation",
+     "financial_usd": 615022.0
+    },
+    {
+     "problem_id": "MP2-02",
+     "unit": "MP2",
+     "problem": "Problem 2 - Basel RWA Portfolio Analytics",
+     "method": "Real RWA density (RWA / EAD) analytics across real PD bands and real segment dimensions -- a pure analytical layer, trains no model",
+     "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "8/8 PASS",
+     "headline": "66.2% real portfolio RWA density",
+     "financial_kind": "benefit",
+     "financial_label": "Avoided cost of manual segment-level RWA / Pillar-3 analytics",
+     "financial_usd": 307511.0
+    },
+    {
+     "problem_id": "MP2-03",
+     "unit": "MP2",
+     "problem": "Problem 3 - Economic Capital & Unexpected Loss",
+     "method": "Vectorized, batched Monte Carlo simulation of the same single-factor Vasicek model, cross-checked against the closed form",
+     "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "7/7 PASS",
+     "headline": "$9,915,102,034 ($9.92B) real 99.9% Economic Capital (Monte Carlo)",
+     "financial_kind": "benefit",
+     "financial_label": "Avoided cost of periodic independent economic-capital (Monte Carlo) validation",
+     "financial_usd": 153755.5
+    },
+    {
+     "problem_id": "MP2-04",
+     "unit": "MP2",
+     "problem": "Problem 4 - Macro Stress Testing",
+     "method": "Same real Vasicek conditional-PD formula re-evaluated at documented adverse Z values (95th / 99.9th percentile)",
+     "verdict": "SCENARIO MECHANICS VALIDATED — RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "7/7 PASS",
+     "headline": "$20,536,046,971 ($20.54B) real Severely Adverse capital (+110.5% vs. baseline)",
+     "financial_kind": "cost_context",
+     "financial_label": "Real incremental capital required under Severely Adverse stress vs. Baseline (informational risk quantification, not a savings this notebook produced)",
+     "financial_usd": 10779138657.86
+    },
+    {
+     "problem_id": "MP2-05",
+     "unit": "MP2",
+     "problem": "Problem 5 - Capital Concentration by Segment",
+     "method": "Herfindahl-Hirschman Index (HHI) of real capital shares across 5 real segment/geography dimensions",
+     "verdict": "CONCENTRATION METRICS VALIDATED — RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "5/5 PASS",
+     "headline": "HHI=9031 (Highly Concentrated) by NAME_CONTRACT_TYPE",
+     "financial_kind": "cost_context",
+     "financial_label": "Real capital exposure in the single most concentrated real dimension (NAME_CONTRACT_TYPE) -- informational, flags Pillar 2 concentration risk, not a savings",
+     "financial_usd": 9756908312.96
+    }
+   ]
+  },
+  "scorecard": {
+   "title": "Documented checks scorecard",
+   "source": "saved workbooks",
+   "cols": [
+    "problem_id",
+    "unit",
+    "problem",
+    "met",
+    "total",
+    "all_met",
+    "source"
+   ],
+   "rows": [
+    {
+     "problem_id": "MP2-01",
+     "unit": "MP2",
+     "problem": "Problem 1 - Expected Loss & Capital Requirement",
+     "met": 15,
+     "total": 15,
+     "all_met": true,
+     "source": "02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup"
+    },
+    {
+     "problem_id": "MP2-02",
+     "unit": "MP2",
+     "problem": "Problem 2 - Basel RWA Portfolio Analytics",
+     "met": 8,
+     "total": 8,
+     "all_met": true,
+     "source": "02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup"
+    },
+    {
+     "problem_id": "MP2-03",
+     "unit": "MP2",
+     "problem": "Problem 3 - Economic Capital & Unexpected Loss",
+     "met": 7,
+     "total": 7,
+     "all_met": true,
+     "source": "02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup"
+    },
+    {
+     "problem_id": "MP2-04",
+     "unit": "MP2",
+     "problem": "Problem 4 - Macro Stress Testing",
+     "met": 7,
+     "total": 7,
+     "all_met": true,
+     "source": "02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup"
+    },
+    {
+     "problem_id": "MP2-05",
+     "unit": "MP2",
+     "problem": "Problem 5 - Capital Concentration by Segment",
+     "met": 5,
+     "total": 5,
+     "all_met": true,
+     "source": "02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup"
+    },
+    {
+     "problem_id": "MP2 cross",
+     "unit": "MP2",
+     "problem": "Cross-notebook: notebook_01_capital_matches_notebook_04_baseline",
+     "met": 1,
+     "total": 1,
+     "all_met": true,
+     "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+    },
+    {
+     "problem_id": "MP2 cross",
+     "unit": "MP2",
+     "problem": "Cross-notebook: notebook_01_capital_matches_notebook_03_closed_form_reference",
+     "met": 1,
+     "total": 1,
+     "all_met": true,
+     "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+    }
+   ]
+  },
+  "c_three_lenses": {
+   "title": "Capital under three lenses",
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet MP2 Three Lenses On Capital",
+   "cols": [
+    "Lens",
+    "Real Capital USD"
+   ],
+   "rows": [
+    {
+     "Lens": "Pillar-1 Baseline (Notebook 01)",
+     "Real Capital USD": 9756908312.956444
+    },
+    {
+     "Lens": "99.9% Economic Capital — Monte Carlo (Notebook 03)",
+     "Real Capital USD": 9915102033.659016
+    },
+    {
+     "Lens": "Adverse Stress (Notebook 04)",
+     "Real Capital USD": 13811041323.20481
+    },
+    {
+     "Lens": "Severely Adverse Stress (Notebook 04)",
+     "Real Capital USD": 20536046970.81691
+    }
+   ]
+  },
+  "c_p02_band_density": {
+   "title": "P02 RWA density by PD risk band",
+   "source": "02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_02_workbook.xlsx - sheet Band RWA Density",
+   "cols": [
+    "PD_RISK_BAND",
+    "n_applicants",
+    "total_ead",
+    "total_rwa",
+    "real_default_rate",
+    "rwa_density"
+   ],
+   "rows": [
+    {
+     "PD_RISK_BAND": "Lowest Risk",
+     "n_applicants": 154958,
+     "total_ead": 98123829723.0,
+     "total_rwa": 47402617449.42287,
+     "real_default_rate": 0.0185921346,
+     "rwa_density": 0.483089761
+    },
+    {
+     "PD_RISK_BAND": "Low Risk",
+     "n_applicants": 76559,
+     "total_ead": 45515699289.0,
+     "total_rwa": 33702367864.22978,
+     "real_default_rate": 0.0652046134,
+     "rwa_density": 0.7404558952
+    },
+    {
+     "PD_RISK_BAND": "Moderate Risk",
+     "n_applicants": 49270,
+     "total_ead": 27057014379.0,
+     "total_rwa": 25853253586.93687,
+     "real_default_rate": 0.1500710371,
+     "rwa_density": 0.9555102135
+    },
+    {
+     "PD_RISK_BAND": "High Risk",
+     "n_applicants": 19711,
+     "total_ead": 10073487892.5,
+     "total_rwa": 11317622015.2618,
+     "real_default_rate": 0.2931358125,
+     "rwa_density": 1.1235057942
+    },
+    {
+     "PD_RISK_BAND": "Highest Risk",
+     "n_applicants": 7013,
+     "total_ead": 3437052912.0,
+     "total_rwa": 3685492996.10427,
+     "real_default_rate": 0.5389990019,
+     "rwa_density": 1.0722828803
+    }
+   ]
+  },
+  "c_p04_scenarios": {
+   "title": "P04 capital requirement by scen",
+   "source": "02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_04_workbook.xlsx - sheet Scenario Results",
+   "cols": [
+    "scenario",
+    "z_shock",
+    "lgd_multiplier",
+    "mean_stressed_pd",
+    "total_expected_loss",
+    "total_rwa",
+    "total_capital_requirement",
+    "capital_rate_of_ead",
+    "capital_increase_vs_baseline_usd",
+    "capital_increase_vs_baseline_pct"
+   ],
+   "rows": [
+    {
+     "scenario": "Baseline",
+     "z_shock": 0.0,
+     "lgd_multiplier": 1.0,
+     "mean_stressed_pd": 0.0807204658,
+     "total_expected_loss": 3917645732.584665,
+     "total_rwa": 121961353911.9556,
+     "total_capital_requirement": 9756908312.956444,
+     "capital_rate_of_ead": 0.0529670634,
+     "capital_increase_vs_baseline_usd": 0.0,
+     "capital_increase_vs_baseline_pct": 0.0
+    },
+    {
+     "scenario": "Adverse",
+     "z_shock": -1.6449,
+     "lgd_multiplier": 1.0,
+     "mean_stressed_pd": 0.1638056866,
+     "total_expected_loss": 7657220283.666798,
+     "total_rwa": 172638016540.0601,
+     "total_capital_requirement": 13811041323.20481,
+     "capital_rate_of_ead": 0.0749756253,
+     "capital_increase_vs_baseline_usd": 4054133010.248367,
+     "capital_increase_vs_baseline_pct": 0.4155141035
+    },
+    {
+     "scenario": "Severely Adverse",
+     "z_shock": -3.0902,
+     "lgd_multiplier": 1.25,
+     "mean_stressed_pd": 0.296137501,
+     "total_expected_loss": 17092994555.5548,
+     "total_rwa": 256700587135.2114,
+     "total_capital_requirement": 20536046970.81691,
+     "capital_rate_of_ead": 0.111483481,
+     "capital_increase_vs_baseline_usd": 10779138657.86047,
+     "capital_increase_vs_baseline_pct": 1.1047699038
+    }
+   ]
+  },
+  "c_p05_hhi": {
+   "title": "P05 HHI points by dimension",
+   "source": "02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_05_workbook.xlsx - sheet HHI by Dimension",
+   "cols": [
+    "dimension",
+    "n_segments",
+    "total_capital",
+    "hhi_fraction",
+    "hhi_points",
+    "effective_n_segments",
+    "interpretation",
+    "largest_segment",
+    "largest_segment_share"
+   ],
+   "rows": [
+    {
+     "dimension": "CAPITAL_SEGMENT",
+     "n_segments": 4,
+     "total_capital": 9756908312.956444,
+     "hhi_fraction": 0.475941669,
+     "hhi_points": 4759.4166904572,
+     "effective_n_segments": 2.1010978131,
+     "interpretation": "Highly Concentrated",
+     "largest_segment": "Secured — Real Estate",
+     "largest_segment_share": 0.6498616269
+    },
+    {
+     "dimension": "NAME_INCOME_TYPE",
+     "n_segments": 8,
+     "total_capital": 9756908312.956444,
+     "hhi_fraction": 0.3693807557,
+     "hhi_points": 3693.8075573412,
+     "effective_n_segments": 2.7072336186,
+     "interpretation": "Highly Concentrated",
+     "largest_segment": "Working",
+     "largest_segment_share": 0.5284157545
+    },
+    {
+     "dimension": "NAME_EDUCATION_TYPE",
+     "n_segments": 5,
+     "total_capital": 9756908312.956444,
+     "hhi_fraction": 0.5693388604,
+     "hhi_points": 5693.3886043683,
+     "effective_n_segments": 1.7564232296,
+     "interpretation": "Highly Concentrated",
+     "largest_segment": "Secondary / secondary special",
+     "largest_segment_share": 0.7141922719
+    },
+    {
+     "dimension": "NAME_CONTRACT_TYPE",
+     "n_segments": 2,
+     "total_capital": 9756908312.956444,
+     "hhi_fraction": 0.9031189944,
+     "hhi_points": 9031.1899442079,
+     "effective_n_segments": 1.1072737991,
+     "interpretation": "Highly Concentrated",
+     "largest_segment": "Cash loans",
+     "largest_segment_share": 0.9489537807
+    },
+    {
+     "dimension": "REGION_RATING_CLIENT",
+     "n_segments": 3,
+     "total_capital": 9756908312.956444,
+     "hhi_fraction": 0.5591718366,
+     "hhi_points": 5591.7183663069,
+     "effective_n_segments": 1.788359024,
+     "interpretation": "Highly Concentrated",
+     "largest_segment": "2",
+     "largest_segment_share": 0.7197868542
+    }
+   ]
+  }
+ },
+ "data_source": {
+  "footer": "Data: Home Credit Default Risk (Kaggle) - figures read from the notebooks' saved workbooks | Same truth: every format of this report comes from one feed, content SHA-256 c63562d1c622b777",
+  "about_title": "About the data",
+  "about": "Home Credit Default Risk (Kaggle competition data, Home Credit Group). The notebooks ran on the full data on the owner's laptop and saved their results as Excel workbooks; this report reads only those saved workbooks. The raw Kaggle files are not in the repository (competition terms) and nothing here is recomputed from them.",
+  "facts": [
+   {
+    "label": "Applications",
+    "value": "307,511"
+   },
+   {
+    "label": "Mega Projects",
+    "value": "5"
+   },
+   {
+    "label": "Problems",
+    "value": "25"
+   },
+   {
+    "label": "Saved workbooks read",
+    "value": "7"
+   }
+  ],
+  "table": {
+   "cols": [
+    "item",
+    "detail"
+   ],
+   "rows": [
+    {
+     "item": "Dataset",
+     "detail": "Home Credit Default Risk - Kaggle competition (https://www.kaggle.com/c/home-credit-default-risk)"
+    },
+    {
+     "item": "Scope",
+     "detail": "307,511 applications (application_train) and their bureau, previous-application and instalment history"
+    },
+    {
+     "item": "Source of truth",
+     "detail": "The notebooks' saved workbooks: 00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx; 02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx; 02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_01_workbook.xlsx; 02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_02_workbook.xlsx; 02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_03_workbook.xlsx; 02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_04_workbook.xlsx; 02_mega_project_2_regulatory_capital/decision_engine/reports/notebook_05_workbook.xlsx"
+    },
+    {
+     "item": "Money",
+     "detail": "US dollars as the notebooks label them, shown in B/M/K shorthand next to the full figure"
+    },
+    {
+     "item": "Benefit figures",
+     "detail": "Illustrative run-rates from documented ASSUMPTION unit costs in each notebook - never added to cost context or portfolio scale"
+    },
+    {
+     "item": "Limitations",
+     "detail": "Historical competition data, one snapshot; Mega Project 4 notebooks did not save named integrity checks"
+    }
+   ]
+  }
+ }
+}

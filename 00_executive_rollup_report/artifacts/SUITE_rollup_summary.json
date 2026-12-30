@@ -1,0 +1,333 @@
+{
+ "suite": {
+  "unit": "SUITE",
+  "title": "Home Credit RiskIQ Enterprise Suite - Executive Roll-up",
+  "content_sha256": "bc42c0b0c71405aef526359a3ba77a31867ef842149c9813183a6dabdd178de5",
+  "n_problems": 25,
+  "n_recommended": 24,
+  "annual_benefit_usd": 951500233.58,
+  "documented_checks_met": 211,
+  "documented_checks_total": 211,
+  "kpis": [
+   {
+    "label": "Problems recommended",
+    "value": "24 of 25 problems"
+   },
+   {
+    "label": "Annual illustrative benefit",
+    "value": "$951.5M"
+   },
+   {
+    "label": "5-year cumulative (illustrative)",
+    "value": "$4.76B"
+   },
+   {
+    "label": "Documented checks met",
+    "value": "211 of 211"
+   },
+   {
+    "label": "MP1 Underwriting & Approval",
+    "value": "5 of 5 recommended"
+   },
+   {
+    "label": "MP2 Regulatory Capital",
+    "value": "5 of 5 recommended"
+   },
+   {
+    "label": "MP3 Risk Segmentation",
+    "value": "4 of 5 recommended"
+   },
+   {
+    "label": "MP4 Delinquency Prevention",
+    "value": "5 of 5 recommended"
+   },
+   {
+    "label": "MP5 Liquidity & Cash Flow",
+    "value": "5 of 5 recommended"
+   }
+  ],
+  "problems": [
+   {
+    "problem_id": "MP1-01",
+    "problem": "Problem 1 - Credit Default Prediction",
+    "verdict": "RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "13/13 PASS",
+    "headline": "Champion LightGBM, real holdout ROC-AUC 0.7795",
+    "key_result": "ROC-AUC 0.7795"
+   },
+   {
+    "problem_id": "MP1-02",
+    "problem": "Problem 2 - Loan Application Approval",
+    "verdict": "RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "18/18 PASS",
+    "headline": "Champion LightGBM, real holdout ROC-AUC 0.9523 (95% CI [0.9514, 0.9532])",
+    "key_result": "ROC-AUC 0.9523"
+   },
+   {
+    "problem_id": "MP1-03",
+    "problem": "Problem 3 - Credit Score Estimation",
+    "verdict": "RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "11/11 PASS",
+    "headline": "Real score-AUC 0.8167 (95% CI [0.8141, 0.8193]), real median score 572",
+    "key_result": "score-AUC 0.8167"
+   },
+   {
+    "problem_id": "MP1-04",
+    "problem": "Problem 4 - Repayment Capacity Analysis",
+    "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "13/13 PASS",
+    "headline": "Real Cramér's V=0.020 (95% CI [0.017, 0.023]), tier/PD-band monotonicity HOLDS",
+    "key_result": "Cramér's V=0.020"
+   },
+   {
+    "problem_id": "MP1-05",
+    "problem": "Problem 5 - Previous Application Outcomes",
+    "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "13/13 PASS",
+    "headline": "Real offer utilization rate 97.5% across 1,036,781 real approved previous applications, client-type/outcome Cramér's V=0.187",
+    "key_result": "utilization rate 97.5%"
+   },
+   {
+    "problem_id": "MP2-01",
+    "problem": "Problem 1 - Expected Loss & Capital Requirement",
+    "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "15/15 PASS",
+    "headline": "$9,756,908,313 ($9.76B) real Pillar-1 capital requirement",
+    "key_result": "$9.76B"
+   },
+   {
+    "problem_id": "MP2-02",
+    "problem": "Problem 2 - Basel RWA Portfolio Analytics",
+    "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "8/8 PASS",
+    "headline": "66.2% real portfolio RWA density",
+    "key_result": "66.2%"
+   },
+   {
+    "problem_id": "MP2-03",
+    "problem": "Problem 3 - Economic Capital & Unexpected Loss",
+    "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "7/7 PASS",
+    "headline": "$9,915,102,034 ($9.92B) real 99.9% Economic Capital (Monte Carlo)",
+    "key_result": "$9.92B"
+   },
+   {
+    "problem_id": "MP2-04",
+    "problem": "Problem 4 - Macro Stress Testing",
+    "verdict": "SCENARIO MECHANICS VALIDATED — RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "7/7 PASS",
+    "headline": "$20,536,046,971 ($20.54B) real Severely Adverse capital (+110.5% vs. baseline)",
+    "key_result": "$20.54B"
+   },
+   {
+    "problem_id": "MP2-05",
+    "problem": "Problem 5 - Capital Concentration by Segment",
+    "verdict": "CONCENTRATION METRICS VALIDATED — RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "5/5 PASS",
+    "headline": "HHI=9031 (Highly Concentrated) by NAME_CONTRACT_TYPE",
+    "key_result": "HHI=9031"
+   },
+   {
+    "problem_id": "MP3-01",
+    "problem": "Problem 1 - Data-Driven Risk Tier Construction",
+    "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "10/10 PASS",
+    "headline": "6 real data-driven risk tiers, real default rate 1.67%-50.59%",
+    "key_result": "default rate 1.67%-50.59%"
+   },
+   {
+    "problem_id": "MP3-02",
+    "problem": "Problem 2 - Credit Bureau Behavioral Segmentation",
+    "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "9/9 PASS",
+    "headline": "4 real bureau segment segments, real default rate 7.00%-12.37%",
+    "key_result": "default rate 7.00%-12.37%"
+   },
+   {
+    "problem_id": "MP3-03",
+    "problem": "Problem 3 - Repayment Behavior Segmentation",
+    "verdict": "NOT YET STATISTICALLY ROBUST — failed: cramers_v_ci_excludes_zero (a separate, stricter statistical-significance gate, distinct from the structural pipeline integrity checks reported elsewhere in this notebook's output)",
+    "verdict_group": "Needs review",
+    "checks": "9/9 PASS",
+    "headline": "2 real repayment segment segments, real default rate 5.98%-8.40%",
+    "key_result": "default rate 5.98%-8.40%"
+   },
+   {
+    "problem_id": "MP3-04",
+    "problem": "Problem 4 - Revolving Credit Utilization Segmentation",
+    "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "9/9 PASS",
+    "headline": "8 real utilization segment segments, real default rate 5.42%-15.94%",
+    "key_result": "default rate 5.42%-15.94%"
+   },
+   {
+    "problem_id": "MP3-05",
+    "problem": "Problem 5 - Cross-Axis Risk-Return Synthesis",
+    "verdict": "SYNTHESIS VALIDATED — CAPITAL TRACKS RISK AS EXPECTED",
+    "verdict_group": "Recommended",
+    "checks": "6/6 PASS",
+    "headline": "Widest real risk differentiation: Risk Tier (48.92% spread across 6 real segments). Real capital-rate monotonicity by Risk Tier: HOLDS.",
+    "key_result": "48.92% spread"
+   },
+   {
+    "problem_id": "MP4-01",
+    "problem": "Problem 1 - Early Delinquency Risk Scoring",
+    "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "not recorded",
+    "headline": "Champion random_forest, real holdout ROC-AUC 0.6032 (95% CI [0.5952, 0.6113]), n_scope=291,643",
+    "key_result": "ROC-AUC 0.6032"
+   },
+   {
+    "problem_id": "MP4-02",
+    "problem": "Problem 2 - Installment Payment Behavior Detection",
+    "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "not recorded",
+    "headline": "k=4, real silhouette=0.5181, 4 real payment patterns, n_scope=291,643",
+    "key_result": "silhouette=0.5181"
+   },
+   {
+    "problem_id": "MP4-03",
+    "problem": "Problem 3 - Revolving/Credit-Card Distress Early Warning",
+    "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "not recorded",
+    "headline": "Champion random_forest, real holdout ROC-AUC 0.6570 (95% CI [0.6442, 0.6707]), n_scope=86,905",
+    "key_result": "ROC-AUC 0.6570"
+   },
+   {
+    "problem_id": "MP4-04",
+    "problem": "Problem 4 - POS/Cash Loan Delinquency Trajectory",
+    "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "not recorded",
+    "headline": "Champion random_forest, real holdout ROC-AUC 0.5809 (95% CI [0.5728, 0.5883]), n_scope=289,444",
+    "key_result": "ROC-AUC 0.5809"
+   },
+   {
+    "problem_id": "MP4-05",
+    "problem": "Problem 5 - Early-Warning Intervention Ranking",
+    "verdict": "COMPOSITE RANKING MATERIALLY OUTPERFORMS NAIVE BASELINE",
+    "verdict_group": "Recommended",
+    "checks": "not recorded",
+    "headline": "4/4 real signals combined, composite top-decile lift 2.07x vs. naive lift 1.05x, n_eval=289,444",
+    "key_result": "lift 2.07x"
+   },
+   {
+    "problem_id": "MP5-01",
+    "problem": "Problem 1 - Portfolio Cashflow Timing & Reliability",
+    "verdict": "RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "8/8 PASS",
+    "headline": "101.1% real portfolio dollar collection rate (339,587 applicants)",
+    "key_result": "101.1%"
+   },
+   {
+    "problem_id": "MP5-02",
+    "problem": "Problem 2 - Cash-Flow-at-Risk (CFaR) Rolling Forecast",
+    "verdict": "RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "8/8 PASS",
+    "headline": "$14,324,059,698 ($14.32B) real 90-day CFaR (5th pct)",
+    "key_result": "$14.32B"
+   },
+   {
+    "problem_id": "MP5-03",
+    "problem": "Problem 3 - Retail Liquidity Coverage Proxy (RLCP)",
+    "verdict": "RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "9/9 PASS",
+    "headline": "90-day RLCP = 1.10 (PASS)",
+    "key_result": "RLCP = 1.10"
+   },
+   {
+    "problem_id": "MP5-04",
+    "problem": "Problem 4 - Prepayment / Early-Repayment Behavior Segmentation",
+    "verdict": "RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "7/7 PASS",
+    "headline": "k=3 real prepayment segments, Cramer's V=0.0312 vs. TARGET",
+    "key_result": "Cramer's V=0.0312"
+   },
+   {
+    "problem_id": "MP5-05",
+    "problem": "Problem 5 - Macro Cashflow Stress Test",
+    "verdict": "RECOMMENDED FOR PRODUCTION",
+    "verdict_group": "Recommended",
+    "checks": "6/6 PASS",
+    "headline": "Severely Adverse 90-day coverage = 0.98 (REVIEW)",
+    "key_result": "coverage = 0.98"
+   }
+  ]
+ },
+ "units": {
+  "MP1": {
+   "title": "Mega Project 1 - Underwriting & Approval",
+   "content_sha256": "cae3d41f257c5d0f44327564e71fa546749fae354c483a7977e56ac619cebac7",
+   "n_problems": 5,
+   "n_recommended": 5,
+   "annual_benefit_usd": 37421672.0,
+   "documented_checks_met": 68,
+   "documented_checks_total": 68
+  },
+  "MP2": {
+   "title": "Mega Project 2 - Regulatory Capital",
+   "content_sha256": "c63562d1c622b777730d1eaa8237565b2308cd388e995e2b8d7a867802968521",
+   "n_problems": 5,
+   "n_recommended": 5,
+   "annual_benefit_usd": 1076288.5,
+   "documented_checks_met": 44,
+   "documented_checks_total": 44
+  },
+  "MP3": {
+   "title": "Mega Project 3 - Risk Segmentation",
+   "content_sha256": "c524891273a1e7d6297abf536c940f9277d2783586fff02aac53832290345bc9",
+   "n_problems": 5,
+   "n_recommended": 4,
+   "annual_benefit_usd": 52803356.03,
+   "documented_checks_met": 48,
+   "documented_checks_total": 48
+  },
+  "MP4": {
+   "title": "Mega Project 4 - Delinquency Prevention",
+   "content_sha256": "52e7b72af4144961f5ca48f220b51807fc9e003252b53509e633813240f876c3",
+   "n_problems": 5,
+   "n_recommended": 5,
+   "annual_benefit_usd": 859859330.05,
+   "documented_checks_met": 5,
+   "documented_checks_total": 5
+  },
+  "MP5": {
+   "title": "Mega Project 5 - Liquidity & Cash Flow",
+   "content_sha256": "ee1c243e52323883cf6234d5fe0b44d6c3c5de26aa383784f284bb60aaf16dc2",
+   "n_problems": 5,
+   "n_recommended": 5,
+   "annual_benefit_usd": 339587.0,
+   "documented_checks_met": 42,
+   "documented_checks_total": 42
+  }
+ },
+ "rollup_equals_units": {
+  "problems_sum_equals_suite": true,
+  "recommended_sum_equals_suite": true,
+  "annual_benefit_sum_equals_suite": true,
+  "problem_checks_sum_equals_suite": true,
+  "suite_headlines_equal_unit_headlines": true
+ },
+ "documented_checks": "211 of 211 documented checks met",
+ "note": "documented checks - each notebook's own integrity checks and the roll-ups' cross-notebook and suite consistency checks, as saved in the workbooks. The suite never pre-registered (froze) acceptance criteria, so this is a set of documented checks, not a frozen-criteria set."
+}

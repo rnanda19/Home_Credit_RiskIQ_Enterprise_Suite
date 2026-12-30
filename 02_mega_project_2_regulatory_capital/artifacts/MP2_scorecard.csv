@@ -1,0 +1,8 @@
+problem_id,unit,problem,met,total,all_met,source
+MP2-01,MP2,Problem 1 - Expected Loss & Capital Requirement,15,15,True,02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup
+MP2-02,MP2,Problem 2 - Basel RWA Portfolio Analytics,8,8,True,02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup
+MP2-03,MP2,Problem 3 - Economic Capital & Unexpected Loss,7,7,True,02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup
+MP2-04,MP2,Problem 4 - Macro Stress Testing,7,7,True,02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup
+MP2-05,MP2,Problem 5 - Capital Concentration by Segment,5,5,True,02_mega_project_2_regulatory_capital/decision_engine/reports/mp2_executive_report.xlsx - sheet Problem Rollup
+MP2 cross,MP2,Cross-notebook: notebook_01_capital_matches_notebook_04_baseline,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP2 cross,MP2,Cross-notebook: notebook_01_capital_matches_notebook_03_closed_form_reference,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP

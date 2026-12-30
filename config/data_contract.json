@@ -1,0 +1,143 @@
+{
+ "description": "Inputs the suite documents: the Kaggle tables the notebooks read and the request fields of the scoring services.",
+ "dataset": "Home Credit Default Risk (Kaggle) - raw files are downloaded by each user into data/raw/ and never committed",
+ "raw_tables": [
+  "application_train.csv",
+  "application_test.csv",
+  "bureau.csv",
+  "bureau_balance.csv",
+  "previous_application.csv",
+  "installments_payments.csv",
+  "POS_CASH_balance.csv",
+  "credit_card_balance.csv"
+ ],
+ "documented_rules": [
+  {
+   "column": "TARGET",
+   "rule": "binary 0/1",
+   "source": "integrity check target_is_binary (MP1 notebook 01 workbook)"
+  },
+  {
+   "column": "AMT_CREDIT",
+   "rule": "> 0; EAD proxy",
+   "source": "MP2 notebook 01 workbook Assumptions; capital_requirement_service.py"
+  },
+  {
+   "column": "PD",
+   "rule": "0 <= PD <= 1",
+   "source": "capital_requirement_service.py, stress_testing_service.py, risk_tier_assignment_service.py"
+  },
+  {
+   "column": "DAYS_EMPLOYED",
+   "rule": "365243 is a sentinel for 'not currently employed'",
+   "source": "MP1 notebook 01 workbook Insights & SMART Actions"
+  }
+ ],
+ "service_request_fields": [
+  {
+   "field": "AMT_INCOME_TOTAL",
+   "type": "float",
+   "rule": "",
+   "description": "Real applicant annual income (required, > 0).",
+   "used_by": "01_mega_project_1_underwriting_approval/services/repayment_capacity_service.py::RepaymentCapacityRequest"
+  },
+  {
+   "field": "AMT_ANNUITY",
+   "type": "Optional[float]",
+   "rule": "",
+   "description": "Real requested loan annuity.",
+   "used_by": "01_mega_project_1_underwriting_approval/services/repayment_capacity_service.py::RepaymentCapacityRequest"
+  },
+  {
+   "field": "AMT_CREDIT",
+   "type": "Optional[float]",
+   "rule": "",
+   "description": "Real requested loan principal.",
+   "used_by": "01_mega_project_1_underwriting_approval/services/repayment_capacity_service.py::RepaymentCapacityRequest"
+  },
+  {
+   "field": "BUREAU_AMT_CREDIT_SUM_DEBT_TOTAL",
+   "type": "Optional[float]",
+   "rule": "",
+   "description": "Real existing bureau-reported debt total (0 if none on file).",
+   "used_by": "01_mega_project_1_underwriting_approval/services/repayment_capacity_service.py::RepaymentCapacityRequest"
+  },
+  {
+   "field": "PD",
+   "type": "float",
+   "rule": "ge=0.0 le=1.0",
+   "description": "Real probability of default (0-1) -- from Mega Project 1's real champion model.",
+   "used_by": "02_mega_project_2_regulatory_capital/services/capital_requirement_service.py::CapitalRequest"
+  },
+  {
+   "field": "AMT_CREDIT",
+   "type": "float",
+   "rule": "gt=0.0",
+   "description": "Real disbursed/approved credit amount -- used as this suite's disclosed EAD proxy (EAD_PROXY).",
+   "used_by": "02_mega_project_2_regulatory_capital/services/capital_requirement_service.py::CapitalRequest"
+  },
+  {
+   "field": "NAME_CONTRACT_TYPE",
+   "type": "str",
+   "rule": "",
+   "description": "Real Home Credit field: 'Cash loans' or 'Revolving loans'.",
+   "used_by": "02_mega_project_2_regulatory_capital/services/capital_requirement_service.py::CapitalRequest"
+  },
+  {
+   "field": "FLAG_OWN_REALTY",
+   "type": "Optional[str]",
+   "rule": "",
+   "description": "Real Home Credit field: 'Y' or 'N'.",
+   "used_by": "02_mega_project_2_regulatory_capital/services/capital_requirement_service.py::CapitalRequest"
+  },
+  {
+   "field": "FLAG_OWN_CAR",
+   "type": "Optional[str]",
+   "rule": "",
+   "description": "Real Home Credit field: 'Y' or 'N'.",
+   "used_by": "02_mega_project_2_regulatory_capital/services/capital_requirement_service.py::CapitalRequest"
+  },
+  {
+   "field": "PD",
+   "type": "float",
+   "rule": "ge=0.0 le=1.0",
+   "description": "Real, unstressed probability of default (0-1).",
+   "used_by": "02_mega_project_2_regulatory_capital/services/stress_testing_service.py::StressRequest"
+  },
+  {
+   "field": "AMT_CREDIT",
+   "type": "float",
+   "rule": "gt=0.0",
+   "description": "Real disbursed/approved credit amount (EAD proxy).",
+   "used_by": "02_mega_project_2_regulatory_capital/services/stress_testing_service.py::StressRequest"
+  },
+  {
+   "field": "NAME_CONTRACT_TYPE",
+   "type": "str",
+   "rule": "",
+   "description": "Real Home Credit field: 'Cash loans' or 'Revolving loans'.",
+   "used_by": "02_mega_project_2_regulatory_capital/services/stress_testing_service.py::StressRequest"
+  },
+  {
+   "field": "FLAG_OWN_REALTY",
+   "type": "Optional[str]",
+   "rule": "",
+   "description": "",
+   "used_by": "02_mega_project_2_regulatory_capital/services/stress_testing_service.py::StressRequest"
+  },
+  {
+   "field": "FLAG_OWN_CAR",
+   "type": "Optional[str]",
+   "rule": "",
+   "description": "",
+   "used_by": "02_mega_project_2_regulatory_capital/services/stress_testing_service.py::StressRequest"
+  },
+  {
+   "field": "PD",
+   "type": "float",
+   "rule": "ge=0.0 le=1.0",
+   "description": "Real probability of default (0-1) -- from Mega Project 1's real champion model.",
+   "used_by": "03_mega_project_3_risk_segmentation/services/risk_tier_assignment_service.py::RiskTierRequest"
+  }
+ ]
+}

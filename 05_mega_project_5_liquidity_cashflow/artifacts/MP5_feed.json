@@ -1,0 +1,912 @@
+{
+ "code": "MP5",
+ "title": "Mega Project 5 - Liquidity & Cash Flow",
+ "subtitle": "How reliable and how stressed are the portfolio's cash inflows?",
+ "verdict": "5 of 5 problems recommended - 42 of 42 documented checks met",
+ "verdict_tone": "good",
+ "meta": [
+  "Home Credit RiskIQ Enterprise Suite",
+  "Source: saved notebook workbooks",
+  "5 problems"
+ ],
+ "headline": "Mega Project 5 - Liquidity & Cash Flow: 5 of 5 problems recommended, 42 of 42 documented checks met, annual illustrative benefit $339.6K.",
+ "kpis": [
+  {
+   "label": "Problems recommended",
+   "value": "5 of 5 problems",
+   "note": "deployment / analysis verdicts",
+   "tone": "good"
+  },
+  {
+   "label": "Documented checks met",
+   "value": "42 of 42",
+   "note": "integrity + cross-notebook checks",
+   "tone": "good"
+  },
+  {
+   "label": "Annual illustrative benefit",
+   "value": "$339.6K",
+   "note": "$339,587.00 - ASSUMPTION-based unit costs"
+  },
+  {
+   "label": "P01 Portfolio Cashflow Timing & Reliability",
+   "value": "101.1%",
+   "note": "RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P02 Cash-Flow-at-Risk (CFaR) Rolling Forecast",
+   "value": "$14.32B",
+   "note": "RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P03 Retail Liquidity Coverage Proxy (RLCP)",
+   "value": "RLCP = 1.10",
+   "note": "RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P04 Prepayment / Early-Repayment Behavior Segmentation",
+   "value": "Cramer's V=0.0312",
+   "note": "RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P05 Macro Cashflow Stress Test",
+   "value": "coverage = 0.98",
+   "note": "RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  }
+ ],
+ "sections": [
+  {
+   "title": "MP5 summary",
+   "bullets": [
+    "Question: How reliable and how stressed are the portfolio's cash inflows?",
+    "5 of 5 problems recommended; documented checks met: 42 of 42.",
+    "Annual illustrative benefit run-rate $339.6K ($339,587.00), from documented ASSUMPTION unit costs (suite workbook, Mega Project Rollup).",
+    "Cross-notebook check nb02_nb03_90d_cfar_identity: PASS",
+    "Cross-notebook check nb02_nb05_relative_diff_recomputation_consistency: PASS",
+    "Cross-notebook check nb01_nb05_collection_rate_reasonableness: PASS",
+    "Cross-notebook check roi_timeline_cumulative_benefit_non_decreasing: PASS"
+   ],
+   "charts": [],
+   "tables": [
+    "problems"
+   ]
+  },
+  {
+   "title": "Problem 1 - Portfolio Cashflow Timing & Reliability",
+   "bullets": [
+    "Problem 1 - Portfolio Cashflow Timing & Reliability: 101.1% real portfolio dollar collection rate (339,587 applicants)",
+    "Method: N/A (not in MP5's own saved per-problem schema)",
+    "Verdict: RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 8/8 PASS (05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks)",
+    "Benefit: Illustrative avoided manual cashflow-reconciliation cost (339,587 real applicants x $1.00 disclosed per-applicant assumption) - $339,587.00 ($339.6K)",
+    "SMART action: Real portfolio dollar-cash reliability is measurable and below/above benchmark",
+    "SMART action: Real repayment capacity predicts real dollar-cash reliability, quartile by quartile"
+   ],
+   "charts": [],
+   "tables": []
+  },
+  {
+   "title": "Problem 2 - Cash-Flow-at-Risk (CFaR) Rolling Forecast",
+   "bullets": [
+    "Problem 2 - Cash-Flow-at-Risk (CFaR) Rolling Forecast: $14,324,059,698 ($14.32B) real 90-day CFaR (5th pct)",
+    "Method: N/A (not in MP5's own saved per-problem schema)",
+    "Verdict: RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 8/8 PASS (05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks)",
+    "Cost context: Real 90-day Cash-Flow-at-Risk (5th pct) -- the real dollar amount of stressed collections exposure this problem quantifies, not a savings (informational) - $14,324,059,697.74 ($14.32B)",
+    "SMART action: Real Cash-Flow-at-Risk is quantified, not asserted, at every horizon",
+    "SMART action: The simulation is verified against its own closed-form expectation"
+   ],
+   "charts": [
+    "docs/reports/MP5/charts/MP5_p02_cfar.png"
+   ],
+   "tables": [
+    "c_p02_cfar"
+   ]
+  },
+  {
+   "title": "Problem 3 - Retail Liquidity Coverage Proxy (RLCP)",
+   "bullets": [
+    "Problem 3 - Retail Liquidity Coverage Proxy (RLCP): 90-day RLCP = 1.10 (PASS)",
+    "Method: N/A (not in MP5's own saved per-problem schema)",
+    "Verdict: RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 9/9 PASS (05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks)",
+    "Cost context: Real 90-day RLCP verdict is PASS on this run -- no coverage shortfall (informational, $0) - $0.00 ($0)",
+    "SMART action: Real retail liquidity coverage is quantified against a disclosed, Basel-style pass threshold"
+   ],
+   "charts": [
+    "docs/reports/MP5/charts/MP5_p03_rlcp.png"
+   ],
+   "tables": [
+    "c_p03_rlcp"
+   ]
+  },
+  {
+   "title": "Problem 4 - Prepayment / Early-Repayment Behavior Segmentation",
+   "bullets": [
+    "Problem 4 - Prepayment / Early-Repayment Behavior Segmentation: k=3 real prepayment segments, Cramer's V=0.0312 vs. TARGET",
+    "Method: N/A (not in MP5's own saved per-problem schema)",
+    "Verdict: RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 7/7 PASS (05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks)",
+    "Cost context: Not monetized: this problem's real effect is on interest revenue/margin from prepayment/early-repayment behavior, which requires the firm's own actual interest-rate and margin data -- absent from this Kaggle extract. Disclosed as $0 rather than fabricated (informational). - $0.00 ($0)",
+    "SMART action: A genuine, data-driven prepayment/early-repayment behavioral segmentation, independent of dollar-reliability"
+   ],
+   "charts": [
+    "docs/reports/MP5/charts/MP5_p04_segments.png"
+   ],
+   "tables": [
+    "c_p04_segments"
+   ]
+  },
+  {
+   "title": "Problem 5 - Macro Cashflow Stress Test",
+   "bullets": [
+    "Problem 5 - Macro Cashflow Stress Test: Severely Adverse 90-day coverage = 0.98 (REVIEW)",
+    "Method: N/A (not in MP5's own saved per-problem schema)",
+    "Verdict: RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 6/6 PASS (05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks)",
+    "Cost context: Real Severely Adverse 90-day required-coverage shortfall, derived from Notebook 05's own two real saved fields (required coverage = $12,817,989,832.02 ($12.82B) stressed collections / 0.9847 real coverage ratio = $13,017,783,210.86 ($13.02B); gap = $199,793,378.83 ($199.8M)) -- a real risk gap under macro stress, not a savings (informational) - $199,793,378.83 ($199.8M)",
+    "SMART action: A real, deterministic macro-scenario stress test of real cashflow collections, using this suite's own cross-project severity convention"
+   ],
+   "charts": [
+    "docs/reports/MP5/charts/MP5_p05_scenarios.png"
+   ],
+   "tables": [
+    "c_p05_scenarios"
+   ]
+  },
+  {
+   "title": "Documented checks scorecard",
+   "bullets": [
+    "42 of 42 documented checks met.",
+    "documented checks - each notebook's own integrity checks and the roll-ups' cross-notebook and suite consistency checks, as saved in the workbooks. The suite never pre-registered (froze) acceptance criteria, so this is a set of documented checks, not a frozen-criteria set."
+   ],
+   "charts": [],
+   "tables": [
+    "scorecard",
+    "named_checks"
+   ]
+  }
+ ],
+ "assumptions": [
+  "Benefit figures are ILLUSTRATIVE run-rates built from documented ASSUMPTION unit costs in each notebook; they are not booked savings.",
+  "BENEFIT, COST CONTEXT and PORTFOLIO SCALE are different kinds of number and are never added together.",
+  "Multi-year figures hold the run-rate flat (no growth, no compounding) - ASSUMPTION, as the roll-up workbooks state.",
+  "Charts are drawn only from tables the notebooks saved; anything that would need the raw Kaggle data is not drawn."
+ ],
+ "footer": [
+  "Mega Project 5 - Liquidity & Cash Flow - generated by scripts/build_report_packs.py from the saved workbooks (one feed for every format).",
+  "Repository: https://github.com/rnanda19/Home_Credit_RiskIQ_Enterprise_Suite",
+  "Same truth: every format of this report comes from one feed, content SHA-256 ee1c243e52323883"
+ ],
+ "capital_note": "",
+ "recommendations": [
+  {
+   "id": "MP5-01.1",
+   "priority": "Not ranked",
+   "title": "Real portfolio dollar-cash reliability is measurable and below/above benchmark",
+   "specific": "Real portfolio-wide dollar collection rate is 101.08% across 13,605,401 real scheduled installments.",
+   "measurable": "Benchmark: 90% (illustrative treasury planning threshold, see Assumptions).",
+   "achievable": "Computed live from real installment-level scheduled vs. collected cash -- no forecasting or modeling involved at this stage.",
+   "relevant": "The dollar-weighted view (vs. this suite's existing count-based late-payment rates) is what a treasury/ALM function actually needs for cash planning.",
+   "time_bound": "Reflects this run's real snapshot; recompute after each new data refresh.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP5"
+  },
+  {
+   "id": "MP5-01.2",
+   "priority": "Not ranked",
+   "title": "Real repayment capacity predicts real dollar-cash reliability, quartile by quartile",
+   "specific": "Real mean dollar collection rate across 4 real repayment-capacity quartiles is monotonic within noise.",
+   "measurable": "Statistically-principled check: Bonferroni-corrected two-proportion z-test AND a documented minimum-practical-difference threshold (src/utils/stats_checks.py).",
+   "achievable": "Reuses this suite's own monotonic_within_noise() utility -- no new statistical machinery built for this check.",
+   "relevant": "Confirms Mega Project 1's underwriting-time repayment capacity signal remains predictive of real post-disbursement cash behavior -- a genuine cross-Mega-Project validation.",
+   "time_bound": "Re-verify after each new data refresh; quartile boundaries are real and data-driven, not fixed.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP5"
+  },
+  {
+   "id": "MP5-02.1",
+   "priority": "Not ranked",
+   "title": "Real Cash-Flow-at-Risk is quantified, not asserted, at every horizon",
+   "specific": "5th-percentile real CFaR at 30/60/90 days: $4,726,578,522 ($4.73B) / $9,512,407,214 ($9.51B) / $14,324,059,698 ($14.32B).",
+   "measurable": "20,000 real vectorized Monte Carlo draws per horizon, bootstrap-resampled from 98 real historical per-period collection rates.",
+   "achievable": "Reuses Notebook 01's real period reconstruction directly (HYPER) -- no new data pipeline built.",
+   "relevant": "Gives a treasury/ALM function a real, disclosed worst-case cash-inflow band, not a single point estimate.",
+   "time_bound": "Recompute after each new data refresh; the near-term scheduled-cash assumption should be revisited each time, not left stale.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP5"
+  },
+  {
+   "id": "MP5-02.2",
+   "priority": "Not ranked",
+   "title": "The simulation is verified against its own closed-form expectation",
+   "specific": "Monte Carlo sample mean reconciled with the real closed-form expectation at all 3 horizons, within a 2% documented tolerance.",
+   "measurable": "Real relative-difference check, printed and logged per horizon (Section 3).",
+   "achievable": "Same real cross-check discipline as Mega Project 2 Notebook 03's Monte Carlo vs. closed-form check (Lesson #6).",
+   "relevant": "Confirms the vectorized batch simulation has no structural bug before its percentiles are trusted.",
+   "time_bound": "Re-verified automatically every time this notebook runs.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP5"
+  },
+  {
+   "id": "MP5-03.1",
+   "priority": "Not ranked",
+   "title": "Real retail liquidity coverage is quantified against a disclosed, Basel-style pass threshold",
+   "specific": "30-day RLCP = 1.09 (PASS); 90-day RLCP = 1.10 (PASS).",
+   "measurable": "RLCP >= 1.00 = PASS, mirroring Basel LCR's own >=100% pass convention (illustrative adaptation, not a claim of the real regulatory ratio).",
+   "achievable": "Numerator is 100% real (Notebook 02's own Monte Carlo output, HYPER reused); only the denominator's coverage requirement is a documented assumption.",
+   "relevant": "Gives a treasury/ALM function a disclosed, quantified early-warning signal for whether the loan book's own cash generation could need emergency funding under stress.",
+   "time_bound": "Recompute after each new data refresh; the coverage-ratio assumption should be reviewed each time, not left stale.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP5"
+  },
+  {
+   "id": "MP5-04.1",
+   "priority": "Not ranked",
+   "title": "A genuine, data-driven prepayment/early-repayment behavioral segmentation, independent of dollar-reliability",
+   "specific": "Real data-driven K-Means found k=3 real prepayment segments (silhouette=0.383) among 291,635 real applicants with previous-loan payment history.",
+   "measurable": "Real Cramer's V between Prepayment Segment and real TARGET = 0.0312 (95% bootstrap CI [0.0284, 0.0345]).",
+   "achievable": "Built entirely from real installments_payments.csv, with a real, disclosed reconciliation confirming no paid instalment was dropped or double-counted.",
+   "relevant": "Surfaces a real prepayment/curtailment tendency signal, distinct from Notebook 01's dollar-reliability lens, that a servicing or collections function can act on directly.",
+   "time_bound": "Recompute after each new data refresh; K is re-selected data-drivenly each run, never left at a stale fixed value.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP5"
+  },
+  {
+   "id": "MP5-05.1",
+   "priority": "Not ranked",
+   "title": "A real, deterministic macro-scenario stress test of real cashflow collections, using this suite's own cross-project severity convention",
+   "specific": "90-day stressed collections range from $14,860,661,286 ($14.86B) (Baseline) to $12,817,989,832 ($12.82B) (Severely Adverse).",
+   "measurable": "Severely Adverse 90-day coverage ratio vs. Notebook 03's 85% requirement = 0.98 (REVIEW).",
+   "achievable": "Every scenario is a deterministic, real re-evaluation of the real historical rate distribution's own mean/std -- no simulation randomness, fully reproducible.",
+   "relevant": "Gives treasury a named, Basel-severity-consistent macro scenario view, distinct from and cross-checked against Notebook 02's own empirical worst-case-5% estimate.",
+   "time_bound": "Recompute after each new data refresh; the real historical mean/std this notebook shocks will shift as new periods are observed.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_workbook.xlsx - sheet Insights & SMART Actions",
+   "unit": "MP5"
+  }
+ ],
+ "content_sha256": "ee1c243e52323883cf6234d5fe0b44d6c3c5de26aa383784f284bb60aaf16dc2",
+ "tables": {
+  "problems": {
+   "title": "Problems",
+   "source": "results_feed.problems + All-Problem Financial Impact",
+   "cols": [
+    "problem_id",
+    "unit",
+    "problem",
+    "method",
+    "verdict",
+    "verdict_group",
+    "checks",
+    "headline",
+    "financial_kind",
+    "financial_label",
+    "financial_usd"
+   ],
+   "rows": [
+    {
+     "problem_id": "MP5-01",
+     "unit": "MP5",
+     "problem": "Problem 1 - Portfolio Cashflow Timing & Reliability",
+     "method": "N/A (not in MP5's own saved per-problem schema)",
+     "verdict": "RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "8/8 PASS",
+     "headline": "101.1% real portfolio dollar collection rate (339,587 applicants)",
+     "financial_kind": "benefit",
+     "financial_label": "Illustrative avoided manual cashflow-reconciliation cost (339,587 real applicants x $1.00 disclosed per-applicant assumption)",
+     "financial_usd": 339587.0
+    },
+    {
+     "problem_id": "MP5-02",
+     "unit": "MP5",
+     "problem": "Problem 2 - Cash-Flow-at-Risk (CFaR) Rolling Forecast",
+     "method": "N/A (not in MP5's own saved per-problem schema)",
+     "verdict": "RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "8/8 PASS",
+     "headline": "$14,324,059,698 ($14.32B) real 90-day CFaR (5th pct)",
+     "financial_kind": "cost_context",
+     "financial_label": "Real 90-day Cash-Flow-at-Risk (5th pct) -- the real dollar amount of stressed collections exposure this problem quantifies, not a savings (informational)",
+     "financial_usd": 14324059697.74
+    },
+    {
+     "problem_id": "MP5-03",
+     "unit": "MP5",
+     "problem": "Problem 3 - Retail Liquidity Coverage Proxy (RLCP)",
+     "method": "N/A (not in MP5's own saved per-problem schema)",
+     "verdict": "RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "9/9 PASS",
+     "headline": "90-day RLCP = 1.10 (PASS)",
+     "financial_kind": "cost_context",
+     "financial_label": "Real 90-day RLCP verdict is PASS on this run -- no coverage shortfall (informational, $0)",
+     "financial_usd": 0.0
+    },
+    {
+     "problem_id": "MP5-04",
+     "unit": "MP5",
+     "problem": "Problem 4 - Prepayment / Early-Repayment Behavior Segmentation",
+     "method": "N/A (not in MP5's own saved per-problem schema)",
+     "verdict": "RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "7/7 PASS",
+     "headline": "k=3 real prepayment segments, Cramer's V=0.0312 vs. TARGET",
+     "financial_kind": "cost_context",
+     "financial_label": "Not monetized: this problem's real effect is on interest revenue/margin from prepayment/early-repayment behavior, which requires the firm's own actual interest-rate and margin data -- absent from this Kaggle extract. Disclosed as $0 rather than fabricated (informational).",
+     "financial_usd": 0.0
+    },
+    {
+     "problem_id": "MP5-05",
+     "unit": "MP5",
+     "problem": "Problem 5 - Macro Cashflow Stress Test",
+     "method": "N/A (not in MP5's own saved per-problem schema)",
+     "verdict": "RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "6/6 PASS",
+     "headline": "Severely Adverse 90-day coverage = 0.98 (REVIEW)",
+     "financial_kind": "cost_context",
+     "financial_label": "Real Severely Adverse 90-day required-coverage shortfall, derived from Notebook 05's own two real saved fields (required coverage = $12,817,989,832.02 ($12.82B) stressed collections / 0.9847 real coverage ratio = $13,017,783,210.86 ($13.02B); gap = $199,793,378.83 ($199.8M)) -- a real risk gap under macro stress, not a savings (informational)",
+     "financial_usd": 199793378.83
+    }
+   ]
+  },
+  "scorecard": {
+   "title": "Documented checks scorecard",
+   "source": "saved workbooks",
+   "cols": [
+    "problem_id",
+    "unit",
+    "problem",
+    "met",
+    "total",
+    "all_met",
+    "source"
+   ],
+   "rows": [
+    {
+     "problem_id": "MP5-01",
+     "unit": "MP5",
+     "problem": "Problem 1 - Portfolio Cashflow Timing & Reliability",
+     "met": 8,
+     "total": 8,
+     "all_met": true,
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-02",
+     "unit": "MP5",
+     "problem": "Problem 2 - Cash-Flow-at-Risk (CFaR) Rolling Forecast",
+     "met": 8,
+     "total": 8,
+     "all_met": true,
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-03",
+     "unit": "MP5",
+     "problem": "Problem 3 - Retail Liquidity Coverage Proxy (RLCP)",
+     "met": 9,
+     "total": 9,
+     "all_met": true,
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-04",
+     "unit": "MP5",
+     "problem": "Problem 4 - Prepayment / Early-Repayment Behavior Segmentation",
+     "met": 7,
+     "total": 7,
+     "all_met": true,
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-05",
+     "unit": "MP5",
+     "problem": "Problem 5 - Macro Cashflow Stress Test",
+     "met": 6,
+     "total": 6,
+     "all_met": true,
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5 cross",
+     "unit": "MP5",
+     "problem": "Cross-notebook: nb02_nb03_90d_cfar_identity",
+     "met": 1,
+     "total": 1,
+     "all_met": true,
+     "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+    },
+    {
+     "problem_id": "MP5 cross",
+     "unit": "MP5",
+     "problem": "Cross-notebook: nb02_nb05_relative_diff_recomputation_consistency",
+     "met": 1,
+     "total": 1,
+     "all_met": true,
+     "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+    },
+    {
+     "problem_id": "MP5 cross",
+     "unit": "MP5",
+     "problem": "Cross-notebook: nb01_nb05_collection_rate_reasonableness",
+     "met": 1,
+     "total": 1,
+     "all_met": true,
+     "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+    },
+    {
+     "problem_id": "MP5 cross",
+     "unit": "MP5",
+     "problem": "Cross-notebook: roi_timeline_cumulative_benefit_non_decreasing",
+     "met": 1,
+     "total": 1,
+     "all_met": true,
+     "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+    }
+   ]
+  },
+  "named_checks": {
+   "title": "Named integrity checks",
+   "source": "notebook workbooks - sheet Integrity Checks",
+   "cols": [
+    "problem_id",
+    "check",
+    "result",
+    "source"
+   ],
+   "rows": [
+    {
+     "problem_id": "MP5-01",
+     "check": "required_columns_present",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-01",
+     "check": "no_negative_scheduled_cash",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-01",
+     "check": "no_negative_collected_cash",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-01",
+     "check": "dollar_collection_rate_nonnegative",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-01",
+     "check": "periods_sorted_ascending",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-01",
+     "check": "portfolio_vs_applicant_scheduled_cash_reconciles",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-01",
+     "check": "portfolio_vs_applicant_collected_cash_reconciles",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-01",
+     "check": "capacity_quartile_reliability_monotonic_within_noise",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-02",
+     "check": "sufficient_real_historical_periods",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-02",
+     "check": "anchor_scheduled_cash_positive",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-02",
+     "check": "mc_reconciles_with_closed_form_30d",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-02",
+     "check": "percentiles_ordered_30d",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-02",
+     "check": "mc_reconciles_with_closed_form_60d",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-02",
+     "check": "percentiles_ordered_60d",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-02",
+     "check": "mc_reconciles_with_closed_form_90d",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-02",
+     "check": "percentiles_ordered_90d",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-03",
+     "check": "sufficient_real_historical_periods",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-03",
+     "check": "anchor_scheduled_cash_positive",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-03",
+     "check": "rlcp_finite_and_nonnegative_30d",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-03",
+     "check": "required_coverage_less_than_full_scheduled_30d",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-03",
+     "check": "rlcp_finite_and_nonnegative_60d",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-03",
+     "check": "required_coverage_less_than_full_scheduled_60d",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-03",
+     "check": "rlcp_finite_and_nonnegative_90d",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-03",
+     "check": "required_coverage_less_than_full_scheduled_90d",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-03",
+     "check": "rlcp_stable_across_horizons_spread_under_0.10",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-04",
+     "check": "sufficient_real_applicants_with_history",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-04",
+     "check": "k_selection_produced_a_valid_result",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-04",
+     "check": "silhouette_score_positive",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-04",
+     "check": "every_kmeans_cluster_meets_minimum_size",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-04",
+     "check": "chi_square_p_value_finite",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-04",
+     "check": "bootstrap_ci_well_formed",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-04",
+     "check": "n_paid_instalments_reconciles_to_raw_valid_rows",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-05",
+     "check": "sufficient_real_historical_periods_for_mean_std",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-05",
+     "check": "baseline_reproduces_real_historical_mean_exactly",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-05",
+     "check": "severity_ordering_is_monotonic_non_increasing",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-05",
+     "check": "every_scenario_rate_within_0_1",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-05",
+     "check": "relative_diff_vs_nb02_cfar_is_finite",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    },
+    {
+     "problem_id": "MP5-05",
+     "check": "coverage_ratio_finite_and_nonnegative",
+     "result": "PASS",
+     "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks"
+    }
+   ]
+  },
+  "c_p02_cfar": {
+   "title": "P02 Cash-Flow-at-Risk by horizo",
+   "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx - sheet CFaR by Horizon",
+   "cols": [
+    "Horizon (days)",
+    "Real Periods",
+    "5th Pct CFaR",
+    "Median Expected",
+    "95th Pct",
+    "MC vs Closed-Form Diff"
+   ],
+   "rows": [
+    {
+     "Horizon (days)": 30,
+     "Real Periods": 1,
+     "5th Pct CFaR": 4726578522.096735,
+     "Median Expected": 4849630060.928131,
+     "95th Pct": 5331412289.363412,
+     "MC vs Closed-Form Diff": 0.0006233595
+    },
+    {
+     "Horizon (days)": 60,
+     "Real Periods": 2,
+     "5th Pct CFaR": 9512407213.547659,
+     "Median Expected": 9912936536.689457,
+     "95th Pct": 10524192669.73282,
+     "MC vs Closed-Form Diff": 0.0001772659
+    },
+    {
+     "Horizon (days)": 90,
+     "Real Periods": 3,
+     "5th Pct CFaR": 14324059697.74461,
+     "Median Expected": 14854340933.22366,
+     "95th Pct": 15503847716.89906,
+     "MC vs Closed-Form Diff": 0.0001825657
+    }
+   ]
+  },
+  "c_p03_rlcp": {
+   "title": "P03 Retail Liquidity Coverage P",
+   "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx - sheet RLCP by Horizon",
+   "cols": [
+    "Horizon (days)",
+    "Stressed Collections P5",
+    "Real Scheduled Cash",
+    "Required Coverage",
+    "RLCP",
+    "Verdict"
+   ],
+   "rows": [
+    {
+     "Horizon (days)": 30,
+     "Stressed Collections P5": 4726578522.096735,
+     "Real Scheduled Cash": 5105013023.865,
+     "Required Coverage": 4339261070.28525,
+     "RLCP": 1.0892588497,
+     "Verdict": "PASS"
+    },
+    {
+     "Horizon (days)": 60,
+     "Stressed Collections P5": 9512407213.547659,
+     "Real Scheduled Cash": 10210026047.73,
+     "Required Coverage": 8678522140.5705,
+     "RLCP": 1.0960860685,
+     "Verdict": "PASS"
+    },
+    {
+     "Horizon (days)": 90,
+     "Stressed Collections P5": 14324059697.74461,
+     "Real Scheduled Cash": 15315039071.595,
+     "Required Coverage": 13017783210.85575,
+     "RLCP": 1.1003455401,
+     "Verdict": "PASS"
+    }
+   ]
+  },
+  "c_p05_scenarios": {
+   "title": "P05 90-day stressed collections",
+   "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_workbook.xlsx - sheet Scenarios (90d)",
+   "cols": [
+    "Scenario",
+    "Z Shock",
+    "Stressed Rate",
+    "90d Stressed Collections"
+   ],
+   "rows": [
+    {
+     "Scenario": "Baseline",
+     "Z Shock": 0.0,
+     "Stressed Rate": 0.9703,
+     "90d Stressed Collections": 14860661286.41
+    },
+    {
+     "Scenario": "Adverse",
+     "Z Shock": -1.6449,
+     "Stressed Rate": 0.8993,
+     "90d Stressed Collections": 13773398188.51
+    },
+    {
+     "Scenario": "Severely Adverse",
+     "Z Shock": -3.0902,
+     "Stressed Rate": 0.837,
+     "90d Stressed Collections": 12817989832.02
+    }
+   ]
+  },
+  "c_p04_segments": {
+   "title": "P04 prepayment segments",
+   "source": "05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_workbook.xlsx - sheet Segment Profile",
+   "cols": [
+    "Segment",
+    "N Applicants",
+    "Real Default Rate",
+    "Mean % Paid Early",
+    "Mean % Overpaid"
+   ],
+   "rows": [
+    {
+     "Segment": "Prepayment Segment A",
+     "N Applicants": 66892,
+     "Real Default Rate": 0.0751,
+     "Mean % Paid Early": 0.601,
+     "Mean % Overpaid": 0.007
+    },
+    {
+     "Segment": "Prepayment Segment B",
+     "N Applicants": 213197,
+     "Real Default Rate": 0.0855,
+     "Mean % Paid Early": 0.849,
+     "Mean % Overpaid": 0.005
+    },
+    {
+     "Segment": "Prepayment Segment C",
+     "N Applicants": 11546,
+     "Real Default Rate": 0.054,
+     "Mean % Paid Early": 0.907,
+     "Mean % Overpaid": 0.274
+    },
+    {
+     "Segment": "No Payment History",
+     "N Applicants": 15876,
+     "Real Default Rate": 0.0598,
+     "Mean % Paid Early": 0.0,
+     "Mean % Overpaid": 0.0
+    }
+   ]
+  }
+ },
+ "data_source": {
+  "footer": "Data: Home Credit Default Risk (Kaggle) - figures read from the notebooks' saved workbooks | Same truth: every format of this report comes from one feed, content SHA-256 ee1c243e52323883",
+  "about_title": "About the data",
+  "about": "Home Credit Default Risk (Kaggle competition data, Home Credit Group). The notebooks ran on the full data on the owner's laptop and saved their results as Excel workbooks; this report reads only those saved workbooks. The raw Kaggle files are not in the repository (competition terms) and nothing here is recomputed from them.",
+  "facts": [
+   {
+    "label": "Applications",
+    "value": "307,511"
+   },
+   {
+    "label": "Mega Projects",
+    "value": "5"
+   },
+   {
+    "label": "Problems",
+    "value": "25"
+   },
+   {
+    "label": "Saved workbooks read",
+    "value": "7"
+   }
+  ],
+  "table": {
+   "cols": [
+    "item",
+    "detail"
+   ],
+   "rows": [
+    {
+     "item": "Dataset",
+     "detail": "Home Credit Default Risk - Kaggle competition (https://www.kaggle.com/c/home-credit-default-risk)"
+    },
+    {
+     "item": "Scope",
+     "detail": "307,511 applications (application_train) and their bureau, previous-application and instalment history; Mega Project 5 works on the 339,587 applicants with instalment history"
+    },
+    {
+     "item": "Source of truth",
+     "detail": "The notebooks' saved workbooks: 00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx; 05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_01_workbook.xlsx; 05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_02_workbook.xlsx; 05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_03_workbook.xlsx; 05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_04_workbook.xlsx; 05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_workbook.xlsx; 05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_06_workbook.xlsx"
+    },
+    {
+     "item": "Money",
+     "detail": "US dollars as the notebooks label them, shown in B/M/K shorthand next to the full figure"
+    },
+    {
+     "item": "Benefit figures",
+     "detail": "Illustrative run-rates from documented ASSUMPTION unit costs in each notebook - never added to cost context or portfolio scale"
+    },
+    {
+     "item": "Limitations",
+     "detail": "Historical competition data, one snapshot; Mega Project 4 notebooks did not save named integrity checks"
+    }
+   ]
+  }
+ }
+}

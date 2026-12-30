@@ -18,6 +18,9 @@ requests
 pytest
 openpyxl
 python-docx
+python-pptx
+pypdf
+matplotlib
 pyyaml
 nbformat
 mcp>=2.4,<3

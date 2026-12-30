@@ -1,0 +1,605 @@
+{
+ "code": "MP4",
+ "title": "Mega Project 4 - Delinquency Prevention",
+ "subtitle": "Which customers are drifting toward delinquency early enough to intervene?",
+ "verdict": "5 of 5 problems recommended - 5 of 5 documented checks met",
+ "verdict_tone": "good",
+ "meta": [
+  "Home Credit RiskIQ Enterprise Suite",
+  "Source: saved notebook workbooks",
+  "5 problems"
+ ],
+ "headline": "Mega Project 4 - Delinquency Prevention: 5 of 5 problems recommended, 5 of 5 documented checks met, annual illustrative benefit $859.9M.",
+ "kpis": [
+  {
+   "label": "Problems recommended",
+   "value": "5 of 5 problems",
+   "note": "deployment / analysis verdicts",
+   "tone": "good"
+  },
+  {
+   "label": "Documented checks met",
+   "value": "5 of 5",
+   "note": "integrity + cross-notebook checks",
+   "tone": "good"
+  },
+  {
+   "label": "Annual illustrative benefit",
+   "value": "$859.9M",
+   "note": "$859,859,330.05 - ASSUMPTION-based unit costs"
+  },
+  {
+   "label": "P01 Early Delinquency Risk Scoring",
+   "value": "ROC-AUC 0.6032",
+   "note": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P02 Installment Payment Behavior Detection",
+   "value": "silhouette=0.5181",
+   "note": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P03 Revolving/Credit-Card Distress Early Warning",
+   "value": "ROC-AUC 0.6570",
+   "note": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P04 POS/Cash Loan Delinquency Trajectory",
+   "value": "ROC-AUC 0.5809",
+   "note": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P05 Early-Warning Intervention Ranking",
+   "value": "lift 2.07x",
+   "note": "COMPOSITE RANKING MATERIALLY OUTPERFORMS NAIVE BASELINE",
+   "tone": "good"
+  }
+ ],
+ "sections": [
+  {
+   "title": "MP4 summary",
+   "bullets": [
+    "Question: Which customers are drifting toward delinquency early enough to intervene?",
+    "5 of 5 problems recommended; documented checks met: 5 of 5.",
+    "Annual illustrative benefit run-rate $859.9M ($859,859,330.05), from documented ASSUMPTION unit costs (suite workbook, Mega Project Rollup).",
+    "Cross-notebook check n_app_total_identical_across_available_notebooks_01_02_03_04: PASS",
+    "Cross-notebook check nb05_signal_availability_matches_notebook_01_summary_presence_(nb01_installment_behavior): PASS",
+    "Cross-notebook check nb05_signal_availability_matches_notebook_02_summary_presence_(nb02_payment_pattern): PASS",
+    "Cross-notebook check nb05_signal_availability_matches_notebook_03_summary_presence_(nb03_revolving_distress): PASS",
+    "Cross-notebook check nb05_signal_availability_matches_notebook_04_summary_presence_(nb04_pos_cash_trajectory): PASS"
+   ],
+   "charts": [],
+   "tables": [
+    "problems"
+   ]
+  },
+  {
+   "title": "Problem 1 - Early Delinquency Risk Scoring",
+   "bullets": [
+    "Problem 1 - Early Delinquency Risk Scoring: Champion random_forest, real holdout ROC-AUC 0.6032 (95% CI [0.5952, 0.6113]), n_scope=291,643",
+    "Method: 4-model-screened supervised classifier (LogisticRegression / DecisionTree / RandomForest / GradientBoosting) on real installment-payment behavior features from installments_payments.csv",
+    "Verdict: STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: not recorded (not recorded in the saved workbooks)",
+    "Benefit: Illustrative avoided loss from real captured defaults (11,824 real defaults captured = 49.5% real recall x 291,643 real scope x 8.19% real default rate, x $269,562 real avg loss-per-default x 10% realization assumption) - $318,729,753.92 ($318.7M)"
+   ],
+   "charts": [
+    "docs/reports/MP4/charts/MP4_p01_deciles.png"
+   ],
+   "tables": [
+    "c_p01_deciles"
+   ]
+  },
+  {
+   "title": "Problem 2 - Installment Payment Behavior Detection",
+   "bullets": [
+    "Problem 2 - Installment Payment Behavior Detection: k=4, real silhouette=0.5181, 4 real payment patterns, n_scope=291,643",
+    "Method: Real, unsupervised K-Means clustering (never trained against TARGET) on 7 real payment-streak features from installments_payments.csv",
+    "Verdict: STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: not recorded (not recorded in the saved workbooks)",
+    "Benefit: Illustrative avoided loss from real payment-pattern differentiation (14,118 real applicants in the highest-default pattern x 7.76% real default-rate spread x $269,562 real avg loss-per-default x 10% realization assumption) - $29,514,074.35 ($29.5M)"
+   ],
+   "charts": [
+    "docs/reports/MP4/charts/MP4_p02_patterns.png"
+   ],
+   "tables": [
+    "c_p02_patterns"
+   ]
+  },
+  {
+   "title": "Problem 3 - Revolving/Credit-Card Distress Early Warning",
+   "bullets": [
+    "Problem 3 - Revolving/Credit-Card Distress Early Warning: Champion random_forest, real holdout ROC-AUC 0.6570 (95% CI [0.6442, 0.6707]), n_scope=86,905",
+    "Method: 4-model-screened supervised classifier on real utilization-spike, minimum-payment-streak, and drawdown-velocity features from credit_card_balance.csv",
+    "Verdict: STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: not recorded (not recorded in the saved workbooks)",
+    "Benefit: Illustrative avoided loss from real captured defaults (3,799 real defaults captured = 50.4% real recall x 86,905 real scope x 8.67% real default rate, x $269,562 real avg loss-per-default x 10% realization assumption) - $102,406,260.85 ($102.4M)"
+   ],
+   "charts": [],
+   "tables": []
+  },
+  {
+   "title": "Problem 4 - POS/Cash Loan Delinquency Trajectory",
+   "bullets": [
+    "Problem 4 - POS/Cash Loan Delinquency Trajectory: Champion random_forest, real holdout ROC-AUC 0.5809 (95% CI [0.5728, 0.5883]), n_scope=289,444",
+    "Method: 4-model-screened supervised classifier on real DPD-spike, DPD-streak, and instalment-progress-velocity features from POS_CASH_balance.csv",
+    "Verdict: STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: not recorded (not recorded in the saved workbooks)",
+    "Benefit: Illustrative avoided loss from real captured defaults (12,777 real defaults captured = 54.1% real recall x 289,444 real scope x 8.16% real default rate, x $269,562 real avg loss-per-default x 10% realization assumption) - $344,406,608.28 ($344.4M)"
+   ],
+   "charts": [],
+   "tables": []
+  },
+  {
+   "title": "Problem 5 - Early-Warning Intervention Ranking",
+   "bullets": [
+    "Problem 5 - Early-Warning Intervention Ranking: 4/4 real signals combined, composite top-decile lift 2.07x vs. naive lift 1.05x, n_eval=289,444",
+    "Method: Real, disclosed fusion of whichever of Problems 1-4's own real per-applicant scores are present (soft dependencies) -- trains nothing new, reads no raw Home Credit CSV feature table",
+    "Verdict: COMPOSITE RANKING MATERIALLY OUTPERFORMS NAIVE BASELINE",
+    "Documented integrity checks: not recorded (not recorded in the saved workbooks)",
+    "Benefit: Illustrative avoided loss from composite ranking's real incremental top-decile capture over the naive baseline (2,404.0 real incremental defaults = 28,944 real top-decile applicants x 8.31% real rate delta, x $269,562 real avg loss-per-default x 10% realization assumption) - $64,802,632.65 ($64.8M)"
+   ],
+   "charts": [
+    "docs/reports/MP4/charts/MP4_coverage.png",
+    "docs/reports/MP4/charts/MP4_p05_lift.png"
+   ],
+   "tables": [
+    "c_coverage",
+    "c_p05_lift"
+   ]
+  },
+  {
+   "title": "Documented checks scorecard",
+   "bullets": [
+    "5 of 5 documented checks met.",
+    "documented checks - each notebook's own integrity checks and the roll-ups' cross-notebook and suite consistency checks, as saved in the workbooks. The suite never pre-registered (froze) acceptance criteria, so this is a set of documented checks, not a frozen-criteria set."
+   ],
+   "charts": [],
+   "tables": [
+    "scorecard"
+   ]
+  }
+ ],
+ "assumptions": [
+  "Benefit figures are ILLUSTRATIVE run-rates built from documented ASSUMPTION unit costs in each notebook; they are not booked savings.",
+  "BENEFIT, COST CONTEXT and PORTFOLIO SCALE are different kinds of number and are never added together.",
+  "Multi-year figures hold the run-rate flat (no growth, no compounding) - ASSUMPTION, as the roll-up workbooks state.",
+  "Charts are drawn only from tables the notebooks saved; anything that would need the raw Kaggle data is not drawn.",
+  "Mega Project 4's notebooks did not save named integrity checks; its scorecard counts only its cross-notebook checks."
+ ],
+ "footer": [
+  "Mega Project 4 - Delinquency Prevention - generated by scripts/build_report_packs.py from the saved workbooks (one feed for every format).",
+  "Repository: https://github.com/rnanda19/Home_Credit_RiskIQ_Enterprise_Suite",
+  "Same truth: every format of this report comes from one feed, content SHA-256 52e7b72af4144961"
+ ],
+ "capital_note": "",
+ "recommendations": [],
+ "content_sha256": "52e7b72af4144961f5ca48f220b51807fc9e003252b53509e633813240f876c3",
+ "tables": {
+  "problems": {
+   "title": "Problems",
+   "source": "results_feed.problems + All-Problem Financial Impact",
+   "cols": [
+    "problem_id",
+    "unit",
+    "problem",
+    "method",
+    "verdict",
+    "verdict_group",
+    "checks",
+    "headline",
+    "financial_kind",
+    "financial_label",
+    "financial_usd"
+   ],
+   "rows": [
+    {
+     "problem_id": "MP4-01",
+     "unit": "MP4",
+     "problem": "Problem 1 - Early Delinquency Risk Scoring",
+     "method": "4-model-screened supervised classifier (LogisticRegression / DecisionTree / RandomForest / GradientBoosting) on real installment-payment behavior features from installments_payments.csv",
+     "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "not recorded",
+     "headline": "Champion random_forest, real holdout ROC-AUC 0.6032 (95% CI [0.5952, 0.6113]), n_scope=291,643",
+     "financial_kind": "benefit",
+     "financial_label": "Illustrative avoided loss from real captured defaults (11,824 real defaults captured = 49.5% real recall x 291,643 real scope x 8.19% real default rate, x $269,562 real avg loss-per-default x 10% realization assumption)",
+     "financial_usd": 318729753.92
+    },
+    {
+     "problem_id": "MP4-02",
+     "unit": "MP4",
+     "problem": "Problem 2 - Installment Payment Behavior Detection",
+     "method": "Real, unsupervised K-Means clustering (never trained against TARGET) on 7 real payment-streak features from installments_payments.csv",
+     "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "not recorded",
+     "headline": "k=4, real silhouette=0.5181, 4 real payment patterns, n_scope=291,643",
+     "financial_kind": "benefit",
+     "financial_label": "Illustrative avoided loss from real payment-pattern differentiation (14,118 real applicants in the highest-default pattern x 7.76% real default-rate spread x $269,562 real avg loss-per-default x 10% realization assumption)",
+     "financial_usd": 29514074.35
+    },
+    {
+     "problem_id": "MP4-03",
+     "unit": "MP4",
+     "problem": "Problem 3 - Revolving/Credit-Card Distress Early Warning",
+     "method": "4-model-screened supervised classifier on real utilization-spike, minimum-payment-streak, and drawdown-velocity features from credit_card_balance.csv",
+     "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "not recorded",
+     "headline": "Champion random_forest, real holdout ROC-AUC 0.6570 (95% CI [0.6442, 0.6707]), n_scope=86,905",
+     "financial_kind": "benefit",
+     "financial_label": "Illustrative avoided loss from real captured defaults (3,799 real defaults captured = 50.4% real recall x 86,905 real scope x 8.67% real default rate, x $269,562 real avg loss-per-default x 10% realization assumption)",
+     "financial_usd": 102406260.85
+    },
+    {
+     "problem_id": "MP4-04",
+     "unit": "MP4",
+     "problem": "Problem 4 - POS/Cash Loan Delinquency Trajectory",
+     "method": "4-model-screened supervised classifier on real DPD-spike, DPD-streak, and instalment-progress-velocity features from POS_CASH_balance.csv",
+     "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "not recorded",
+     "headline": "Champion random_forest, real holdout ROC-AUC 0.5809 (95% CI [0.5728, 0.5883]), n_scope=289,444",
+     "financial_kind": "benefit",
+     "financial_label": "Illustrative avoided loss from real captured defaults (12,777 real defaults captured = 54.1% real recall x 289,444 real scope x 8.16% real default rate, x $269,562 real avg loss-per-default x 10% realization assumption)",
+     "financial_usd": 344406608.28
+    },
+    {
+     "problem_id": "MP4-05",
+     "unit": "MP4",
+     "problem": "Problem 5 - Early-Warning Intervention Ranking",
+     "method": "Real, disclosed fusion of whichever of Problems 1-4's own real per-applicant scores are present (soft dependencies) -- trains nothing new, reads no raw Home Credit CSV feature table",
+     "verdict": "COMPOSITE RANKING MATERIALLY OUTPERFORMS NAIVE BASELINE",
+     "verdict_group": "Recommended",
+     "checks": "not recorded",
+     "headline": "4/4 real signals combined, composite top-decile lift 2.07x vs. naive lift 1.05x, n_eval=289,444",
+     "financial_kind": "benefit",
+     "financial_label": "Illustrative avoided loss from composite ranking's real incremental top-decile capture over the naive baseline (2,404.0 real incremental defaults = 28,944 real top-decile applicants x 8.31% real rate delta, x $269,562 real avg loss-per-default x 10% realization assumption)",
+     "financial_usd": 64802632.65
+    }
+   ]
+  },
+  "scorecard": {
+   "title": "Documented checks scorecard",
+   "source": "saved workbooks",
+   "cols": [
+    "problem_id",
+    "unit",
+    "problem",
+    "met",
+    "total",
+    "all_met",
+    "source"
+   ],
+   "rows": [
+    {
+     "problem_id": "MP4-01",
+     "unit": "MP4",
+     "problem": "Problem 1 - Early Delinquency Risk Scoring",
+     "met": 0,
+     "total": 0,
+     "all_met": false,
+     "source": "not recorded in the saved workbooks"
+    },
+    {
+     "problem_id": "MP4-02",
+     "unit": "MP4",
+     "problem": "Problem 2 - Installment Payment Behavior Detection",
+     "met": 0,
+     "total": 0,
+     "all_met": false,
+     "source": "not recorded in the saved workbooks"
+    },
+    {
+     "problem_id": "MP4-03",
+     "unit": "MP4",
+     "problem": "Problem 3 - Revolving/Credit-Card Distress Early Warning",
+     "met": 0,
+     "total": 0,
+     "all_met": false,
+     "source": "not recorded in the saved workbooks"
+    },
+    {
+     "problem_id": "MP4-04",
+     "unit": "MP4",
+     "problem": "Problem 4 - POS/Cash Loan Delinquency Trajectory",
+     "met": 0,
+     "total": 0,
+     "all_met": false,
+     "source": "not recorded in the saved workbooks"
+    },
+    {
+     "problem_id": "MP4-05",
+     "unit": "MP4",
+     "problem": "Problem 5 - Early-Warning Intervention Ranking",
+     "met": 0,
+     "total": 0,
+     "all_met": false,
+     "source": "not recorded in the saved workbooks"
+    },
+    {
+     "problem_id": "MP4 cross",
+     "unit": "MP4",
+     "problem": "Cross-notebook: n_app_total_identical_across_available_notebooks_01_02_03_04",
+     "met": 1,
+     "total": 1,
+     "all_met": true,
+     "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+    },
+    {
+     "problem_id": "MP4 cross",
+     "unit": "MP4",
+     "problem": "Cross-notebook: nb05_signal_availability_matches_notebook_01_summary_presence_(nb01_installment_behavior)",
+     "met": 1,
+     "total": 1,
+     "all_met": true,
+     "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+    },
+    {
+     "problem_id": "MP4 cross",
+     "unit": "MP4",
+     "problem": "Cross-notebook: nb05_signal_availability_matches_notebook_02_summary_presence_(nb02_payment_pattern)",
+     "met": 1,
+     "total": 1,
+     "all_met": true,
+     "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+    },
+    {
+     "problem_id": "MP4 cross",
+     "unit": "MP4",
+     "problem": "Cross-notebook: nb05_signal_availability_matches_notebook_03_summary_presence_(nb03_revolving_distress)",
+     "met": 1,
+     "total": 1,
+     "all_met": true,
+     "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+    },
+    {
+     "problem_id": "MP4 cross",
+     "unit": "MP4",
+     "problem": "Cross-notebook: nb05_signal_availability_matches_notebook_04_summary_presence_(nb04_pos_cash_trajectory)",
+     "met": 1,
+     "total": 1,
+     "all_met": true,
+     "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+    }
+   ]
+  },
+  "c_coverage": {
+   "title": "Behavioural coverage of the app",
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet MP4 Behavioral Coverage",
+   "cols": [
+    "Notebook",
+    "Problem",
+    "N Scope",
+    "N App Total",
+    "Coverage Fraction"
+   ],
+   "rows": [
+    {
+     "Notebook": 1.0,
+     "Problem": "Early Delinquency Risk Scoring",
+     "N Scope": 291643,
+     "N App Total": 307511,
+     "Coverage Fraction": 0.9483985939
+    },
+    {
+     "Notebook": 2.0,
+     "Problem": "Installment Payment Behavior Detection",
+     "N Scope": 291643,
+     "N App Total": 307511,
+     "Coverage Fraction": 0.9483985939
+    },
+    {
+     "Notebook": 3.0,
+     "Problem": "Revolving/Credit-Card Distress Early Warning",
+     "N Scope": 86905,
+     "N App Total": 307511,
+     "Coverage Fraction": 0.2826077766
+    },
+    {
+     "Notebook": 4.0,
+     "Problem": "POS/Cash Loan Delinquency Trajectory",
+     "N Scope": 289444,
+     "N App Total": 307511,
+     "Coverage Fraction": 0.9412476302
+    }
+   ]
+  },
+  "c_p02_patterns": {
+   "title": "P02 payment patterns- real defa",
+   "source": "04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_02_workbook.xlsx - sheet Pattern Profiles",
+   "cols": [
+    "pattern",
+    "n_applicants",
+    "real_default_rate",
+    "pct_currently_late_streak",
+    "mean_current_streak_len"
+   ],
+   "rows": [
+    {
+     "pattern": "Payment Pattern D",
+     "n_applicants": 14118,
+     "real_default_rate": 0.129338,
+     "pct_currently_late_streak": 1.0,
+     "mean_current_streak_len": 1.6388
+    },
+    {
+     "pattern": "Payment Pattern B",
+     "n_applicants": 53781,
+     "real_default_rate": 0.101783,
+     "pct_currently_late_streak": 0.001171,
+     "mean_current_streak_len": 9.8898
+    },
+    {
+     "pattern": "Payment Pattern A",
+     "n_applicants": 197926,
+     "real_default_rate": 0.076993,
+     "pct_currently_late_streak": 0.0,
+     "mean_current_streak_len": 14.9526
+    },
+    {
+     "pattern": "Payment Pattern C",
+     "n_applicants": 25818,
+     "real_default_rate": 0.051786,
+     "pct_currently_late_streak": 0.000155,
+     "mean_current_streak_len": 77.6283
+    }
+   ]
+  },
+  "c_p05_lift": {
+   "title": "P05 top-decile lift- composite ",
+   "source": "04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_05_workbook.xlsx - sheet Top Decile Comparison",
+   "cols": [
+    "method",
+    "n",
+    "default_rate",
+    "lift"
+   ],
+   "rows": [
+    {
+     "method": "composite",
+     "n": 28944,
+     "default_rate": 0.168878,
+     "lift": 2.0694
+    },
+    {
+     "method": "naive_current_dpd",
+     "n": 28944,
+     "default_rate": 0.085821,
+     "lift": 1.0516
+    }
+   ]
+  },
+  "c_p01_deciles": {
+   "title": "P01 calibration by decile",
+   "source": "04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_01_workbook.xlsx - sheet Decile Calibration",
+   "cols": [
+    "decile",
+    "n",
+    "mean_proba",
+    "real_default_rate"
+   ],
+   "rows": [
+    {
+     "decile": 9,
+     "n": 7291,
+     "mean_proba": 0.63467,
+     "real_default_rate": 0.143739
+    },
+    {
+     "decile": 8,
+     "n": 7291,
+     "mean_proba": 0.561232,
+     "real_default_rate": 0.108216
+    },
+    {
+     "decile": 7,
+     "n": 7291,
+     "mean_proba": 0.525828,
+     "real_default_rate": 0.099712
+    },
+    {
+     "decile": 6,
+     "n": 7291,
+     "mean_proba": 0.502205,
+     "real_default_rate": 0.085859
+    },
+    {
+     "decile": 5,
+     "n": 7291,
+     "mean_proba": 0.488643,
+     "real_default_rate": 0.076944
+    },
+    {
+     "decile": 4,
+     "n": 7291,
+     "mean_proba": 0.47551,
+     "real_default_rate": 0.070635
+    },
+    {
+     "decile": 3,
+     "n": 7291,
+     "mean_proba": 0.456875,
+     "real_default_rate": 0.072692
+    },
+    {
+     "decile": 2,
+     "n": 7291,
+     "mean_proba": 0.424984,
+     "real_default_rate": 0.063914
+    },
+    {
+     "decile": 1,
+     "n": 7291,
+     "mean_proba": 0.394336,
+     "real_default_rate": 0.057057
+    },
+    {
+     "decile": 0,
+     "n": 7292,
+     "mean_proba": 0.359362,
+     "real_default_rate": 0.039907
+    }
+   ]
+  }
+ },
+ "data_source": {
+  "footer": "Data: Home Credit Default Risk (Kaggle) - figures read from the notebooks' saved workbooks | Same truth: every format of this report comes from one feed, content SHA-256 52e7b72af4144961",
+  "about_title": "About the data",
+  "about": "Home Credit Default Risk (Kaggle competition data, Home Credit Group). The notebooks ran on the full data on the owner's laptop and saved their results as Excel workbooks; this report reads only those saved workbooks. The raw Kaggle files are not in the repository (competition terms) and nothing here is recomputed from them.",
+  "facts": [
+   {
+    "label": "Applications",
+    "value": "307,511"
+   },
+   {
+    "label": "Mega Projects",
+    "value": "5"
+   },
+   {
+    "label": "Problems",
+    "value": "25"
+   },
+   {
+    "label": "Saved workbooks read",
+    "value": "5"
+   }
+  ],
+  "table": {
+   "cols": [
+    "item",
+    "detail"
+   ],
+   "rows": [
+    {
+     "item": "Dataset",
+     "detail": "Home Credit Default Risk - Kaggle competition (https://www.kaggle.com/c/home-credit-default-risk)"
+    },
+    {
+     "item": "Scope",
+     "detail": "307,511 applications (application_train) and their bureau, previous-application and instalment history"
+    },
+    {
+     "item": "Source of truth",
+     "detail": "The notebooks' saved workbooks: 00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx; 04_mega_project_4_delinquency_prevention/decision_engine/reports/mp4_executive_report.xlsx; 04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_01_workbook.xlsx; 04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_02_workbook.xlsx; 04_mega_project_4_delinquency_prevention/decision_engine/reports/notebook_05_workbook.xlsx"
+    },
+    {
+     "item": "Money",
+     "detail": "US dollars as the notebooks label them, shown in B/M/K shorthand next to the full figure"
+    },
+    {
+     "item": "Benefit figures",
+     "detail": "Illustrative run-rates from documented ASSUMPTION unit costs in each notebook - never added to cost context or portfolio scale"
+    },
+    {
+     "item": "Limitations",
+     "detail": "Historical competition data, one snapshot; Mega Project 4 notebooks did not save named integrity checks"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "unit": "MP4",
+ "title": "Mega Project 4 - Delinquency Prevention",
+ "content_sha256": "52e7b72af4144961f5ca48f220b51807fc9e003252b53509e633813240f876c3",
+ "n_problems": 5,
+ "n_recommended": 5,
+ "annual_benefit_usd": 859859330.05,
+ "documented_checks_met": 5,
+ "documented_checks_total": 5,
+ "kpis": [
+  {
+   "label": "Problems recommended",
+   "value": "5 of 5 problems"
+  },
+  {
+   "label": "Documented checks met",
+   "value": "5 of 5"
+  },
+  {
+   "label": "Annual illustrative benefit",
+   "value": "$859.9M"
+  },
+  {
+   "label": "P01 Early Delinquency Risk Scoring",
+   "value": "ROC-AUC 0.6032"
+  },
+  {
+   "label": "P02 Installment Payment Behavior Detection",
+   "value": "silhouette=0.5181"
+  },
+  {
+   "label": "P03 Revolving/Credit-Card Distress Early Warning",
+   "value": "ROC-AUC 0.6570"
+  },
+  {
+   "label": "P04 POS/Cash Loan Delinquency Trajectory",
+   "value": "ROC-AUC 0.5809"
+  },
+  {
+   "label": "P05 Early-Warning Intervention Ranking",
+   "value": "lift 2.07x"
+  }
+ ],
+ "problems": [
+  {
+   "problem_id": "MP4-01",
+   "problem": "Problem 1 - Early Delinquency Risk Scoring",
+   "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "not recorded",
+   "headline": "Champion random_forest, real holdout ROC-AUC 0.6032 (95% CI [0.5952, 0.6113]), n_scope=291,643",
+   "key_result": "ROC-AUC 0.6032"
+  },
+  {
+   "problem_id": "MP4-02",
+   "problem": "Problem 2 - Installment Payment Behavior Detection",
+   "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "not recorded",
+   "headline": "k=4, real silhouette=0.5181, 4 real payment patterns, n_scope=291,643",
+   "key_result": "silhouette=0.5181"
+  },
+  {
+   "problem_id": "MP4-03",
+   "problem": "Problem 3 - Revolving/Credit-Card Distress Early Warning",
+   "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "not recorded",
+   "headline": "Champion random_forest, real holdout ROC-AUC 0.6570 (95% CI [0.6442, 0.6707]), n_scope=86,905",
+   "key_result": "ROC-AUC 0.6570"
+  },
+  {
+   "problem_id": "MP4-04",
+   "problem": "Problem 4 - POS/Cash Loan Delinquency Trajectory",
+   "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "verdict_group": "Recommended",
+   "checks": "not recorded",
+   "headline": "Champion random_forest, real holdout ROC-AUC 0.5809 (95% CI [0.5728, 0.5883]), n_scope=289,444",
+   "key_result": "ROC-AUC 0.5809"
+  },
+  {
+   "problem_id": "MP4-05",
+   "problem": "Problem 5 - Early-Warning Intervention Ranking",
+   "verdict": "COMPOSITE RANKING MATERIALLY OUTPERFORMS NAIVE BASELINE",
+   "verdict_group": "Recommended",
+   "checks": "not recorded",
+   "headline": "4/4 real signals combined, composite top-decile lift 2.07x vs. naive lift 1.05x, n_eval=289,444",
+   "key_result": "lift 2.07x"
+  }
+ ]
+}

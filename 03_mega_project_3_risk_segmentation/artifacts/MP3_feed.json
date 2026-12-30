@@ -1,0 +1,841 @@
+{
+ "code": "MP3",
+ "title": "Mega Project 3 - Risk Segmentation",
+ "subtitle": "Which customer segments carry materially different default risk and capital?",
+ "verdict": "4 of 5 problems recommended - 48 of 48 documented checks met",
+ "verdict_tone": "warning",
+ "meta": [
+  "Home Credit RiskIQ Enterprise Suite",
+  "Source: saved notebook workbooks",
+  "5 problems"
+ ],
+ "headline": "Mega Project 3 - Risk Segmentation: 4 of 5 problems recommended, 48 of 48 documented checks met, annual illustrative benefit $52.8M.",
+ "kpis": [
+  {
+   "label": "Problems recommended",
+   "value": "4 of 5 problems",
+   "note": "deployment / analysis verdicts",
+   "tone": "warning"
+  },
+  {
+   "label": "Documented checks met",
+   "value": "48 of 48",
+   "note": "integrity + cross-notebook checks",
+   "tone": "good"
+  },
+  {
+   "label": "Annual illustrative benefit",
+   "value": "$52.8M",
+   "note": "$52,803,356.03 - ASSUMPTION-based unit costs"
+  },
+  {
+   "label": "P01 Data-Driven Risk Tier Construction",
+   "value": "default rate 1.67%-50.59%",
+   "note": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P02 Credit Bureau Behavioral Segmentation",
+   "value": "default rate 7.00%-12.37%",
+   "note": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P03 Repayment Behavior Segmentation",
+   "value": "default rate 5.98%-8.40%",
+   "note": "NOT YET STATISTICALLY ROBUST — failed: cramers_v_ci_excludes_zero (a separate, stricter statistical-significance gate, distinct from the structural pipeline integrity checks reported elsewhere in this notebook's output)",
+   "tone": "warning"
+  },
+  {
+   "label": "P04 Revolving Credit Utilization Segmentation",
+   "value": "default rate 5.42%-15.94%",
+   "note": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+   "tone": "good"
+  },
+  {
+   "label": "P05 Cross-Axis Risk-Return Synthesis",
+   "value": "48.92% spread",
+   "note": "SYNTHESIS VALIDATED — CAPITAL TRACKS RISK AS EXPECTED",
+   "tone": "good"
+  }
+ ],
+ "sections": [
+  {
+   "title": "MP3 summary",
+   "bullets": [
+    "Question: Which customer segments carry materially different default risk and capital?",
+    "4 of 5 problems recommended; documented checks met: 48 of 48.",
+    "Annual illustrative benefit run-rate $52.8M ($52,803,356.03), from documented ASSUMPTION unit costs (suite workbook, Mega Project Rollup).",
+    "Cross-notebook check n_applicants_identical_across_all_available_notebooks: PASS",
+    "Cross-notebook check notebook_01_default_rate_matches_notebook_05_synthesis_for_risk_tier: PASS",
+    "Cross-notebook check notebook_02_default_rate_matches_notebook_05_synthesis_for_bureau_segment: PASS",
+    "Cross-notebook check notebook_03_default_rate_matches_notebook_05_synthesis_for_repayment_segment: PASS",
+    "Cross-notebook check notebook_04_default_rate_matches_notebook_05_synthesis_for_utilization_segment: PASS"
+   ],
+   "charts": [],
+   "tables": [
+    "problems"
+   ]
+  },
+  {
+   "title": "Problem 1 - Data-Driven Risk Tier Construction",
+   "bullets": [
+    "Problem 1 - Data-Driven Risk Tier Construction: 6 real data-driven risk tiers, real default rate 1.67%-50.59%",
+    "Method: CART-based decision-tree binning of real PD into data-driven risk tiers, validated by chi-square + Cramer's V + real default-rate monotonicity",
+    "Verdict: STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 10/10 PASS (03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup)",
+    "Benefit: Avoided cost of manual/ad-hoc risk-tier construction - $461,266.50 ($461.3K)",
+    "SMART action: 6 real, statistically distinguishable risk tiers found in the data",
+    "SMART action: Real capital concentrates in the highest data-driven risk tiers"
+   ],
+   "charts": [
+    "docs/reports/MP3/charts/MP3_p01_tiers.png"
+   ],
+   "tables": [
+    "c_p01_tiers"
+   ]
+  },
+  {
+   "title": "Problem 2 - Credit Bureau Behavioral Segmentation",
+   "bullets": [
+    "Problem 2 - Credit Bureau Behavioral Segmentation: 4 real bureau segment segments, real default rate 7.00%-12.37%",
+    "Method: K-means clustering of real credit-bureau behavioral features (overdue balances, credit mix, DPD history)",
+    "Verdict: STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 9/9 PASS (03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup)",
+    "Benefit: Avoided cost of manual credit-bureau file review - $526,982.00 ($527.0K)",
+    "SMART action: 4 real, data-driven bureau behavioral segments found (silhouette=0.208)"
+   ],
+   "charts": [
+    "docs/reports/MP3/charts/MP3_p02_segments.png"
+   ],
+   "tables": [
+    "c_p02_segments"
+   ]
+  },
+  {
+   "title": "Problem 3 - Repayment Behavior Segmentation",
+   "bullets": [
+    "Problem 3 - Repayment Behavior Segmentation: 2 real repayment segment segments, real default rate 5.98%-8.40%",
+    "Method: K-means clustering of real instalment-loan repayment-conduct features, real structurally-unbounded features winsorized before clustering",
+    "Verdict: NOT YET STATISTICALLY ROBUST — failed: cramers_v_ci_excludes_zero (a separate, stricter statistical-significance gate, distinct from the structural pipeline integrity checks reported elsewhere in this notebook's output)",
+    "Documented integrity checks: 9/9 PASS (03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup)",
+    "Benefit: Illustrative avoided loss from real repayment segment differentiation (4,070 real applicants in the highest-default segment x 2.42% real default-rate spread x $269,562 real avg loss-per-default x 10% realization assumption) - $2,657,608.60 ($2.7M)",
+    "SMART action: 2 real, data-driven repayment behavior segments found (silhouette=0.965)"
+   ],
+   "charts": [],
+   "tables": []
+  },
+  {
+   "title": "Problem 4 - Revolving Credit Utilization Segmentation",
+   "bullets": [
+    "Problem 4 - Revolving Credit Utilization Segmentation: 8 real utilization segment segments, real default rate 5.42%-15.94%",
+    "Method: K-means clustering of real revolving/credit-card utilization features, real structurally-unbounded features winsorized before clustering",
+    "Verdict: STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+    "Documented integrity checks: 9/9 PASS (03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup)",
+    "Benefit: Illustrative avoided loss from real utilization segment differentiation (17,345 real applicants in the highest-default segment x 10.51% real default-rate spread x $269,562 real avg loss-per-default x 10% realization assumption) - $49,157,498.93 ($49.2M)",
+    "SMART action: 8 real, data-driven revolving-credit utilization segments found (silhouette=0.398)"
+   ],
+   "charts": [
+    "docs/reports/MP3/charts/MP3_p04_segments.png"
+   ],
+   "tables": [
+    "c_p04_segments"
+   ]
+  },
+  {
+   "title": "Problem 5 - Cross-Axis Risk-Return Synthesis",
+   "bullets": [
+    "Problem 5 - Cross-Axis Risk-Return Synthesis: Widest real risk differentiation: Risk Tier (48.92% spread across 6 real segments). Real capital-rate monotonicity by Risk Tier: HOLDS.",
+    "Method: Real join + aggregation of Problems 1-4's real segment assignments against Mega Project 2's real regulatory capital -- trains no model, reads no raw Home Credit CSV",
+    "Verdict: SYNTHESIS VALIDATED — CAPITAL TRACKS RISK AS EXPECTED",
+    "Documented integrity checks: 6/6 PASS (03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup)",
+    "Cost context: Real capital exposure in the highest-default segment of this suite's widest-differentiating real axis (Risk Tier) -- informational, flags where real risk and real capital concentrate together, not a savings - $395,088,438.98 ($395.1M)",
+    "SMART action: Risk Tier differentiates real risk most sharply (48.92% default-rate spread across 6 real segments)"
+   ],
+   "charts": [
+    "docs/reports/MP3/charts/MP3_seg_power.png"
+   ],
+   "tables": [
+    "c_seg_power"
+   ]
+  },
+  {
+   "title": "Documented checks scorecard",
+   "bullets": [
+    "48 of 48 documented checks met.",
+    "documented checks - each notebook's own integrity checks and the roll-ups' cross-notebook and suite consistency checks, as saved in the workbooks. The suite never pre-registered (froze) acceptance criteria, so this is a set of documented checks, not a frozen-criteria set."
+   ],
+   "charts": [],
+   "tables": [
+    "scorecard"
+   ]
+  }
+ ],
+ "assumptions": [
+  "Benefit figures are ILLUSTRATIVE run-rates built from documented ASSUMPTION unit costs in each notebook; they are not booked savings.",
+  "BENEFIT, COST CONTEXT and PORTFOLIO SCALE are different kinds of number and are never added together.",
+  "Multi-year figures hold the run-rate flat (no growth, no compounding) - ASSUMPTION, as the roll-up workbooks state.",
+  "Charts are drawn only from tables the notebooks saved; anything that would need the raw Kaggle data is not drawn."
+ ],
+ "footer": [
+  "Mega Project 3 - Risk Segmentation - generated by scripts/build_report_packs.py from the saved workbooks (one feed for every format).",
+  "Repository: https://github.com/rnanda19/Home_Credit_RiskIQ_Enterprise_Suite",
+  "Same truth: every format of this report comes from one feed, content SHA-256 c524891273a1e7d6"
+ ],
+ "capital_note": "",
+ "recommendations": [
+  {
+   "id": "MP3-01.1",
+   "priority": "Not ranked",
+   "title": "6 real, statistically distinguishable risk tiers found in the data",
+   "specific": "Real default rate spans 1.7% in the lowest real-risk tier to 50.6% in the highest, across 6 real data-driven tiers -- boundaries found by a real decision tree, not chosen by hand.",
+   "measurable": "Cramer's V=0.3773, 95% CI excludes 0.05: yes.",
+   "achievable": "Computed end-to-end in 9.1s on 307,511 real applicants.",
+   "relevant": "Gives a collections, pricing, or portfolio-management team real, data-driven tiers to differentiate treatment by -- distinct from the fixed 5-band convention used elsewhere in this suite for Basel capital purposes.",
+   "time_bound": "Re-run after any MP1 Notebook 01 retrain (PD would shift) or MP2 Notebook 01 re-run (refreshes the capital enrichment).",
+   "deadline": "",
+   "owner": "",
+   "evidence": "03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_01_workbook.xlsx - sheet SMART Insights",
+   "unit": "MP3"
+  },
+  {
+   "id": "MP3-01.2",
+   "priority": "Not ranked",
+   "title": "Real capital concentrates in the highest data-driven risk tiers",
+   "specific": "Real capital-to-EAD rate ranges from 3.8% to 8.8% across the real data-driven tiers.",
+   "measurable": "307,511 real applicants matched to MP2 Notebook 01's real capital output.",
+   "achievable": "No further tuning required this cycle.",
+   "relevant": "Shows how the real Basel capital charge (Mega Project 2) would redistribute under this notebook's statistically optimal tiering instead of the fixed 5-band convention.",
+   "time_bound": "Re-run whenever MP2 Notebook 01 is re-run.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_01_workbook.xlsx - sheet SMART Insights",
+   "unit": "MP3"
+  },
+  {
+   "id": "MP3-02.1",
+   "priority": "Not ranked",
+   "title": "4 real, data-driven bureau behavioral segments found (silhouette=0.208)",
+   "specific": "Real default rate spans 7.0% to 12.4% across 5 real bureau behavioral segments (chi-square p=4.312e-199, Cramer's V=0.0549, 95% bootstrap CI [0.0512, 0.0585]).",
+   "measurable": "263,491 of 307,511 real applicants (85.7%) clustered; 44,020 real applicants with no bureau history reported as their own explicit segment.",
+   "achievable": "Computed end-to-end in 10.9s.",
+   "relevant": "Gives a collections or portfolio-management team a real behavioral axis independent of PD level to differentiate treatment by.",
+   "time_bound": "Re-run after any Notebook 01 re-run (refreshes PD/TARGET/RISK_TIER) or when new real bureau data becomes available.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_02_workbook.xlsx - sheet SMART Insights",
+   "unit": "MP3"
+  },
+  {
+   "id": "MP3-03.1",
+   "priority": "Not ranked",
+   "title": "2 real, data-driven repayment behavior segments found (silhouette=0.965)",
+   "specific": "Real default rate spans 6.0% to 8.4% across 3 real repayment behavior segments (chi-square p=3.249e-22, Cramer's V=0.0179, 95% bootstrap CI [0.0149, 0.0210]).",
+   "measurable": "291,643 of 307,511 real applicants (94.8%) clustered; 15,868 real applicants with no previous-loan repayment history reported as their own explicit segment.",
+   "achievable": "Computed end-to-end in 19.4s.",
+   "relevant": "Gives a collections or portfolio-management team a real repayment-discipline axis, built from the applicant's own conduct on previous Home Credit loans, independent of PD level and external bureau behavior, to differentiate treatment by.",
+   "time_bound": "Re-run after any Notebook 01 re-run (refreshes PD/TARGET/RISK_TIER) or when new real instalment/POS-cash data becomes available.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_03_workbook.xlsx - sheet SMART Insights",
+   "unit": "MP3"
+  },
+  {
+   "id": "MP3-04.1",
+   "priority": "Not ranked",
+   "title": "8 real, data-driven revolving-credit utilization segments found (silhouette=0.398)",
+   "specific": "Real default rate spans 5.4% to 15.9% across 9 real revolving-credit utilization segments (chi-square p=0, Cramer's V=0.0789, 95% bootstrap CI [0.0746, 0.0835]).",
+   "measurable": "86,905 of 307,511 real applicants (28.3%) clustered; 220,606 real applicants with no previous-loan revolving-credit history reported as their own explicit segment.",
+   "achievable": "Computed end-to-end in 11.6s.",
+   "relevant": "Gives a collections or portfolio-management team a real revolving-credit-usage axis, built from the applicant's own conduct on previous Home Credit credit-card loans, independent of PD level, external bureau behavior, and instalment-loan repayment conduct, to differentiate treatment by.",
+   "time_bound": "Re-run after any Notebook 01 re-run (refreshes PD/TARGET/RISK_TIER) or when new real credit-card data becomes available.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_04_workbook.xlsx - sheet SMART Insights",
+   "unit": "MP3"
+  },
+  {
+   "id": "MP3-05.1",
+   "priority": "Not ranked",
+   "title": "Risk Tier differentiates real risk most sharply (48.92% default-rate spread across 6 real segments)",
+   "specific": "Real default-rate spread by axis (widest to narrowest): Risk Tier=48.92%, Utilization Segment=10.51%, Bureau Segment=5.37%, Repayment Segment=2.42%.",
+   "measurable": "4 real segmentation axis(es) synthesized across 307,511 real applicants; real capital enrichment included.",
+   "achievable": "Computed end-to-end in 2.6s from already-produced real outputs -- no new modeling, no raw data re-read.",
+   "relevant": "Gives a collections or portfolio-management team a single, honest cross-axis view of which real segmentation (risk level, external bureau behavior, instalment repayment conduct, or revolving-credit usage) most sharply separates real risk and real capital consumption, to prioritize which axis to act on.",
+   "time_bound": "Re-run after any upstream notebook (Notebook 01, MP2 Notebook 01, or this project's Notebooks 02-04) re-run refreshes its real output.",
+   "deadline": "",
+   "owner": "",
+   "evidence": "03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_05_workbook.xlsx - sheet SMART Insights",
+   "unit": "MP3"
+  }
+ ],
+ "content_sha256": "c524891273a1e7d6297abf536c940f9277d2783586fff02aac53832290345bc9",
+ "tables": {
+  "problems": {
+   "title": "Problems",
+   "source": "results_feed.problems + All-Problem Financial Impact",
+   "cols": [
+    "problem_id",
+    "unit",
+    "problem",
+    "method",
+    "verdict",
+    "verdict_group",
+    "checks",
+    "headline",
+    "financial_kind",
+    "financial_label",
+    "financial_usd"
+   ],
+   "rows": [
+    {
+     "problem_id": "MP3-01",
+     "unit": "MP3",
+     "problem": "Problem 1 - Data-Driven Risk Tier Construction",
+     "method": "CART-based decision-tree binning of real PD into data-driven risk tiers, validated by chi-square + Cramer's V + real default-rate monotonicity",
+     "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "10/10 PASS",
+     "headline": "6 real data-driven risk tiers, real default rate 1.67%-50.59%",
+     "financial_kind": "benefit",
+     "financial_label": "Avoided cost of manual/ad-hoc risk-tier construction",
+     "financial_usd": 461266.5
+    },
+    {
+     "problem_id": "MP3-02",
+     "unit": "MP3",
+     "problem": "Problem 2 - Credit Bureau Behavioral Segmentation",
+     "method": "K-means clustering of real credit-bureau behavioral features (overdue balances, credit mix, DPD history)",
+     "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "9/9 PASS",
+     "headline": "4 real bureau segment segments, real default rate 7.00%-12.37%",
+     "financial_kind": "benefit",
+     "financial_label": "Avoided cost of manual credit-bureau file review",
+     "financial_usd": 526982.0
+    },
+    {
+     "problem_id": "MP3-03",
+     "unit": "MP3",
+     "problem": "Problem 3 - Repayment Behavior Segmentation",
+     "method": "K-means clustering of real instalment-loan repayment-conduct features, real structurally-unbounded features winsorized before clustering",
+     "verdict": "NOT YET STATISTICALLY ROBUST — failed: cramers_v_ci_excludes_zero (a separate, stricter statistical-significance gate, distinct from the structural pipeline integrity checks reported elsewhere in this notebook's output)",
+     "verdict_group": "Needs review",
+     "checks": "9/9 PASS",
+     "headline": "2 real repayment segment segments, real default rate 5.98%-8.40%",
+     "financial_kind": "benefit",
+     "financial_label": "Illustrative avoided loss from real repayment segment differentiation (4,070 real applicants in the highest-default segment x 2.42% real default-rate spread x $269,562 real avg loss-per-default x 10% realization assumption)",
+     "financial_usd": 2657608.6
+    },
+    {
+     "problem_id": "MP3-04",
+     "unit": "MP3",
+     "problem": "Problem 4 - Revolving Credit Utilization Segmentation",
+     "method": "K-means clustering of real revolving/credit-card utilization features, real structurally-unbounded features winsorized before clustering",
+     "verdict": "STATISTICALLY ROBUST — RECOMMENDED FOR PRODUCTION",
+     "verdict_group": "Recommended",
+     "checks": "9/9 PASS",
+     "headline": "8 real utilization segment segments, real default rate 5.42%-15.94%",
+     "financial_kind": "benefit",
+     "financial_label": "Illustrative avoided loss from real utilization segment differentiation (17,345 real applicants in the highest-default segment x 10.51% real default-rate spread x $269,562 real avg loss-per-default x 10% realization assumption)",
+     "financial_usd": 49157498.93
+    },
+    {
+     "problem_id": "MP3-05",
+     "unit": "MP3",
+     "problem": "Problem 5 - Cross-Axis Risk-Return Synthesis",
+     "method": "Real join + aggregation of Problems 1-4's real segment assignments against Mega Project 2's real regulatory capital -- trains no model, reads no raw Home Credit CSV",
+     "verdict": "SYNTHESIS VALIDATED — CAPITAL TRACKS RISK AS EXPECTED",
+     "verdict_group": "Recommended",
+     "checks": "6/6 PASS",
+     "headline": "Widest real risk differentiation: Risk Tier (48.92% spread across 6 real segments). Real capital-rate monotonicity by Risk Tier: HOLDS.",
+     "financial_kind": "cost_context",
+     "financial_label": "Real capital exposure in the highest-default segment of this suite's widest-differentiating real axis (Risk Tier) -- informational, flags where real risk and real capital concentrate together, not a savings",
+     "financial_usd": 395088438.98
+    }
+   ]
+  },
+  "scorecard": {
+   "title": "Documented checks scorecard",
+   "source": "saved workbooks",
+   "cols": [
+    "problem_id",
+    "unit",
+    "problem",
+    "met",
+    "total",
+    "all_met",
+    "source"
+   ],
+   "rows": [
+    {
+     "problem_id": "MP3-01",
+     "unit": "MP3",
+     "problem": "Problem 1 - Data-Driven Risk Tier Construction",
+     "met": 10,
+     "total": 10,
+     "all_met": true,
+     "source": "03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup"
+    },
+    {
+     "problem_id": "MP3-02",
+     "unit": "MP3",
+     "problem": "Problem 2 - Credit Bureau Behavioral Segmentation",
+     "met": 9,
+     "total": 9,
+     "all_met": true,
+     "source": "03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup"
+    },
+    {
+     "problem_id": "MP3-03",
+     "unit": "MP3",
+     "problem": "Problem 3 - Repayment Behavior Segmentation",
+     "met": 9,
+     "total": 9,
+     "all_met": true,
+     "source": "03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup"
+    },
+    {
+     "problem_id": "MP3-04",
+     "unit": "MP3",
+     "problem": "Problem 4 - Revolving Credit Utilization Segmentation",
+     "met": 9,
+     "total": 9,
+     "all_met": true,
+     "source": "03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup"
+    },
+    {
+     "problem_id": "MP3-05",
+     "unit": "MP3",
+     "problem": "Problem 5 - Cross-Axis Risk-Return Synthesis",
+     "met": 6,
+     "total": 6,
+     "all_met": true,
+     "source": "03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx - sheet Problem Rollup"
+    },
+    {
+     "problem_id": "MP3 cross",
+     "unit": "MP3",
+     "problem": "Cross-notebook: n_applicants_identical_across_all_available_notebooks",
+     "met": 1,
+     "total": 1,
+     "all_met": true,
+     "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+    },
+    {
+     "problem_id": "MP3 cross",
+     "unit": "MP3",
+     "problem": "Cross-notebook: notebook_01_default_rate_matches_notebook_05_synthesis_for_risk_tier",
+     "met": 1,
+     "total": 1,
+     "all_met": true,
+     "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+    },
+    {
+     "problem_id": "MP3 cross",
+     "unit": "MP3",
+     "problem": "Cross-notebook: notebook_02_default_rate_matches_notebook_05_synthesis_for_bureau_segment",
+     "met": 1,
+     "total": 1,
+     "all_met": true,
+     "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+    },
+    {
+     "problem_id": "MP3 cross",
+     "unit": "MP3",
+     "problem": "Cross-notebook: notebook_03_default_rate_matches_notebook_05_synthesis_for_repayment_segment",
+     "met": 1,
+     "total": 1,
+     "all_met": true,
+     "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+    },
+    {
+     "problem_id": "MP3 cross",
+     "unit": "MP3",
+     "problem": "Cross-notebook: notebook_04_default_rate_matches_notebook_05_synthesis_for_utilization_segment",
+     "met": 1,
+     "total": 1,
+     "all_met": true,
+     "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP"
+    }
+   ]
+  },
+  "c_seg_power": {
+   "title": "Default-rate spread by segmenta",
+   "source": "00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet MP3 Segmentation Power",
+   "cols": [
+    "Notebook",
+    "Axis",
+    "N Segments",
+    "Default Rate Min",
+    "Default Rate Max",
+    "Real Spread"
+   ],
+   "rows": [
+    {
+     "Notebook": 1.0,
+     "Axis": "Risk Tier",
+     "N Segments": 6,
+     "Default Rate Min": 0.0167298402,
+     "Default Rate Max": 0.5059078591,
+     "Real Spread": 0.4891780189
+    },
+    {
+     "Notebook": 2.0,
+     "Axis": "Bureau Segment",
+     "N Segments": 5,
+     "Default Rate Min": 0.0700062746,
+     "Default Rate Max": 0.1237391931,
+     "Real Spread": 0.0537329185
+    },
+    {
+     "Notebook": 3.0,
+     "Axis": "Repayment Segment",
+     "N Segments": 3,
+     "Default Rate Min": 0.0598058987,
+     "Default Rate Max": 0.084029484,
+     "Real Spread": 0.0242235854
+    },
+    {
+     "Notebook": 4.0,
+     "Axis": "Utilization Segment",
+     "N Segments": 9,
+     "Default Rate Min": 0.0542168675,
+     "Default Rate Max": 0.1593542808,
+     "Real Spread": 0.1051374133
+    }
+   ]
+  },
+  "c_p01_tiers": {
+   "title": "P01 real default rate by risk t",
+   "source": "03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_01_workbook.xlsx - sheet Tier Aggregation",
+   "cols": [
+    "RISK_TIER",
+    "n_applicants",
+    "mean_pd",
+    "min_pd",
+    "max_pd",
+    "real_default_rate"
+   ],
+   "rows": [
+    {
+     "RISK_TIER": "Tier 1",
+     "n_applicants": 142201,
+     "mean_pd": 0.0256000916,
+     "min_pd": 0.0016772346,
+     "max_pd": 0.0451280933,
+     "real_default_rate": 0.0167298402
+    },
+    {
+     "RISK_TIER": "Tier 2",
+     "n_applicants": 67539,
+     "mean_pd": 0.0605099797,
+     "min_pd": 0.045128242,
+     "max_pd": 0.0803171992,
+     "real_default_rate": 0.053569049
+    },
+    {
+     "RISK_TIER": "Tier 3",
+     "n_applicants": 35800,
+     "mean_pd": 0.0970059217,
+     "min_pd": 0.080317427,
+     "max_pd": 0.117703608,
+     "real_default_rate": 0.0943296089
+    },
+    {
+     "RISK_TIER": "Tier 4",
+     "n_applicants": 28697,
+     "mean_pd": 0.143705366,
+     "min_pd": 0.1177048404,
+     "max_pd": 0.1773203963,
+     "real_default_rate": 0.1581349967
+    },
+    {
+     "RISK_TIER": "Tier 5",
+     "n_applicants": 24049,
+     "mean_pd": 0.2322410708,
+     "min_pd": 0.1773208843,
+     "max_pd": 0.3192137082,
+     "real_default_rate": 0.2597197389
+    },
+    {
+     "RISK_TIER": "Tier 6",
+     "n_applicants": 9225,
+     "mean_pd": 0.4242166504,
+     "min_pd": 0.3192268697,
+     "max_pd": 0.8957841108,
+     "real_default_rate": 0.5059078591
+    }
+   ]
+  },
+  "c_p02_segments": {
+   "title": "P02 bureau segments- real defau",
+   "source": "03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_02_workbook.xlsx - sheet Segment Aggregation",
+   "cols": [
+    "BUREAU_SEGMENT",
+    "n_applicants",
+    "real_default_rate",
+    "mean_n_bureau_credits",
+    "mean_pct_active_credits",
+    "mean_pct_credits_with_overdue",
+    "mean_total_amt_overdue",
+    "mean_debt_to_credit_ratio",
+    "mean_worst_bureau_balance_status",
+    "mean_pct_dpd_months"
+   ],
+   "rows": [
+    {
+     "BUREAU_SEGMENT": "Behavior Segment A",
+     "n_applicants": 51156,
+     "real_default_rate": 0.0996559543,
+     "mean_n_bureau_credits": 3.0909375244,
+     "mean_pct_active_credits": 0.7311068647,
+     "mean_pct_credits_with_overdue": 0.0046998101,
+     "mean_total_amt_overdue": 183.8688159747,
+     "mean_debt_to_credit_ratio": -6.4413755876,
+     "mean_worst_bureau_balance_status": 0.0733247322,
+     "mean_pct_dpd_months": 0.0030693382
+    },
+    {
+     "BUREAU_SEGMENT": "Behavior Segment B",
+     "n_applicants": 128690,
+     "real_default_rate": 0.0708368949,
+     "mean_n_bureau_credits": 8.0849949491,
+     "mean_pct_active_credits": 0.3503365766,
+     "mean_pct_credits_with_overdue": 0.0020513152,
+     "mean_total_amt_overdue": 286.5197825394,
+     "mean_debt_to_credit_ratio": 0.2660609467,
+     "mean_worst_bureau_balance_status": 0.1418991375,
+     "mean_pct_dpd_months": 0.0027293155
+    },
+    {
+     "BUREAU_SEGMENT": "Behavior Segment C",
+     "n_applicants": 78093,
+     "real_default_rate": 0.0700062746,
+     "mean_n_bureau_credits": 3.0110893422,
+     "mean_pct_active_credits": 0.308901523,
+     "mean_pct_credits_with_overdue": 0.0026496913,
+     "mean_total_amt_overdue": 110.2403664861,
+     "mean_debt_to_credit_ratio": 0.216078815,
+     "mean_worst_bureau_balance_status": 0.0748594624,
+     "mean_pct_dpd_months": 0.0024551131
+    },
+    {
+     "BUREAU_SEGMENT": "Behavior Segment D",
+     "n_applicants": 5552,
+     "real_default_rate": 0.1237391931,
+     "mean_n_bureau_credits": 5.6920028818,
+     "mean_pct_active_credits": 0.3973364276,
+     "mean_pct_credits_with_overdue": 0.0102161431,
+     "mean_total_amt_overdue": 698.9042885447,
+     "mean_debt_to_credit_ratio": 0.2656984217,
+     "mean_worst_bureau_balance_status": 3.2028097983,
+     "mean_pct_dpd_months": 0.1627464849
+    },
+    {
+     "BUREAU_SEGMENT": "No Bureau History",
+     "n_applicants": 44020,
+     "real_default_rate": 0.1012494321,
+     "mean_n_bureau_credits": 0.0,
+     "mean_pct_active_credits": 0.0,
+     "mean_pct_credits_with_overdue": 0.0,
+     "mean_total_amt_overdue": 0.0,
+     "mean_debt_to_credit_ratio": 0.0,
+     "mean_worst_bureau_balance_status": 0.0,
+     "mean_pct_dpd_months": 0.0
+    }
+   ]
+  },
+  "c_p04_segments": {
+   "title": "P04 utilization segments- real ",
+   "source": "03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_04_workbook.xlsx - sheet Segment Aggregation",
+   "cols": [
+    "UTILIZATION_SEGMENT",
+    "n_applicants",
+    "real_default_rate",
+    "mean_mean_utilization",
+    "mean_max_utilization",
+    "mean_pct_months_high_utilization",
+    "mean_mean_min_payment_ratio",
+    "mean_pct_months_min_payment_only",
+    "mean_pct_months_any_cash_advance",
+    "mean_mean_sk_dpd",
+    "mean_pct_months_active"
+   ],
+   "rows": [
+    {
+     "UTILIZATION_SEGMENT": "Utilization Segment A",
+     "n_applicants": 25896,
+     "real_default_rate": 0.0542168675,
+     "mean_mean_utilization": 0.0030712655,
+     "mean_max_utilization": 0.0105356484,
+     "mean_pct_months_high_utilization": 6.24987e-05,
+     "mean_mean_min_payment_ratio": 73.1752147267,
+     "mean_pct_months_min_payment_only": 0.9864619093,
+     "mean_pct_months_any_cash_advance": 0.0027950731,
+     "mean_mean_sk_dpd": 0.0319640668,
+     "mean_pct_months_active": 0.9891286571
+    },
+    {
+     "UTILIZATION_SEGMENT": "Utilization Segment B",
+     "n_applicants": 2138,
+     "real_default_rate": 0.1384471469,
+     "mean_mean_utilization": 0.6145363556,
+     "mean_max_utilization": 1.028483652,
+     "mean_pct_months_high_utilization": 0.4271875716,
+     "mean_mean_min_payment_ratio": 322.6285036775,
+     "mean_pct_months_min_payment_only": 0.5574647682,
+     "mean_pct_months_any_cash_advance": 0.2254717638,
+     "mean_mean_sk_dpd": 1.1145756111,
+     "mean_pct_months_active": 0.9815736487
+    },
+    {
+     "UTILIZATION_SEGMENT": "Utilization Segment C",
+     "n_applicants": 18018,
+     "real_default_rate": 0.0611610612,
+     "mean_mean_utilization": 0.3138506596,
+     "mean_max_utilization": 1.007883337,
+     "mean_pct_months_high_utilization": 0.1739330945,
+     "mean_mean_min_payment_ratio": 54.066790401,
+     "mean_pct_months_min_payment_only": 0.8167477608,
+     "mean_pct_months_any_cash_advance": 0.0776425822,
+     "mean_mean_sk_dpd": 0.2526282547,
+     "mean_pct_months_active": 0.9585879336
+    },
+    {
+     "UTILIZATION_SEGMENT": "Utilization Segment D",
+     "n_applicants": 17345,
+     "real_default_rate": 0.1593542808,
+     "mean_mean_utilization": 0.7348659385,
+     "mean_max_utilization": 1.0193440135,
+     "mean_pct_months_high_utilization": 0.5546894658,
+     "mean_mean_min_payment_ratio": 516.8760147005,
+     "mean_pct_months_min_payment_only": 0.5881510778,
+     "mean_pct_months_any_cash_advance": 0.4735334272,
+     "mean_mean_sk_dpd": 0.1085776332,
+     "mean_pct_months_active": 0.9930808112
+    },
+    {
+     "UTILIZATION_SEGMENT": "Utilization Segment E",
+     "n_applicants": 2927,
+     "real_default_rate": 0.0690126409,
+     "mean_mean_utilization": 0.0557537423,
+     "mean_max_utilization": 0.2060887773,
+     "mean_pct_months_high_utilization": 0.028412143,
+     "mean_mean_min_payment_ratio": 538.1952788651,
+     "mean_pct_months_min_payment_only": 0.9032857365,
+     "mean_pct_months_any_cash_advance": 0.037408568,
+     "mean_mean_sk_dpd": 0.0255011255,
+     "mean_pct_months_active": 0.5284730741
+    },
+    {
+     "UTILIZATION_SEGMENT": "Utilization Segment F",
+     "n_applicants": 2272,
+     "real_default_rate": 0.0889084507,
+     "mean_mean_utilization": 0.2389768286,
+     "mean_max_utilization": 0.5383128136,
+     "mean_pct_months_high_utilization": 0.1094925969,
+     "mean_mean_min_payment_ratio": 17628.938151554,
+     "mean_pct_months_min_payment_only": 0.3959769957,
+     "mean_pct_months_any_cash_advance": 0.2320900718,
+     "mean_mean_sk_dpd": 0.337062695,
+     "mean_pct_months_active": 0.9751937832
+    },
+    {
+     "UTILIZATION_SEGMENT": "Utilization Segment G",
+     "n_applicants": 1054,
+     "real_default_rate": 0.0683111954,
+     "mean_mean_utilization": 0.3662741953,
+     "mean_max_utilization": 1.0083691339,
+     "mean_pct_months_high_utilization": 0.1365541544,
+     "mean_mean_min_payment_ratio": 146.8788322669,
+     "mean_pct_months_min_payment_only": 0.8328110887,
+     "mean_pct_months_any_cash_advance": 0.0499869292,
+     "mean_mean_sk_dpd": 94.6104053659,
+     "mean_pct_months_active": 0.9819456009
+    },
+    {
+     "UTILIZATION_SEGMENT": "Utilization Segment H",
+     "n_applicants": 17255,
+     "real_default_rate": 0.0864676905,
+     "mean_mean_utilization": 0.3292616122,
+     "mean_max_utilization": 0.7748043781,
+     "mean_pct_months_high_utilization": 0.1347040486,
+     "mean_mean_min_payment_ratio": 1116.6179376666,
+     "mean_pct_months_min_payment_only": 0.3179055775,
+     "mean_pct_months_any_cash_advance": 0.142031303,
+     "mean_mean_sk_dpd": 0.0910344931,
+     "mean_pct_months_active": 0.9864986732
+    },
+    {
+     "UTILIZATION_SEGMENT": "No Revolving Credit History",
+     "n_applicants": 220606,
+     "real_default_rate": 0.0783795545,
+     "mean_mean_utilization": 0.0,
+     "mean_max_utilization": 0.0,
+     "mean_pct_months_high_utilization": 0.0,
+     "mean_mean_min_payment_ratio": 0.0,
+     "mean_pct_months_min_payment_only": 0.0,
+     "mean_pct_months_any_cash_advance": 0.0,
+     "mean_mean_sk_dpd": 0.0,
+     "mean_pct_months_active": 0.0
+    }
+   ]
+  }
+ },
+ "data_source": {
+  "footer": "Data: Home Credit Default Risk (Kaggle) - figures read from the notebooks' saved workbooks | Same truth: every format of this report comes from one feed, content SHA-256 c524891273a1e7d6",
+  "about_title": "About the data",
+  "about": "Home Credit Default Risk (Kaggle competition data, Home Credit Group). The notebooks ran on the full data on the owner's laptop and saved their results as Excel workbooks; this report reads only those saved workbooks. The raw Kaggle files are not in the repository (competition terms) and nothing here is recomputed from them.",
+  "facts": [
+   {
+    "label": "Applications",
+    "value": "307,511"
+   },
+   {
+    "label": "Mega Projects",
+    "value": "5"
+   },
+   {
+    "label": "Problems",
+    "value": "25"
+   },
+   {
+    "label": "Saved workbooks read",
+    "value": "7"
+   }
+  ],
+  "table": {
+   "cols": [
+    "item",
+    "detail"
+   ],
+   "rows": [
+    {
+     "item": "Dataset",
+     "detail": "Home Credit Default Risk - Kaggle competition (https://www.kaggle.com/c/home-credit-default-risk)"
+    },
+    {
+     "item": "Scope",
+     "detail": "307,511 applications (application_train) and their bureau, previous-application and instalment history"
+    },
+    {
+     "item": "Source of truth",
+     "detail": "The notebooks' saved workbooks: 00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx; 03_mega_project_3_risk_segmentation/decision_engine/reports/mp3_executive_report.xlsx; 03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_01_workbook.xlsx; 03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_02_workbook.xlsx; 03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_03_workbook.xlsx; 03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_04_workbook.xlsx; 03_mega_project_3_risk_segmentation/decision_engine/reports/notebook_05_workbook.xlsx"
+    },
+    {
+     "item": "Money",
+     "detail": "US dollars as the notebooks label them, shown in B/M/K shorthand next to the full figure"
+    },
+    {
+     "item": "Benefit figures",
+     "detail": "Illustrative run-rates from documented ASSUMPTION unit costs in each notebook - never added to cost context or portfolio scale"
+    },
+    {
+     "item": "Limitations",
+     "detail": "Historical competition data, one snapshot; Mega Project 4 notebooks did not save named integrity checks"
+    }
+   ]
+  }
+ }
+}

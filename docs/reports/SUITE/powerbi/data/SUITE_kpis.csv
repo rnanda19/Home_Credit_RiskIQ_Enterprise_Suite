@@ -1,0 +1,10 @@
+indicator,value,note
+Problems recommended,24 of 25 problems,Suite Rollup Summary
+Annual illustrative benefit,$951.5M,"$951,500,234 - sum of the five Mega Projects (ASSUMPTION-based unit costs)"
+5-year cumulative (illustrative),$4.76B,Suite ROI Timeline - flat run-rate ASSUMPTION
+Documented checks met,211 of 211,integrity + cross-notebook + suite checks
+MP1 Underwriting & Approval,5 of 5 recommended,annual benefit $37.4M
+MP2 Regulatory Capital,5 of 5 recommended,annual benefit $1.1M
+MP3 Risk Segmentation,4 of 5 recommended,annual benefit $52.8M
+MP4 Delinquency Prevention,5 of 5 recommended,annual benefit $859.9M
+MP5 Liquidity & Cash Flow,5 of 5 recommended,annual benefit $339.6K

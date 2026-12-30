@@ -1,0 +1,5 @@
+Segment,N Applicants,Real Default Rate,Mean % Paid Early,Mean % Overpaid
+Prepayment Segment A,66892,0.0751,0.601,0.007
+Prepayment Segment B,213197,0.0855,0.849,0.005
+Prepayment Segment C,11546,0.054,0.907,0.274
+No Payment History,15876,0.0598,0.0,0.0

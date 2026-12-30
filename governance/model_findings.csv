@@ -1,0 +1,12 @@
+id,unit,severity,finding,status,source
+F01,MP3-03,High,"Verdict is 'NOT YET STATISTICALLY ROBUST — failed: cramers_v_ci_excludes_zero (a separate, stricter statistical-significance gate, distinct from the structural pipeline integrity checks reported elsewhere in this notebook's output)' - not recommended for production",Open,suite workbook - Full Problem Detail (25)
+F02,MP4-01,Low,The notebook did not save named integrity checks; only cross-notebook checks are recorded,Open - add an Integrity Checks sheet on the next laptop run,notebook workbook
+F03,MP4-02,Low,The notebook did not save named integrity checks; only cross-notebook checks are recorded,Open - add an Integrity Checks sheet on the next laptop run,notebook workbook
+F04,MP4-03,Low,The notebook did not save named integrity checks; only cross-notebook checks are recorded,Open - add an Integrity Checks sheet on the next laptop run,notebook workbook
+F05,MP4-04,Low,The notebook did not save named integrity checks; only cross-notebook checks are recorded,Open - add an Integrity Checks sheet on the next laptop run,notebook workbook
+F06,MP4-05,Low,The notebook did not save named integrity checks; only cross-notebook checks are recorded,Open - add an Integrity Checks sheet on the next laptop run,notebook workbook
+F07,MP5-05,Medium,Saved headline flags a review: Severely Adverse 90-day coverage = 0.98 (REVIEW),Open,05_mega_project_5_liquidity_cashflow/decision_engine/reports/notebook_05_workbook.xlsx - sheet Integrity Checks
+F08,MP4,Low,Mega Project 4's executive workbook carries an earlier run's fourth-decimal headline figures,Open - re-run notebook 06 on the laptop,scripts/results_feed.py known_discrepancies
+F09,ALL,Medium,Real model bundles are not in the repository; service tests against real models skip in CI,Accepted - bundles are notebook outputs (DATA_PRIVACY.md),decision_engine/artifacts/CI_FIXTURE_BUNDLES.txt
+F10,ALL,Low,The suite never pre-registered acceptance criteria; the scorecard uses documented checks,Accepted - labelled 'documented checks' everywhere,scripts/build_report_packs.py DOCUMENTED
+F11,MP4/SUITE,Medium,Two notebook-generated HTML dashboards showed an older run's figures,"Closed 2026-12-30 - forward to the one-feed reports (correction_register.csv C03, C04)",docs/reports/consistency_report.md

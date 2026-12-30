@@ -1,0 +1,9 @@
+indicator,value,note
+Problems recommended,5 of 5 problems,deployment / analysis verdicts
+Documented checks met,42 of 42,integrity + cross-notebook checks
+Annual illustrative benefit,$339.6K,"$339,587.00 - ASSUMPTION-based unit costs"
+P01 Portfolio Cashflow Timing & Reliability,101.1%,RECOMMENDED FOR PRODUCTION
+P02 Cash-Flow-at-Risk (CFaR) Rolling Forecast,$14.32B,RECOMMENDED FOR PRODUCTION
+P03 Retail Liquidity Coverage Proxy (RLCP),RLCP = 1.10,RECOMMENDED FOR PRODUCTION
+P04 Prepayment / Early-Repayment Behavior Segmentation,Cramer's V=0.0312,RECOMMENDED FOR PRODUCTION
+P05 Macro Cashflow Stress Test,coverage = 0.98,RECOMMENDED FOR PRODUCTION

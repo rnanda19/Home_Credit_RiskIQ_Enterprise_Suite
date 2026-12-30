@@ -8,3 +8,4 @@
 *.png binary
 *.pkl binary
 *.joblib binary
+*.pbix binary

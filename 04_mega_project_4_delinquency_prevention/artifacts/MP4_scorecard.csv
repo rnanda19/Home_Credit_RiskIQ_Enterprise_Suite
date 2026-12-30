@@ -1,0 +1,11 @@
+problem_id,unit,problem,met,total,all_met,source
+MP4-01,MP4,Problem 1 - Early Delinquency Risk Scoring,0,0,False,not recorded in the saved workbooks
+MP4-02,MP4,Problem 2 - Installment Payment Behavior Detection,0,0,False,not recorded in the saved workbooks
+MP4-03,MP4,Problem 3 - Revolving/Credit-Card Distress Early Warning,0,0,False,not recorded in the saved workbooks
+MP4-04,MP4,Problem 4 - POS/Cash Loan Delinquency Trajectory,0,0,False,not recorded in the saved workbooks
+MP4-05,MP4,Problem 5 - Early-Warning Intervention Ranking,0,0,False,not recorded in the saved workbooks
+MP4 cross,MP4,Cross-notebook: n_app_total_identical_across_available_notebooks_01_02_03_04,1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP4 cross,MP4,Cross-notebook: nb05_signal_availability_matches_notebook_01_summary_presence_(nb01_installment_behavior),1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP4 cross,MP4,Cross-notebook: nb05_signal_availability_matches_notebook_02_summary_presence_(nb02_payment_pattern),1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP4 cross,MP4,Cross-notebook: nb05_signal_availability_matches_notebook_03_summary_presence_(nb03_revolving_distress),1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
+MP4 cross,MP4,Cross-notebook: nb05_signal_availability_matches_notebook_04_summary_presence_(nb04_pos_cash_trajectory),1,1,True,00_executive_rollup_report/decision_engine/reports/00_suite_executive_workbook.xlsx - sheet Cross-Notebook Checks By MP
