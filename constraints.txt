@@ -22,7 +22,7 @@
 # every install (see .github/workflows/ and */docker/Dockerfile).
 #
 # HOW THESE EXACT VERSIONS WERE CHOSEN (not guessed):
-#   - scikit-learn==1.9.0 is the exact version every one of this suite's
+#   - scikit-learn==1.9.1 is the exact version every one of this suite's
 #     10 real, currently-committed-as-gitignored-but-locally-present
 #     .joblib bundles was actually trained with -- confirmed by loading
 #     all 10 under this pin with warnings-as-errors and observing zero
@@ -55,7 +55,7 @@
 #   directly in code-quality.yml, separately from this file).
 
 # --- Core ML / reproducibility-critical (verified against all 10 real .joblib bundles) ---
-scikit-learn==1.9.0
+scikit-learn==1.9.1
 numpy==2.4.6
 pandas==2.3.3
 joblib==1.6.0
@@ -66,10 +66,10 @@ polars==1.44.2
 scipy==1.17.1
 
 # --- Serving stack (verified via the real FastAPI TestClient + live-subprocess e2e suites) ---
-fastapi==0.162.5
-uvicorn==0.54.0
+fastapi==0.170.3
+uvicorn==0.58.0
 pydantic==2.14.4
-python-multipart==0.0.32
+python-multipart==0.0.37
 slowapi==0.1.10
 prometheus-client==0.27.0
 
